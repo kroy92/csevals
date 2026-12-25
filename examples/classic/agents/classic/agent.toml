@@ -1,0 +1,21 @@
+# CSE-Classic (docs/sample-agents.md): a classic-orchestration agent with fixed replies, an Adaptive Card form,
+# quick replies, a handoff, the end of a conversation, On Error and a slow tool. It has no sign-in, so csevals
+# talks to it over Direct Line, with the token endpoint from Channels > Native app (docs/test-agents.md, wave 2).
+schema = 1
+name = "classic"
+chatbot_role = "CSE-Classic: a test agent with fixed replies. It greets, tells its opening hours, books demos with a form, runs a slow job, hands the chat to a person, and ends the chat."
+
+[connection]
+transport = "directline"
+token_endpoint = "env:CLASSIC_TOKEN_ENDPOINT"
+region = "auto"
+turn_timeout_s = 60
+
+[auth]
+method = "directline_token_endpoint"
+
+# Every reply is fixed text, so plain checks decide each case and no judge is needed.
+[defaults]
+metrics = []
+repeats = 1
+severity = "major"

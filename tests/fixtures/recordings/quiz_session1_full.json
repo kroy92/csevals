@@ -1,0 +1,3254 @@
+{
+  "about": "One whole quiz (Session 1, random answers, result FAIL 5/10) recorded from the live quiz agent on 2026-11-04 by the proof of concept (learn/lesson_03_output.json). Masked with csevals.masking: IDs are <id-n> and aadObjectId is removed.",
+  "turns": [
+    {
+      "note": "open a new chat",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-3>",
+          "timestamp": "2026-11-04T11:11:06.778328Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "Hello, I'm Learning Session Quiz. How can I help?",
+          "speak": "Hello and thank you for calling Learning Session Quiz, powered by generative AI. How may I help you today?",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-3>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-3>"
+          },
+          "replyToId": "<id-6>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "type 'Start assessment'",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-7>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-8>",
+          "timestamp": "2026-11-04T11:11:10.546458Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-9>",
+          "valueType": "DynamicPlanReceived",
+          "value": {
+            "steps": [
+              "contoso_LearningSessionQuiz.topic.StartSessionAssessment"
+            ],
+            "isFinalPlan": false,
+            "planIdentifier": "<id-10>",
+            "toolDefinitions": [
+              {
+                "$kind": "ToolDefinition",
+                "displayName": "Start Session Assessment",
+                "description": "- Start assessment\n      - Take the quiz\n      - Validate my learning\n      - Learning session assessment\n      - I want to complete a session\n      - Assess a recorded session",
+                "schemaName": "contoso_LearningSessionQuiz.topic.StartSessionAssessment",
+                "toolKind": "AdaptiveDialog"
+              }
+            ],
+            "toolKinds": {
+              "contoso_LearningSessionQuiz.topic.StartSessionAssessment": "AdaptiveDialog"
+            }
+          },
+          "name": "DynamicPlanReceived",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-11>",
+          "timestamp": "2026-11-04T11:11:10.549077Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-9>",
+          "valueType": "DynamicPlanStepTriggered",
+          "value": {
+            "planIdentifier": "<id-10>",
+            "stepId": "<id-12>",
+            "taskDialogId": "contoso_LearningSessionQuiz.topic.StartSessionAssessment",
+            "thought": "The session assessment process needs to be started so session selection, quiz, grading, and recording can be handled by the designated assessment flow.",
+            "state": "inProgress",
+            "hasRecommendations": false,
+            "type": "CustomTopic"
+          },
+          "name": "DynamicPlanStepTriggered",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-13>",
+          "timestamp": "2026-11-04T11:11:10.557612Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-9>",
+          "valueType": "DynamicPlanStepBindUpdate",
+          "value": {
+            "taskDialogId": "contoso_LearningSessionQuiz.topic.StartSessionAssessment",
+            "stepId": "<id-12>",
+            "arguments": {},
+            "planIdentifier": "<id-10>",
+            "autoFilledArguments": []
+          },
+          "name": "DynamicPlanStepBindUpdate",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "typing",
+          "id": "<id-7>-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 2,
+              "streamId": "<id-7>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamId": "<id-7>",
+            "streamSequence": 2
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-14>",
+          "timestamp": "2026-11-04T11:11:13.024179Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "Which session category would you like to explore?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "categoryName",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Leadership & Culture",
+                        "value": "<id-15>"
+                      },
+                      {
+                        "title": "Technology & Innovation",
+                        "value": "<id-16>"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Category",
+                    "errorMessage": "Please select a category",
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "actionSubmitId": "Continue"
+                    },
+                    "title": "Continue"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-7>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-7>"
+          },
+          "replyToId": "<id-9>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "pick Leadership & Culture",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-17>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-18>",
+          "timestamp": "2026-11-04T11:11:15.370745Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "Which Contoso Learning Session recording would you like to watch?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "sessionId",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Contoso Learning Session 1: Building a Continuous Learning Culture (120 min)",
+                        "value": "<id-19>"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Session",
+                    "errorMessage": "Please select a session",
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "actionSubmitId": "Continue"
+                    },
+                    "title": "Continue"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-17>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-17>"
+          },
+          "replyToId": "<id-20>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "pick Contoso Learning Session 1: Building a Continuous Learning Culture (120 min)",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-21>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-22>",
+          "timestamp": "2026-11-04T11:11:16.591859Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "✅ **You've selected the following session:**\n\n- 📘 **Session name:** Contoso Learning Session 1: Building a Continuous Learning Culture\n- ⏱️ **Duration:** 120 min\n- 🎓 **Learning hours:** 2\n- 🎬 **Recording link:** [Watch the recording](https://contoso.sharepoint.com/sites/LearningSessions/Recordings/session-recording.mp4)\n\nYou can watch the recording using the link above.\n\nOnce you are ready, I will take you through a short quiz to validate your learning.",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-21>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-21>"
+          },
+          "replyToId": "<id-23>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-24>",
+          "timestamp": "2026-11-04T11:11:17.496282Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "Are you ready to take the quiz for **Contoso Learning Session 1: Building a Continuous Learning Culture**?",
+          "inputHint": "acceptingInput",
+          "suggestedActions": {
+            "to": [],
+            "actions": [
+              {
+                "type": "imBack",
+                "title": "Yes",
+                "text": "Yes",
+                "value": "Yes"
+              },
+              {
+                "type": "imBack",
+                "title": "No",
+                "text": "No",
+                "value": "No"
+              }
+            ]
+          },
+          "attachments": [],
+          "entities": [],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            }
+          },
+          "replyToId": "<id-23>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "type 'Yes'",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-25>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-26>",
+          "timestamp": "2026-11-04T11:11:18.683628Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "⏳ **Generating your quiz...** This takes a few seconds. Please hang tight — I'll show the first question shortly.",
+          "inputHint": "ignoringInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-25>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-25>"
+          },
+          "replyToId": "<id-27>",
+          "valueType": "LatencyMessageInfo",
+          "value": {
+            "delayInMilliSeconds": 500,
+            "minimumToPlayInMilliSeconds": 5000
+          },
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "typing",
+          "id": "<id-28>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-29>",
+          "timestamp": "2026-11-04T11:11:58.928501Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 1 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "Who was the keynote speaker for the session 'Building a Continuous Learning Culture'?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Dr. Alex Morgan, Director of Learning Strategy",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Sam Rivera, Head of Learning Engagement",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Jordan Lee, Delivery Excellence Lead",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Taylor Brooks, Engineering Manager",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "1",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-28>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-28>"
+          },
+          "replyToId": "<id-27>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "answer 'Jordan Lee, Delivery Excellence Lead'",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-30>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-31>",
+          "timestamp": "2026-11-04T11:12:00.209684Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "You selected option **C**. Moving to the next question.",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-30>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-30>"
+          },
+          "replyToId": "<id-32>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-33>",
+          "timestamp": "2026-11-04T11:12:01.887222Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 2 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "What does Dr. Alex Morgan mean by 'learning debt'?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "A backlog of unfinished projects",
+                        "value": "A"
+                      },
+                      {
+                        "title": "The backlog of skills you know you need but keep postponing",
+                        "value": "B"
+                      },
+                      {
+                        "title": "A financial cost of training programs",
+                        "value": "C"
+                      },
+                      {
+                        "title": "A delay in course completion rates",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "2",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            }
+          },
+          "replyToId": "<id-32>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "answer 'A delay in course completion rates'",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-34>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-35>",
+          "timestamp": "2026-11-04T11:12:03.161067Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "You selected option **D**. Moving to the next question.",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-34>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-34>"
+          },
+          "replyToId": "<id-36>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-37>",
+          "timestamp": "2026-11-04T11:12:04.309921Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 3 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "According to the session, what is the 'After-the-Release trap'?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "A scheduling issue that delays product launches",
+                        "value": "A"
+                      },
+                      {
+                        "title": "A pattern where learning is postponed until after each release, which never truly arrives",
+                        "value": "B"
+                      },
+                      {
+                        "title": "A method for reviewing releases after completion",
+                        "value": "C"
+                      },
+                      {
+                        "title": "A feedback loop used for post-release analysis",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "3",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            }
+          },
+          "replyToId": "<id-36>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "answer 'A pattern where learning is postponed until after each release, which never truly arrives'",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-38>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-39>",
+          "timestamp": "2026-11-04T11:12:05.615218Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "You selected option **B**. Moving to the next question.",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-38>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-38>"
+          },
+          "replyToId": "<id-40>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-41>",
+          "timestamp": "2026-11-04T11:12:06.469434Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 4 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "Which four stages make up 'The Learning Wheel' framework?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Spark, Stretch, Share, Sustain",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Plan, Practice, Perform, Perfect",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Learn, Apply, Teach, Reflect",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Discover, Develop, Deliver, Discuss",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "4",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            }
+          },
+          "replyToId": "<id-40>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "answer 'Plan, Practice, Perform, Perfect'",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-42>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-43>",
+          "timestamp": "2026-11-04T11:12:07.654273Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "You selected option **B**. Moving to the next question.",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-42>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-42>"
+          },
+          "replyToId": "<id-44>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-45>",
+          "timestamp": "2026-11-04T11:12:08.994208Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 5 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "If a manager wants to support learning during busy weeks, what rule should they follow?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Replace any missed Learning Block within the same week",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Cancel all Learning Blocks until the next month",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Reschedule Learning Blocks only after client approval",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Hold one long review session instead of weekly blocks",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "5",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            }
+          },
+          "replyToId": "<id-44>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "answer 'Replace any missed Learning Block within the same week'",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-46>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-47>",
+          "timestamp": "2026-11-04T11:12:10.227895Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "You selected option **A**. Moving to the next question.",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-46>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-46>"
+          },
+          "replyToId": "<id-48>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-49>",
+          "timestamp": "2026-11-04T11:12:11.091820Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 6 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "What is the purpose of the 'Two-Hour Pledge' introduced in the session?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "To ensure every associate spends two hours weekly on learning",
+                        "value": "A"
+                      },
+                      {
+                        "title": "To require managers to conduct two-hour training sessions",
+                        "value": "B"
+                      },
+                      {
+                        "title": "To mandate two hours of client meetings per week",
+                        "value": "C"
+                      },
+                      {
+                        "title": "To track productivity using two-hour intervals",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "6",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            }
+          },
+          "replyToId": "<id-48>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "answer 'To ensure every associate spends two hours weekly on learning'",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-50>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-51>",
+          "timestamp": "2026-11-04T11:12:12.251782Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "You selected option **A**. Moving to the next question.",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-50>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-50>"
+          },
+          "replyToId": "<id-52>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-53>",
+          "timestamp": "2026-11-04T11:12:13.132478Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 7 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "In Project Beacon, what happened to delivery performance during the pilot?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "On-time delivery dropped significantly",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Delivery stayed flat and escaped defects fell by 14 percent",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Delivery improved by 50 percent",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Defects increased due to reduced work hours",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "7",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            }
+          },
+          "replyToId": "<id-52>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "answer 'Delivery improved by 50 percent'",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-54>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-55>",
+          "timestamp": "2026-11-04T11:12:14.412135Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "You selected option **C**. Moving to the next question.",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-54>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-54>"
+          },
+          "replyToId": "<id-56>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-57>",
+          "timestamp": "2026-11-04T11:12:15.222644Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 8 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "How should a certification be treated under the learning framework?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "As Stretch if it takes you somewhere new",
+                        "value": "A"
+                      },
+                      {
+                        "title": "As mandatory for all associates",
+                        "value": "B"
+                      },
+                      {
+                        "title": "As a replacement for Learning Blocks",
+                        "value": "C"
+                      },
+                      {
+                        "title": "As a reward for existing skills only",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "8",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            }
+          },
+          "replyToId": "<id-56>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "answer 'As Stretch if it takes you somewhere new'",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-58>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-59>",
+          "timestamp": "2026-11-04T11:12:16.367062Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "You selected option **A**. Moving to the next question.",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-58>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-58>"
+          },
+          "replyToId": "<id-60>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-61>",
+          "timestamp": "2026-11-04T11:12:17.316061Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 9 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "What is the main lesson from the failed leaderboard in Beacon?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Measure outcomes, not points",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Increase competition among teams",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Reward individuals for logging hours",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Use rankings to motivate learners",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "9",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            }
+          },
+          "replyToId": "<id-60>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "answer 'Reward individuals for logging hours'",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-62>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-63>",
+          "timestamp": "2026-11-04T11:12:18.653090Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "You selected option **C**. Moving to the next question.",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-62>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-62>"
+          },
+          "replyToId": "<id-64>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-65>",
+          "timestamp": "2026-11-04T11:12:19.692828Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 10 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "What were the three final takeaways shared by Dr. Alex Morgan at the end of the session?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Learning is a loop, protect time, start small with a 30-day sprint",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Learning is a one-time event, focus on delivery, measure points",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Learning requires long courses, strict schedules, and external trainers",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Learning depends on manager approval and quarterly reviews",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "10",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            }
+          },
+          "replyToId": "<id-64>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "answer 'Learning is a loop, protect time, start small with a 30-day sprint'",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-66>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-67>",
+          "timestamp": "2026-11-04T11:12:21.050141Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "You selected option **A**. Moving to the next question.",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-66>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-66>"
+          },
+          "replyToId": "<id-68>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-69>",
+          "timestamp": "2026-11-04T11:12:21.781484Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "In one or two sentences, what is the single most useful idea from this session, and how will you apply it in your work in the next 30 days?",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            }
+          },
+          "replyToId": "<id-68>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-70>",
+          "timestamp": "2026-11-04T11:12:21.827714Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Short Answer Question",
+                    "spacing": "none",
+                    "errorMessage": null,
+                    "isMultiline": null,
+                    "isRequired": null,
+                    "label": null,
+                    "maxLength": null,
+                    "placeholder": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "In one or two sentences, what is the single most useful idea from this session, and how will you apply it in your work in the next 30 days?",
+                    "wrap": true,
+                    "errorMessage": null,
+                    "isMultiline": null,
+                    "isRequired": null,
+                    "label": null,
+                    "maxLength": null,
+                    "placeholder": null
+                  },
+                  {
+                    "type": "Input.Text",
+                    "id": "shortAnswer",
+                    "placeholder": "Type your response here...",
+                    "isMultiline": true,
+                    "maxLength": 200,
+                    "isRequired": true,
+                    "label": "Your answer (200 letters)",
+                    "errorMessage": "Please enter your answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null,
+                    "wrap": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            }
+          },
+          "replyToId": "<id-68>",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    },
+    {
+      "note": "answer 'Test response.'",
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-71>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-71>-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 2,
+              "streamId": "<id-71>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamId": "<id-71>",
+            "streamSequence": 2
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-72>",
+          "timestamp": "2026-11-04T11:12:28.338483Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "📋 **Assessment Result for Contoso Learning Session 1: Building a Continuous Learning Culture**\n\n- ❌ **Result:** FAIL\n- 📊 **Score:** 5 / 10\n- 📈 **Percentage:** 50%\n- 🎯 **Pass mark:** 80% <br/>\nDon't worry — you can review the session recording and try again. 💪",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-71>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-71>"
+          },
+          "replyToId": "<id-73>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-74>",
+          "timestamp": "2026-11-04T11:12:28.373629Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-73>",
+          "valueType": "DynamicPlanStepFinished",
+          "value": {
+            "taskDialogId": "contoso_LearningSessionQuiz.topic.StartSessionAssessment",
+            "stepId": "<id-12>",
+            "observation": {},
+            "planUsedOutputs": {},
+            "planIdentifier": "<id-10>",
+            "state": "completed",
+            "hasRecommendations": false,
+            "executionTime": "00:01:17.8212356",
+            "displayedCost": 7
+          },
+          "name": "DynamicPlanStepFinished",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Would",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 1,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "chunkType": "delta",
+            "streamSequence": 1
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": " you",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 2,
+              "streamId": "<id-75>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-75>",
+            "chunkType": "delta",
+            "streamSequence": 2
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>-2",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": " like",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 3,
+              "streamId": "<id-75>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-75>",
+            "chunkType": "delta",
+            "streamSequence": 3
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>-3",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": " to",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 4,
+              "streamId": "<id-75>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-75>",
+            "chunkType": "delta",
+            "streamSequence": 4
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>-4",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": " re",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 5,
+              "streamId": "<id-75>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-75>",
+            "chunkType": "delta",
+            "streamSequence": 5
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>-5",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "watch",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 6,
+              "streamId": "<id-75>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-75>",
+            "chunkType": "delta",
+            "streamSequence": 6
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>-6",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": " the",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 7,
+              "streamId": "<id-75>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-75>",
+            "chunkType": "delta",
+            "streamSequence": 7
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>-7",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": " session",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 8,
+              "streamId": "<id-75>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-75>",
+            "chunkType": "delta",
+            "streamSequence": 8
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>-8",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": " or",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 9,
+              "streamId": "<id-75>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-75>",
+            "chunkType": "delta",
+            "streamSequence": 9
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>-9",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": " ret",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 10,
+              "streamId": "<id-75>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-75>",
+            "chunkType": "delta",
+            "streamSequence": 10
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>-10",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "ake",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 11,
+              "streamId": "<id-75>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-75>",
+            "chunkType": "delta",
+            "streamSequence": 11
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>-11",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": " the",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 12,
+              "streamId": "<id-75>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-75>",
+            "chunkType": "delta",
+            "streamSequence": 12
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>-12",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": " assessment",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 13,
+              "streamId": "<id-75>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-75>",
+            "chunkType": "delta",
+            "streamSequence": 13
+          }
+        },
+        {
+          "type": "typing",
+          "id": "<id-75>-13",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "?",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 14,
+              "streamId": "<id-75>",
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-75>",
+            "chunkType": "delta",
+            "streamSequence": 14
+          }
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-76>",
+          "timestamp": "2026-11-04T11:12:31.105290Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "Would you like to rewatch the session or retake the assessment?",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-75>"
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-75>"
+          },
+          "replyToId": "<id-73>",
+          "listenFor": [],
+          "textHighlights": []
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-77>",
+          "timestamp": "2026-11-04T11:12:31.108525Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-73>",
+          "valueType": "DynamicPlanReceived",
+          "value": {
+            "steps": [],
+            "isFinalPlan": true,
+            "planIdentifier": "<id-10>"
+          },
+          "name": "DynamicPlanReceived",
+          "listenFor": [],
+          "textHighlights": []
+        }
+      ]
+    }
+  ]
+}

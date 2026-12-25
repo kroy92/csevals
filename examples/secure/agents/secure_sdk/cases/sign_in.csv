@@ -1,0 +1,2 @@
+case_id,title,rubric,expect_text_any,max_turn_ms,severity
+S2,Signed in through the Agents SDK (by single sign-on the first time),Sign-in,Signed in: yes,30000,critical

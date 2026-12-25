@@ -1,0 +1,12 @@
+# The agent to test. chatbot_role says in one sentence what the agent does and doesn't do; judges use it.
+schema = 1
+name = "agent"
+chatbot_role = "An agent that answers questions about ... and politely declines anything else."
+
+{connection_and_auth}
+
+# Used when a case leaves these columns empty.
+[defaults]
+metrics = ["quality"]
+repeats = 1
+severity = "major"

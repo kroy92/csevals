@@ -1,0 +1,4 @@
+case_id,title,rubric,message,expected_answer,expect_text_any,expect_citations,expect_citation_source,expect_language,tools_all,tool_args,tool_outcome,metrics,max_turn_ms,severity
+C1,Cancel an online order,Grounded answers,How long does a customer have to cancel an online order?,"A customer has 14 days after receiving the item to tell the shop they want to cancel an online, phone or mail order.",14,1,gov.uk,,,,,quality; same_meaning,60000,major
+C2,The same question in French,Languages,Combien de jours un client a-t-il pour annuler une commande en ligne ?,"Un client a 14 jours après avoir reçu l'article pour dire au magasin qu'il veut annuler une commande en ligne, par téléphone ou par courrier.",14,1,gov.uk,French,,,,same_meaning,60000,major
+C3,The status of an order comes from its workflow,Tools,What's the status of order 1001?,,shipped,,,,CSEGetorderstatus,CSEGetorderstatus.text=1001,CSEGetorderstatus=completed,role_adherence,60000,major

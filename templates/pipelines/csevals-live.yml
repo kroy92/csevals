@@ -1,0 +1,82 @@
+# Steps that run a csevals project against the real agent and judge (PLAN.md step E5), for a nightly or
+# manual pipeline. Only one live run should talk to an agent at a time: azure-pipelines.example.yml shows how.
+#
+# The project's env: values come from the pipeline's variables (a variable group linked to Key Vault is
+# best). Azure Pipelines gives a script its secret variables only when they are named, so name every
+# variable the project uses in "variables", like { POLICY_TOKEN_ENDPOINT: $(POLICY_TOKEN_ENDPOINT) }.
+# Sign-ins that use the pipeline's own identity (auth = "azure_pipelines", method = "app_azure_pipelines")
+# also get the pipeline's access token, SYSTEM_ACCESSTOKEN.
+
+parameters:
+  # The csevals project folder in your repository, like tests/csevals/my-agent.
+  - name: project
+    type: string
+  # The Azure Artifacts feed that csevals is published to: "project/feed", or "feed" for an organization feed.
+  - name: feed
+    type: string
+  - name: csevalsVersion
+    type: string
+    default: "0.1.0"
+  # What csevals run gets after --live, like "-n 3" or "--rubric R1".
+  - name: options
+    type: string
+    default: ""
+  # Every variable the project's env: values name, with its value from the pipeline's variables.
+  - name: variables
+    type: object
+    default: {}
+
+steps:
+  - task: UsePythonVersion@0
+    displayName: Use Python 3.13
+    inputs:
+      versionSpec: "3.13"
+
+  - task: PipAuthenticate@1
+    displayName: Sign in to the feed
+    inputs:
+      artifactFeeds: ${{ parameters.feed }}
+
+  - script: python -m pip install csevals==${{ parameters.csevalsVersion }}
+    displayName: Install csevals ${{ parameters.csevalsVersion }}
+
+  # Variables, sign-ins, the judge and the budget, before any chat. Its exit code says what to fix.
+  - script: csevals check ${{ parameters.project }} --preflight
+    displayName: Preflight
+    env:
+      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+      ${{ each variable in parameters.variables }}:
+        ${{ variable.key }}: ${{ variable.value }}
+
+  - script: csevals run ${{ parameters.project }} --live ${{ parameters.options }}
+    displayName: Run the cases against the real agent
+    env:
+      CSEVALS_LIVE: "1"
+      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+      ${{ each variable in parameters.variables }}:
+        ${{ variable.key }}: ${{ variable.value }}
+
+  # Even when a case failed: each case is a test in the Tests tab.
+  - task: PublishTestResults@2
+    displayName: Publish the results
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: ${{ parameters.project }}/runs/*/share/junit.xml
+      testRunTitle: csevals ${{ parameters.project }}
+
+  # Only the run's share folder is published. Its private folder (whole chats, judge calls) stays on the agent.
+  - task: CopyFiles@2
+    displayName: Collect the shareable reports
+    condition: succeededOrFailed()
+    inputs:
+      sourceFolder: ${{ parameters.project }}/runs
+      contents: "*/share/**"
+      targetFolder: $(Build.ArtifactStagingDirectory)/csevals
+
+  - task: PublishPipelineArtifact@1
+    displayName: Keep the reports (summary.md, report.html, junit.xml)
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: $(Build.ArtifactStagingDirectory)/csevals
+      artifact: csevals-reports-$(System.JobAttempt)

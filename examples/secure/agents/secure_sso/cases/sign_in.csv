@@ -1,0 +1,2 @@
+case_id,title,rubric,expect_sign_in_card,expect_text_any,max_turn_ms,severity
+S1,Signed in by single sign-on,Sign-in,yes,Signed in: yes,30000,critical

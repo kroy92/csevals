@@ -1,0 +1,73 @@
+# An example pipeline for a repository that tests its Copilot Studio agent with csevals (PLAN.md step E5).
+# Every pull request checks the project's files. Every night, and when started by hand, it runs live.
+# Change the names marked "yours" to your own.
+
+trigger: none
+
+pr:
+  branches:
+    include:
+      - main
+
+schedules:
+  - cron: "0 2 * * *" # 02:00 UTC
+    displayName: Nightly live run
+    branches:
+      include:
+        - main
+    always: true
+
+resources:
+  repositories:
+    # The csevals repository, where these templates live (yours: its project and name).
+    - repository: csevals
+      type: git
+      name: MyProject/csevals
+
+variables:
+  # The project's secrets and IDs, ideally from Key Vault (yours).
+  - group: csevals-my-agent
+
+stages:
+  - stage: check
+    displayName: Check the csevals project
+    jobs:
+      - job: check
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - template: templates/pipelines/csevals-check.yml@csevals
+            parameters:
+              project: tests/csevals/my-agent
+              feed: MyProject/csevals
+
+  - stage: live
+    displayName: Run it against the real agent
+    # Never for a pull request: only at night or when started by hand.
+    condition: and(succeeded(), in(variables['Build.Reason'], 'Schedule', 'Manual'))
+    jobs:
+      # A deployment job, so the run goes through an environment. Give that environment an "Exclusive lock"
+      # check (Pipelines > Environments > Approvals and checks): then only one live run talks to the agent at a
+      # time, and the agent's message limits hold.
+      - deployment: live
+        environment: copilot-studio-test-agent
+        # A Direct Line or app sign-in can run on a Microsoft-hosted agent. A signed-in test user
+        # (method = "user_cached") needs your self-hosted Windows agent where csevals signin was run once.
+        pool:
+          vmImage: ubuntu-latest
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - template: templates/pipelines/csevals-live.yml@csevals
+                  parameters:
+                    project: tests/csevals/my-agent
+                    feed: MyProject/csevals
+                    options: -n 3
+                    variables:
+                      MY_AGENT_TOKEN_ENDPOINT: $(MY_AGENT_TOKEN_ENDPOINT)
+                      JUDGE_FOUNDRY_URL: $(JUDGE_FOUNDRY_URL)
+                      JUDGE_TENANT_ID: $(JUDGE_TENANT_ID)
+                      JUDGE_CLIENT_ID: $(JUDGE_CLIENT_ID)
+                      JUDGE_SERVICE_CONNECTION_ID: $(JUDGE_SERVICE_CONNECTION_ID)

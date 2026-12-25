@@ -1,0 +1,32 @@
+# The same CSE-Secure agent through the Agents SDK as the signed-in test user, with the quiz's test client app
+# (delegated permission CopilotStudio.Copilots.Invoke). The agent still greets with its sign-in card, so the
+# journey's sign_in step answers it by single sign-on, as the secure_sso entry does. csevals signin saves two
+# sign-ins of the test user: one for the chat (client_id) and one for the Token exchange URL (sso_client_id).
+schema = 1
+name = "secure_sdk"
+chatbot_role = "CSE-Secure: a test agent that asks every user to sign in, then tells them whether they are signed in."
+
+[connection]
+transport = "agents_sdk"
+cloud = "Prod"
+agent_type = "published"
+environment_id = "env:SECURE_ENVIRONMENT_ID"
+schema_name = "env:SECURE_SCHEMA_NAME"
+turn_timeout_s = 60
+
+[auth]
+method = "user_device_code"
+tenant_id = "env:SECURE_TENANT_ID"
+client_id = "env:SECURE_CLIENT_ID"
+user = "env:SECURE_TEST_USER"
+sign_in = "sso"
+sso_tenant_id = "env:SECURE_TENANT_ID"
+sso_client_id = "env:SECURE_SSO_CLIENT_ID"
+sso_scope = "env:SECURE_SSO_SCOPE"
+
+# Every reply is fixed text, so plain checks decide each case and no judge is needed.
+[defaults]
+journey = "signed_in"
+metrics = []
+repeats = 1
+severity = "major"

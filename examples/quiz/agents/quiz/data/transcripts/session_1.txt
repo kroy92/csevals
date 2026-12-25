@@ -1,0 +1,54 @@
+Contoso Learning Session 1: Building a Continuous Learning Culture
+Meeting transcript
+Date
+Thursday, 12 March 2026, 3:00 PM
+Duration
+About 2 hours
+Platform
+Microsoft Teams live event, recorded
+Organizer
+Contoso Learning Engagement
+Speakers
+Sam Rivera - Host, Head of Learning Engagement
+Dr. Alex Morgan - Keynote speaker, Director of Learning Strategy
+Jordan Lee - Panelist, Delivery Excellence Lead
+Taylor Brooks - Panelist, Engineering Manager
+Drew Hayes - Panelist, HR Business Partner
+
+MADE-UP SAMPLE. Every name, project and number in this transcript is invented for the csevals examples.
+
+0:00:05 Sam Rivera
+Welcome, everyone, to the first Contoso Learning Session. Today is about building a continuous learning
+culture. Our keynote speaker is Dr. Alex Morgan, our Director of Learning Strategy.
+
+0:02:10 Dr. Alex Morgan
+Thank you, Sam. I want to start with an idea I call learning debt. Learning debt is the backlog of skills
+you know you need but keep postponing. Like technical debt, it grows quietly until it slows everything down.
+
+0:09:40 Dr. Alex Morgan
+To pay it down we ran Project Beacon, a pilot that lasted eleven weeks. We chose both enthusiastic and
+sceptical teams on purpose, so that the pilot wasn't biased toward teams that were already converted.
+
+0:16:20 Dr. Alex Morgan
+Every team in Beacon had a weekly Learning Block of two hours. The rule is simple: if a manager must move a
+Learning Block, they offer a replacement slot within the same week. A block is never just cancelled.
+
+0:24:05 Dr. Alex Morgan
+We describe the habit as the Learning Wheel, with four stages: Spark, Stretch, Share, Sustain. A spark is a
+new question, a stretch is a real task that uses it, sharing teaches it to someone else, and sustaining
+makes it part of how the team works.
+
+0:31:45 Jordan Lee
+One thing failed. In Beacon we tried a leaderboard of learning minutes, and people gamed it. The lesson we
+took away was to measure outcomes, not points.
+
+0:38:30 Dr. Alex Morgan
+That is also why we made the Two-Hour Pledge: two hours a week for learning that takes you somewhere new. A
+certification counts only if it takes you somewhere new, not if it repeats what you already do.
+
+0:47:15 Taylor Brooks
+Managers asked who decides what people learn. We settled on a compromise: mandate the why, choose the how.
+We mandate one topic per quarter, and each person chooses how to learn it.
+
+1:52:40 Sam Rivera
+In our final poll, the biggest barrier to learning at work was not enough time. Thank you all for joining.

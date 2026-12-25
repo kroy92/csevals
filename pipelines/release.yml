@@ -1,0 +1,56 @@
+# Release csevals (PLAN.md step E4): when a version tag like v0.1.0 is pushed, build the wheel and publish
+# it to the team's Azure Artifacts feed with twine. Projects then install it with pip install csevals==0.1.0.
+#
+# Before the first release (PLAN.md section 12, question 12): the approved PyPI proxy only serves downloads,
+# so csevals needs a feed it can publish to, with the proxy as its upstream. Put that feed's name below.
+
+trigger:
+  tags:
+    include:
+      - v*
+
+pr: none
+
+variables:
+  # Packages come only from the approved feed.
+  PIP_INDEX_URL: https://packagefeedproxy.microsoft.io/pypi/simple/
+  # The Azure Artifacts feed to publish to: its name, and for TwineAuthenticate "project/feed" (just the
+  # feed's name for a feed of the whole organization).
+  FEED_NAME: csevals
+  ARTIFACT_FEED: csevals/csevals
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UsePythonVersion@0
+    displayName: Use Python 3.13
+    inputs:
+      versionSpec: "3.13"
+
+  - script: python -m pip install -r requirements.lock.txt -r requirements-dev.lock.txt && python -m pip install . --no-deps
+    displayName: Install the pinned packages and csevals
+
+  # A wheel is published only under its own version number, and only with a changelog entry for it.
+  - script: |
+      set -e
+      version=$(Build.SourceBranchName)
+      version=${version#v}
+      test "$(csevals --version)" = "csevals $version" || { echo "The tag says $version, but csevals/__init__.py says $(csevals --version)."; exit 1; }
+      grep -q "^## $version" CHANGELOG.md || { echo "CHANGELOG.md has no '## $version' heading."; exit 1; }
+    displayName: The tag, the version and the changelog agree
+
+  - script: python -m csevals selftest
+    displayName: Offline tests
+
+  - script: python -m pip wheel . --no-deps --wheel-dir dist
+    displayName: Build the wheel
+
+  # TwineAuthenticate writes a .pypirc file for the feed and names it in PYPIRC_PATH; no password is stored.
+  - task: TwineAuthenticate@1
+    displayName: Sign in to the feed
+    inputs:
+      artifactFeed: $(ARTIFACT_FEED)
+
+  - script: python -m twine upload -r $(FEED_NAME) --config-file $(PYPIRC_PATH) dist/*.whl
+    displayName: Publish the wheel to the feed

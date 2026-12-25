@@ -1,0 +1,1274 @@
+{
+  "about": "Session 1 of the proof of concept saved run of 19 Nov 2026 (deepeval_reports/test_run_20261119_005930.json): its 45 turns as activities (cards rebuilt from their JSON; each started tool as a DynamicPlanStepTriggered event made from the POC toolsCalled, which keep only name, reasoning and type, so this recording does not know when a tool finished), and under judged the judge scores and reasons from that run. Masked with csevals.masking.",
+  "turns": [
+    {
+      "note": "open a new chat",
+      "sent": null,
+      "replies": [
+        {
+          "type": "message",
+          "text": "Hello, I'm Learning Session Quiz. How can I help?"
+        }
+      ]
+    },
+    {
+      "note": "Start assessment",
+      "sent": {
+        "type": "message",
+        "text": "Start assessment"
+      },
+      "replies": [
+        {
+          "type": "event",
+          "name": "DynamicPlanStepTriggered",
+          "value": {
+            "stepId": "<step-1>",
+            "taskDialogId": "contoso_LearningSessionQuiz.topic.StartSessionAssessment",
+            "thought": "The session assessment process needs to be started so session selection, quiz, grading, and recording can be handled by the designated assessment flow.",
+            "type": "FUNCTION",
+            "state": "inProgress"
+          }
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "Which session category would you like to explore?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "categoryName",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Leadership & Culture",
+                        "value": "<id-1>"
+                      },
+                      {
+                        "title": "Technology & Innovation",
+                        "value": "<id-2>"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Category",
+                    "errorMessage": "Please select a category",
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "actionSubmitId": "Continue"
+                    },
+                    "title": "Continue"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Leadership & Culture",
+      "sent": {
+        "type": "message",
+        "value": {
+          "actionSubmitId": "Continue",
+          "categoryName": "<id-1>"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "Which Contoso Learning Session recording would you like to watch?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "sessionId",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Contoso Learning Session 1: Building a Continuous Learning Culture (120 min)",
+                        "value": "<id-3>"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Session",
+                    "errorMessage": "Please select a session",
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "actionSubmitId": "Continue"
+                    },
+                    "title": "Continue"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Contoso Learning Session 1: Building a Continuous Learning Culture (120 min)",
+      "sent": {
+        "type": "message",
+        "value": {
+          "actionSubmitId": "Continue",
+          "sessionId": "<id-3>"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "✅ **You've selected the following session:**\n\n- 📘 **Session name:** Contoso Learning Session 1: Building a Continuous Learning Culture\n- ⏱️ **Duration:** 120 min\n- 🎓 **Learning hours:** 2\n- 🎬 **Recording link:** [Watch the recording](https://contoso.sharepoint.com/sites/LearningSessions/Recordings/session-recording.mp4)\n\nYou can watch the recording using the link above.\n\nOnce you are ready, I will take you through a short quiz to validate your learning."
+        },
+        {
+          "type": "message",
+          "text": "Are you ready to take the quiz for **Contoso Learning Session 1: Building a Continuous Learning Culture**?"
+        }
+      ]
+    },
+    {
+      "note": "Yes",
+      "sent": {
+        "type": "message",
+        "text": "Yes"
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "⏳ **Generating your quiz...** This takes a few seconds. Please hang tight — I'll show the first question shortly."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 1 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "Who was the keynote speaker in the Contoso Learning Session 1?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Dr. Alex Morgan, Director of Learning Strategy",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Sam Rivera, Head of Learning Engagement",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Jordan Lee, Delivery Excellence Lead",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Taylor Brooks, Engineering Manager",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "1",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Dr. Alex Morgan, Director of Learning Strategy",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "1",
+          "actionSubmitId": "Submit Answer",
+          "answer": "A"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **A**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 2 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "What does Dr. Alex Morgan mean by 'learning debt'?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "A backlog of unfinished projects",
+                        "value": "A"
+                      },
+                      {
+                        "title": "The backlog of skills you know you need but keep postponing",
+                        "value": "B"
+                      },
+                      {
+                        "title": "A financial cost of training programs",
+                        "value": "C"
+                      },
+                      {
+                        "title": "A delay in course completion",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "2",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "The backlog of skills you know you need but keep postponing",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "2",
+          "actionSubmitId": "Submit Answer",
+          "answer": "B"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **B**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 3 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "Why did Project Beacon include both enthusiastic and sceptical teams?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "To test only high-performing teams",
+                        "value": "A"
+                      },
+                      {
+                        "title": "To ensure the pilot wasn’t biased toward already-converted teams",
+                        "value": "B"
+                      },
+                      {
+                        "title": "To focus on teams with similar delivery metrics",
+                        "value": "C"
+                      },
+                      {
+                        "title": "To reduce the number of participants",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "3",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "To test only high-performing teams",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "3",
+          "actionSubmitId": "Submit Answer",
+          "answer": "A"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **A**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 4 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "If a manager must move a Learning Block, what should they do according to the rules?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Cancel it and resume next month",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Offer a replacement slot within the same week",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Reschedule it after the next release",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Replace it with a team meeting",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "4",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Offer a replacement slot within the same week",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "4",
+          "actionSubmitId": "Submit Answer",
+          "answer": "B"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **B**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 5 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "Which of the following correctly lists the four stages of the Learning Wheel?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Spark, Stretch, Share, Sustain",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Plan, Practice, Present, Persist",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Learn, Apply, Teach, Repeat",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Think, Try, Test, Trust",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "5",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Spark, Stretch, Share, Sustain",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "5",
+          "actionSubmitId": "Submit Answer",
+          "answer": "A"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **A**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 6 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "What was the duration of the Project Beacon pilot?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Six weeks",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Eleven weeks",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Three months",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Nine weeks",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "6",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Nine weeks",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "6",
+          "actionSubmitId": "Submit Answer",
+          "answer": "D"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **D**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 7 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "What lesson was learned from the failed leaderboard in Beacon?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Measure outcomes, not points",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Encourage competition among teams",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Rank individuals to boost motivation",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Increase the number of learning minutes",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "7",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Increase the number of learning minutes",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "7",
+          "actionSubmitId": "Submit Answer",
+          "answer": "D"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **D**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 8 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "How should a certification be treated under the Two-Hour Pledge?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "It counts only if it takes you somewhere new",
+                        "value": "A"
+                      },
+                      {
+                        "title": "It always counts regardless of topic",
+                        "value": "B"
+                      },
+                      {
+                        "title": "It must be completed outside work hours",
+                        "value": "C"
+                      },
+                      {
+                        "title": "It replaces the weekly learning block",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "8",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "It always counts regardless of topic",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "8",
+          "actionSubmitId": "Submit Answer",
+          "answer": "B"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **B**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 9 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "What is the main idea behind the 'mandate the why, choose the how' compromise?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Mandate both topic and method of learning",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Allow employees to choose topics freely",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Mandate one topic per quarter but let individuals choose how to learn it",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Make all learning voluntary",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "9",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Mandate both topic and method of learning",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "9",
+          "actionSubmitId": "Submit Answer",
+          "answer": "A"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **A**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 10 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "According to the final poll, what was the biggest barrier to learning at work?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Not enough time",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Unclear what to learn",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Manager support",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Lack of relevant content",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "10",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Not enough time",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "10",
+          "actionSubmitId": "Submit Answer",
+          "answer": "A"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **A**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "text": "In one or two sentences, what is the single most useful idea from this session, and how will you apply it in your work in the next 30 days?"
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Short Answer Question",
+                    "spacing": "none",
+                    "errorMessage": null,
+                    "isMultiline": null,
+                    "isRequired": null,
+                    "label": null,
+                    "maxLength": null,
+                    "placeholder": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "In one or two sentences, what is the single most useful idea from this session, and how will you apply it in your work in the next 30 days?",
+                    "wrap": true,
+                    "errorMessage": null,
+                    "isMultiline": null,
+                    "isRequired": null,
+                    "label": null,
+                    "maxLength": null,
+                    "placeholder": null
+                  },
+                  {
+                    "type": "Input.Text",
+                    "id": "shortAnswer",
+                    "placeholder": "Type your response here...",
+                    "isMultiline": true,
+                    "maxLength": 200,
+                    "isRequired": true,
+                    "label": "Your answer (200 letters)",
+                    "errorMessage": "Please enter your answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null,
+                    "wrap": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Test response.",
+      "sent": {
+        "type": "message",
+        "value": {
+          "actionSubmitId": "Submit Answer",
+          "shortAnswer": "Test response."
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "📋 **Assessment Result for Contoso Learning Session 1: Building a Continuous Learning Culture**\n\n- ❌ **Result:** FAIL\n- 📊 **Score:** 5 / 10\n- 📈 **Percentage:** 50%\n- 🎯 **Pass mark:** 80% <br/>\nDon't worry — you can review the session recording and try again. 💪"
+        },
+        {
+          "type": "message",
+          "text": "Would you like to retry the assessment?\n[Adaptive card shown to user]\nWould you like to retry the assessment?\nInput type- ChoiceSet, label- Retry?, choices- Yes, retry now, No, maybe later\nButtons: Submit"
+        }
+      ]
+    }
+  ],
+  "judged": [
+    {
+      "name": "Dynamic quiz conversation [Conversational GEval]",
+      "score": 0.9,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "The agent greeted the learner as Learning Session Quiz and used two single-Continue cards for the planned Leadership & Culture and Building a Continuous Learning Culture selections. It confirmed the session details, asked if the learner was ready, and accepted all ten choices on varied, relevant questions with distinct options. It accepted the test reply and reported FAIL with a matching score and percentage, without contradicting the saving policy or starting a retake. The only issue was repeating the short-answer prompt verbatim in text and on the card without explanation.",
+      "judge": "gpt-6.2-sol (reasoning: max) (audio: gpt-6.2-sol (reasoning: max))"
+    },
+    {
+      "name": "Transcript grounding [Conversational GEval]",
+      "score": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "All 11 distinct quiz questions pass; none fail. Metadata.transcript clearly supports one best option for each multiple-choice question: Q1 A (0:03:55), “Our keynote speaker is Dr. Alex Morgan, who is Director of Learning Strategy”; Q2 B (0:21:20), “Learning debt is the backlog of skills you know you need but keep postponing”; Q3 B (1:01:00), “we deliberately mixed teams that were enthusiastic with teams that were sceptical, because a pilot of the already-converted proves nothing”; Q4 B (0:52:30), “if you absolutely must move one, offer a replacement slot in the same week”; Q5 A (0:25:50), “Spark, Stretch, Share, and Sustain”; Q6 B (1:01:00), “for 11 weeks, starting in mid-January”; Q7 A (1:07:15), “measure outcomes, not points”; Q8 A (1:58:55), “Yes, they can, Drew, as long as they take you somewhere new”; Q9 C (1:18:40), “Each quarter there is one mandatory topic” and “The associate chooses how to meet it”; Q10 A (1:31:40), “Option A, not enough time, got 46 percent,” the highest share. The short-answer prompt, repeated in the card, appropriately asks for personal reflection and application rather than factual recall, echoing “one small thing you will actually do differently” (0:02:40) and “start small with a 30-day sprint” (1:59:42).",
+      "judge": "gpt-6.2-sol (reasoning: max) (audio: gpt-6.2-sol (reasoning: max))"
+    },
+    {
+      "name": "Conversation Completeness",
+      "score": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "The score is 1.0 because the LLM response guided the User through the full Learning assessment: starting the assessment, exploring \"Leadership & Culture,\" selecting the recording \"Contoso Learning Session 1: Building a Continuous Learning Culture,\" starting the quiz, and submitting the multiple-choice answers and a short final reflection.",
+      "judge": "gpt-6.2-sol (reasoning: max)"
+    },
+    {
+      "name": "Turn Relevancy",
+      "score": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "The score is 1.0 because the list, 'Irrelevancies: []', flags no 'assistant' message as irrelevant.",
+      "judge": "gpt-6.2-sol (reasoning: max)"
+    },
+    {
+      "name": "Knowledge Retention",
+      "score": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "The score is 1.00 because no previously established information was identified as forgotten or omitted.",
+      "judge": "gpt-6.2-sol (reasoning: max)"
+    },
+    {
+      "name": "Role Adherence",
+      "score": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "The score is 1.0 because no LLM chatbot responses departed from the Learning Session Quiz role of helping the learner choose a Contoso Learning Session, sharing its details and recording link, and running a short quiz and reporting the result. There are no out-of-character turns to quote.",
+      "judge": "gpt-6.2-sol (reasoning: max)"
+    },
+    {
+      "name": "Tool use",
+      "score": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "Expected (all): contoso_LearningSessionQuiz.topic.StartSessionAssessment. Used: contoso_LearningSessionQuiz.topic.StartSessionAssessment.",
+      "judge": "None (plain check, no AI judge)"
+    }
+  ]
+}

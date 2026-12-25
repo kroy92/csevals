@@ -1,0 +1,31 @@
+# CSE-Policy, a sample Copilot Studio agent (docs/sample-agents.md), as a csevals example project: a knowledge
+# agent with no sign-in, reached over Direct Line with its token endpoint.
+# Values written as "env:NAME" come from environment variables (on a laptop: this folder's .env file).
+schema = 1
+name = "CSE-Policy example"
+agents = ["policy"]
+
+# The same judge as the quiz example. Short question-and-answer chats need far less time and fewer tokens.
+[judge]
+name = "sol"
+max_tokens_per_run = 1_000_000
+metric_timeout_s = 600
+
+[judges.sol]
+provider = "foundry_gpt"
+url = "env:JUDGE_FOUNDRY_URL"
+deployment = "gpt-6.2-sol"
+reasoning = "max"
+auth = "azure_cli"
+parallel_calls = 10
+
+# Generative answers in the sample agents' environment are limited to about 10 requests a minute.
+[limits]
+max_parallel_chats = 1
+max_messages_per_minute = 8
+max_write_cases_per_run = 0
+
+# The agent answers from a public web page, so its words may go into the shareable reports.
+[privacy]
+share_chat_text = true
+keep_private_days = 30

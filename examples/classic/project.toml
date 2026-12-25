@@ -1,0 +1,34 @@
+# CSE-Classic, a sample Copilot Studio agent (docs/sample-agents.md), as a csevals example project: a classic
+# (trigger-phrase) agent with fixed replies, cards, quick replies, a handoff and a slow tool, over Direct Line.
+# Values written as "env:NAME" come from environment variables (on a laptop: this folder's .env file).
+schema = 1
+name = "CSE-Classic example"
+# classic_secret is the same agent, reached with its Direct Line secret instead of its token endpoint.
+agents = ["classic", "classic_secret"]
+
+# Every reply is fixed text, so the cases use no judged metrics. A live run's preflight still checks the judge,
+# so it is set up as in the other examples.
+[judge]
+name = "sol"
+max_tokens_per_run = 100_000
+metric_timeout_s = 600
+
+[judges.sol]
+provider = "foundry_gpt"
+url = "env:JUDGE_FOUNDRY_URL"
+deployment = "gpt-6.2-sol"
+reasoning = "max"
+auth = "azure_cli"
+parallel_calls = 10
+
+# Classic topics make no generative requests, so the 10-a-minute generative limit doesn't apply here: three
+# chats may run at once, and 60 messages a minute only keeps a run from flooding the agent.
+[limits]
+max_parallel_chats = 3
+max_messages_per_minute = 60
+max_write_cases_per_run = 0
+
+# The agent's replies are fixed sample texts, so they may go into the shareable reports.
+[privacy]
+share_chat_text = true
+keep_private_days = 30

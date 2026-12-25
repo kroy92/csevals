@@ -1,0 +1,40 @@
+# Secrets and local settings: never committed
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Python, build and tool caches
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tmp/
+
+# DeepEval's own files (csevals runs DeepEval read-only, so it writes none; listed here in case one escapes)
+.deepeval/
+.deepeval-cache.json
+.latest_run_full.json
+.latest_test_run.json
+
+# Run output: published as pipeline artifacts, never committed
+runs/
+history/
+recordings/
+# ...except the masked recordings the offline tests and the quiz example replay
+!tests/fixtures/recordings/
+!examples/quiz/agents/quiz/recordings/
+!examples/policy/agents/policy/recordings/
+!examples/classic/agents/classic/recordings/
+!examples/classic/agents/classic_secret/recordings/
+!examples/orders/agents/orders/recordings/
+!examples/secure/agents/secure_sso/recordings/
+!examples/secure/agents/secure_sdk/recordings/
+!examples/copilot/agents/copilot_app/recordings/
+!examples/copilot/agents/copilot_user/recordings/

@@ -1,0 +1,7 @@
+# What the judge checks. PLAN.md section 5.5 lists every kind of metric.
+schema = 1
+pass_mark = 0.75
+
+# Relevance, groundedness, completeness and abstention, like Copilot Studio's General quality method.
+[metric.quality]
+kind = "answer_quality"

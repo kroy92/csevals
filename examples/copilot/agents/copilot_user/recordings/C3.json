@@ -1,0 +1,411 @@
+{
+  "about": "Recorded with csevals record on 2026-12-25 over agents_sdk.",
+  "turns": [
+    {
+      "note": "open a new chat",
+      "sent": null,
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "received_ms": 1786
+        },
+        {
+          "type": "typing",
+          "id": "<id-3>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Loading Agent...",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "streamId": "",
+              "streamResult": "",
+              "feedbackLoopEnabled": false,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          },
+          "received_ms": 2105
+        },
+        {
+          "type": "typing",
+          "id": "<id-3>-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Hello! I'm CSE-Copilot. How can I help you today?",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 2,
+              "streamId": "<id-3>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-3>",
+            "chunkType": "replace",
+            "streamSequence": 2
+          },
+          "received_ms": 2111
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-5>",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_copilot",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-6>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "Hello! I'm CSE-Copilot. How can I help you today?",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-3>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-3>"
+          },
+          "replyToId": "<id-7>",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 2111
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-8>",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_copilot",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-6>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-7>",
+          "name": "turn.complete",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 2119
+        }
+      ]
+    },
+    {
+      "note": "type 'What's the status of order 1001?'",
+      "sent": {
+        "type": "message",
+        "text": "What's the status of order 1001?"
+      },
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "received_ms": 967
+        },
+        {
+          "type": "typing",
+          "id": "<id-9>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Loading Agent...",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "streamId": "",
+              "streamResult": "",
+              "feedbackLoopEnabled": false,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          },
+          "received_ms": 4262
+        },
+        {
+          "type": "typing",
+          "id": "<id-9>-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Calling CSE Get order status...",
+          "entities": [
+            {
+              "type": "toolCall",
+              "toolCallId": "toolu_016TYX2KgAimySDUjFR2eRNo",
+              "toolName": "CSEGetorderstatus",
+              "toolDisplayName": "CSE Get order status",
+              "componentSchemaName": "cse_copilot.tool.CSEGetorderstatus_j-d",
+              "toolCategory": "Flow",
+              "description": "CSE-Orders' tool: the status of an order (1001 is Shipped, any other is Not found).",
+              "toolKind": "tool",
+              "status": "started",
+              "filledParameters": {
+                "text": "1001"
+              },
+              "unfilledParameters": [],
+              "hiddenFilledParameters": {},
+              "hiddenUnfilledParameters": []
+            },
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 2,
+              "streamId": "<id-9>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamId": "<id-9>",
+            "streamSequence": 2
+          },
+          "received_ms": 7631
+        },
+        {
+          "type": "typing",
+          "id": "<id-9>-2",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "CSE Get order status completed",
+          "entities": [
+            {
+              "type": "toolCall",
+              "toolCallId": "toolu_016TYX2KgAimySDUjFR2eRNo",
+              "toolName": "CSEGetorderstatus",
+              "toolDisplayName": "CSE Get order status",
+              "componentSchemaName": "cse_copilot.tool.CSEGetorderstatus_j-d",
+              "toolCategory": "Flow",
+              "description": "CSE-Orders' tool: the status of an order (1001 is Shipped, any other is Not found).",
+              "toolKind": "tool",
+              "status": "completed",
+              "filledParameters": {
+                "text": "1001"
+              },
+              "durationMs": 1968,
+              "result": "{\"status\":\"Shipped\"}"
+            },
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 3,
+              "streamId": "<id-9>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamId": "<id-9>",
+            "streamSequence": 3
+          },
+          "received_ms": 9592
+        },
+        {
+          "type": "typing",
+          "id": "<id-9>-3",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Order 1001 has sh",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 4,
+              "streamId": "<id-9>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-9>",
+            "chunkType": "delta",
+            "streamSequence": 4
+          },
+          "received_ms": 10421
+        },
+        {
+          "type": "typing",
+          "id": "<id-9>-4",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "ipped.",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "streaming",
+              "streamSequence": 5,
+              "streamId": "<id-9>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "streaming",
+            "streamId": "<id-9>",
+            "chunkType": "delta",
+            "streamSequence": 5
+          },
+          "received_ms": 10421
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-10>",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_copilot",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-6>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "Order 1001 has shipped.",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-9>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-9>"
+          },
+          "replyToId": "<id-11>",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 10525
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-12>",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_copilot",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-6>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-11>",
+          "value": {
+            "turnId": "<id-11>"
+          },
+          "name": "turn.complete",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 10532
+        }
+      ]
+    }
+  ]
+}

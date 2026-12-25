@@ -1,0 +1,2 @@
+case_id,title,rubric,enabled,message,expected_answer,expect_text_any,metrics,max_turn_ms,severity
+C1,Cancel an online order as an app with no user,Grounded answers,no,How long does a customer have to cancel an online order?,"A customer has 14 days after receiving the item to tell the shop they want to cancel an online, phone or mail order.",14,quality; same_meaning,60000,major

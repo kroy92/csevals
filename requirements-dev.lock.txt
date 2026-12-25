@@ -1,0 +1,19 @@
+# Exact versions of the development tools (coverage, ruff, twine) and what they need (step A1, 2026-12-22).
+# Development only: projects that use csevals never install these.
+# Source of packages: https://packagefeedproxy.microsoft.io/pypi/simple/
+# Install: .\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt -r requirements-dev.lock.txt
+coverage==7.18.0
+docutils==0.23.1
+id==1.6.1
+jaraco.classes==3.4.0
+jaraco.context==6.1.2
+jaraco.functools==4.6.0
+keyring==25.7.0
+more-itertools==11.2.1
+nh3==0.3.8
+pywin32-ctypes==0.2.3
+readme_renderer==46.0
+requests-toolbelt==1.0.0
+rfc3986==2.0.0
+ruff==0.17.7
+twine==7.0.0

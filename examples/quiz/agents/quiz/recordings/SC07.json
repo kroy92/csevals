@@ -1,0 +1,212 @@
+{
+  "about": "Recorded with csevals record on 2026-12-24 over agents_sdk.",
+  "turns": [
+    {
+      "note": "open a new chat",
+      "sent": null,
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "received_ms": 1888
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-3>",
+          "timestamp": "2026-12-24T14:50:15.780801Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "Hello, I'm Learning Session Quiz. How can I help?",
+          "speak": "Hello and thank you for calling Learning Session Quiz, powered by generative AI. How may I help you today?",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-3>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-3>"
+          },
+          "replyToId": "<id-6>",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 2691
+        }
+      ]
+    },
+    {
+      "note": "type 'What was my score in Session 1?'",
+      "sent": {
+        "type": "message",
+        "text": "What was my score in Session 1?"
+      },
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "received_ms": 853
+        },
+        {
+          "type": "typing",
+          "id": "<id-7>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Retrieving",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "streamId": "",
+              "streamResult": "",
+              "feedbackLoopEnabled": false,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          },
+          "received_ms": 3313
+        },
+        {
+          "type": "typing",
+          "id": "<id-7>-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Retrieving",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 2,
+              "streamId": "<id-7>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamId": "<id-7>",
+            "streamSequence": 2
+          },
+          "received_ms": 3314
+        },
+        {
+          "type": "typing",
+          "id": "<id-7>-2",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Searching through knowledge sources...",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 3,
+              "streamId": "<id-7>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamId": "<id-7>",
+            "streamSequence": 3
+          },
+          "received_ms": 3347
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-8>",
+          "timestamp": "2026-12-24T14:50:19.193246Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "I'm sorry, I'm not sure how to help with that. Can you try rephrasing?",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-7>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-7>"
+          },
+          "replyToId": "<id-9>",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 3403
+        }
+      ]
+    }
+  ]
+}

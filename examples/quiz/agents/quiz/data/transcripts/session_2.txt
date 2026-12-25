@@ -1,0 +1,48 @@
+Contoso Learning Session 2: Responsible AI in Everyday Work
+Meeting transcript
+Date
+Thursday, 19 March 2026, 3:00 PM
+Duration
+About 2 hours
+Platform
+Microsoft Teams live event, recorded
+Organizer
+Contoso Learning Engagement
+Speakers
+Sam Rivera - Host, Head of Learning Engagement
+Avery Grant - Keynote speaker, Responsible AI Lead
+Jordan Lee - Panelist, Delivery Excellence Lead
+Riley Chen - Panelist, Security Architect
+
+MADE-UP SAMPLE. Every name, project and number in this transcript is invented for the csevals examples.
+
+0:00:05 Sam Rivera
+Welcome to the second Contoso Learning Session: Responsible AI in Everyday Work, with Avery Grant.
+
+0:03:20 Avery Grant
+There are three kinds of AI risk in everyday work: input risk, output risk, and use risk. Input risk is
+what you put in, output risk is what comes back, and use risk is what you do with it.
+
+0:11:50 Avery Grant
+So before using any AI tool for work, take the Pause Test: four questions. What data am I sharing? Is this
+tool approved for it? Who will check the output? Where will the result go?
+
+0:19:30 Avery Grant
+Our data traffic light has three colours. Green is public, amber is internal, and red is restricted. Red
+data needs Tier 3 approval. A document that is mostly amber but contains one customer name becomes red
+until the sensitive part is removed.
+
+0:28:10 Avery Grant
+Here is the Almost-Leak story. Someone pasted red data with customer account numbers into a public chatbot
+to save time. A colleague noticed before anything was sent on. The lesson: the fastest way is not the safe
+way, and the Pause Test costs forty seconds.
+
+0:36:45 Riley Chen
+Human-in-the-loop means a person reviews and approves AI output before it is acted on.
+
+0:44:20 Avery Grant
+Approvals come in three tiers: self-serve, manager review, and the AI Review Board. If a manager doesn't
+answer a Tier 2 review request within two working days, escalate to the manager's manager or the AI helpdesk.
+
+1:55:10 Avery Grant
+Three takeaways: pause before you prompt, know your colour, and log it and own it. Thank you.

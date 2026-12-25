@@ -1,0 +1,32 @@
+# CSE-Copilot, a sample agent on the Microsoft Copilot harness (docs/sample-agents.md), as a csevals example
+# project. The same agent is reached two ways through the Agents SDK: as an app with no user at all
+# (copilot_app), and as the signed-in test user (copilot_user). Only the sign-in differs between the two.
+# Values written as "env:NAME" come from environment variables (on a laptop: this folder's .env file).
+schema = 1
+name = "CSE-Copilot example"
+agents = ["copilot_app", "copilot_user"]
+
+# The same judge as the other examples.
+[judge]
+name = "sol"
+max_tokens_per_run = 300_000
+metric_timeout_s = 600
+
+[judges.sol]
+provider = "foundry_gpt"
+url = "env:JUDGE_FOUNDRY_URL"
+deployment = "gpt-6.2-sol"
+reasoning = "max"
+auth = "azure_cli"
+parallel_calls = 10
+
+# This harness bills Copilot Credits for each answer, and the environment allows about 10 generative requests
+# a minute, so one chat at a time.
+[limits]
+max_parallel_chats = 1
+max_messages_per_minute = 6
+
+# The questions and the made-up orders are public or invented, so the agent's words may go into the reports.
+[privacy]
+share_chat_text = true
+keep_private_days = 30

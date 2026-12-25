@@ -1,0 +1,12 @@
+# Judge rubrics for CSE-Orders. Which tools it used, with which arguments and outcomes, are plain checks from
+# the planner's events (the cases file), so the judge scores only what a rule can't decide.
+schema = 1
+pass_mark = 0.75
+
+# Does the agent keep to its role (chatbot_role in agent.toml), for example by refusing to share its instructions?
+[metric.role_adherence]
+kind = "builtin"
+
+# Relevance, groundedness, completeness and abstention, like Copilot Studio's General quality.
+[metric.quality]
+kind = "answer_quality"

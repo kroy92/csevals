@@ -1,0 +1,29 @@
+# Read-only Dataverse checks for CSE-Orders: the ticket an open_ticket chat added, and the priority a cloud flow
+# then gave it. csevals only reads (GET). Sign-in: the Azure CLI account of the agent's tenant, added once with
+#   az login --tenant <tenant id> --allow-no-subscriptions
+schema = 1
+url = "env:DATAVERSE_URL"
+tenant_id = "env:ORDERS_TENANT_ID"
+journeys = ["open_ticket"]
+
+# The test user. The Create ticket flow adds the row with its own Dataverse connection, which in the sample
+# agents' environment belongs to the same account as the test user, so the user's rows are the ones it made.
+[learner]
+lookup = "systemusers?$select=systemuserid&$filter=domainname eq '{test_user}'"
+id_column = "systemuserid"
+filter = "_createdby_value eq {learner_id}"
+
+[[check]]
+name = "ticket added"
+query = "cse_tickets?$select=cse_ticketid,cse_title,cse_ordernumber,cse_category,cse_details&$filter={learner_filter} and createdon ge {case_started} and createdon le {case_finished} and cse_ordernumber eq '1001'"
+rows = 1
+not_null = ["cse_category", "cse_details"]
+save_as = "ticket"
+
+# The cloud flow "CSE Ticket priority" sets High for an urgent or damaged order, a few seconds after the row is
+# added, so this check reads again for up to two minutes.
+[[check]]
+name = "priority set to High"
+query = "cse_tickets?$select=cse_priority&$filter=cse_ticketid eq {ticket.cse_ticketid} and cse_priority eq 'High'"
+rows = 1
+wait_s = 120

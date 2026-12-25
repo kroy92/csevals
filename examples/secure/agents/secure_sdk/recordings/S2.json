@@ -1,0 +1,129 @@
+{
+  "about": "Recorded with csevals record on 2026-12-25 over agents_sdk.",
+  "turns": [
+    {
+      "note": "open a new chat",
+      "sent": null,
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "received_ms": 2168
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-3>",
+          "timestamp": "2026-12-25T08:28:09.376900Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_secure",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "Hello, I'm CSE-Secure. How can I help?",
+          "speak": "Hello and thank you for calling CSE-Secure, powered by generative AI. How may I help you today?",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-3>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-3>"
+          },
+          "replyToId": "<id-6>",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 3335
+        }
+      ]
+    },
+    {
+      "note": "type 'Am I signed in?'",
+      "sent": {
+        "type": "message",
+        "text": "Am I signed in?"
+      },
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "received_ms": 1017
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-7>",
+          "timestamp": "2026-12-25T08:28:11.263811Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_secure",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "Signed in: yes",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-7>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-7>"
+          },
+          "replyToId": "<id-8>",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 1535
+        }
+      ]
+    }
+  ]
+}

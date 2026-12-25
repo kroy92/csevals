@@ -1,0 +1,49 @@
+Contoso Learning Session 3: Customer-Centric Innovation - From Insight to Impact
+Meeting transcript
+Date
+Thursday, 26 March 2026, 3:00 PM
+Duration
+About 2 hours
+Platform
+Microsoft Teams live event, recorded
+Organizer
+Contoso Learning Engagement
+Speakers
+Sam Rivera - Host, Head of Learning Engagement
+Robin Ellis - Keynote speaker, Customer Experience Design Lead
+Casey Quinn - Panelist, Product Owner
+Taylor Brooks - Panelist, Engineering Manager
+
+MADE-UP SAMPLE. Every name, project and number in this transcript is invented for the csevals examples.
+
+0:00:05 Sam Rivera
+Welcome to the third Contoso Learning Session. The Contoso Learning Sessions are meant to be practical: real
+stories that teams can use immediately. Today Robin Ellis talks about customer-centric innovation.
+
+0:04:30 Robin Ellis
+My model has three gaps, in this order: the Need Gap, the Delivery Gap, and the Value Gap. The Need Gap is
+building something nobody needs. The Delivery Gap is building it badly. The Value Gap is when a feature works
+perfectly, but customers don't notice its absence.
+
+0:13:15 Robin Ellis
+At Fabrikam Freight, the brief said dispatchers wanted dashboards with live positions. When we observed the
+dispatchers, the real need was receiving alerts for exceptions rather than dashboards.
+
+0:21:40 Robin Ellis
+We listen in two loops. Loop 1 is what customers say; Loop 2 is what they do. Our Customer Advisory Council
+gives us a permanent customer voice through regular meetings.
+
+0:30:05 Robin Ellis
+We build in a Six-Week MVP Rhythm. Viable means valuable for learning, not ready for large-scale
+deployment. At week six we decide: continue, change or stop.
+
+0:38:50 Casey Quinn
+Project Harbor failed because we ignored the Need Gap and skipped the week-six decision.
+
+0:52:30 Robin Ellis
+In the journey-mapping exercise, remember that every pain point must be checked against both Loop 1 and
+Loop 2 evidence. My five rules for reconciling the two loops: behavior beats opinion; use two sources;
+keep a Say-Do Register; do 8 interviews and 3 shadowing sessions; close every finding within 30 days.
+
+1:56:00 Robin Ellis
+To finish: close the three gaps, listen twice, and decide at week six. Thank you.

@@ -1,0 +1,13 @@
+# The agent greets with a sign-in card, which the sign_in step answers by single sign-on. Over the Agents SDK
+# the chat is the test user's own account, and the agent remembers that account's sign-in, so the card comes
+# only the first time: only_if_asked lets the step do nothing when there is no card.
+schema = 1
+description = "Sign in by single sign-on if the agent asks, then ask the agent whether the user is signed in"
+
+[[step]]
+sign_in = "sso"
+only_if_asked = true
+
+[[step]]
+send = "Am I signed in?"
+expect_text = "Signed in: yes"

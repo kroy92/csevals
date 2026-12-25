@@ -1,0 +1,8 @@
+schema = 1
+description = "Start the slow job, then wait for its result, which comes about 20 seconds after the turn looks over"
+[[step]]
+send = "Run the slow job"
+expect_text = "Starting the slow job"
+[[step]]
+wait_for_text = "Slow job finished"
+timeout_s = 90

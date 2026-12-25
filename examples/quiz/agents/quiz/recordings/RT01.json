@@ -1,0 +1,359 @@
+{
+  "about": "Recorded with csevals record on 2026-12-24 over agents_sdk.",
+  "turns": [
+    {
+      "note": "open a new chat",
+      "sent": null,
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "received_ms": 2974
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-3>",
+          "timestamp": "2026-12-24T14:48:38.193107Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "Hello, I'm Learning Session Quiz. How can I help?",
+          "speak": "Hello and thank you for calling Learning Session Quiz, powered by generative AI. How may I help you today?",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-3>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-3>"
+          },
+          "replyToId": "<id-6>",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 4258
+        }
+      ]
+    },
+    {
+      "note": "type 'Start assessment'",
+      "sent": {
+        "type": "message",
+        "text": "Start assessment"
+      },
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "received_ms": 987
+        },
+        {
+          "type": "typing",
+          "id": "<id-7>",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 1,
+              "streamId": "",
+              "streamResult": "",
+              "feedbackLoopEnabled": false,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamSequence": 1
+          },
+          "received_ms": 4281
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-8>",
+          "timestamp": "2026-12-24T14:48:42.480281Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-9>",
+          "valueType": "DynamicPlanReceived",
+          "value": {
+            "steps": [
+              "contoso_LearningSessionQuiz.topic.StartSessionAssessment"
+            ],
+            "isFinalPlan": false,
+            "planIdentifier": "<id-10>",
+            "toolDefinitions": [
+              {
+                "$kind": "ToolDefinition",
+                "displayName": "Start Session Assessment",
+                "description": "- Start assessment\n      - Take the quiz\n      - Validate my learning\n      - Learning session assessment\n      - I want to complete a session\n      - Assess a recorded session",
+                "schemaName": "contoso_LearningSessionQuiz.topic.StartSessionAssessment",
+                "toolKind": "AdaptiveDialog"
+              }
+            ],
+            "toolKinds": {
+              "contoso_LearningSessionQuiz.topic.StartSessionAssessment": "AdaptiveDialog"
+            }
+          },
+          "name": "DynamicPlanReceived",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 4307
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-11>",
+          "timestamp": "2026-12-24T14:48:42.483612Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-9>",
+          "valueType": "DynamicPlanStepTriggered",
+          "value": {
+            "planIdentifier": "<id-10>",
+            "stepId": "<id-12>",
+            "taskDialogId": "contoso_LearningSessionQuiz.topic.StartSessionAssessment",
+            "thought": "The session-assessment workflow needs to be started so the learner can select a recorded session, complete the quiz, and validate learning.",
+            "state": "inProgress",
+            "hasRecommendations": false,
+            "type": "CustomTopic"
+          },
+          "name": "DynamicPlanStepTriggered",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 4307
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-13>",
+          "timestamp": "2026-12-24T14:48:42.491397Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-9>",
+          "valueType": "DynamicPlanStepBindUpdate",
+          "value": {
+            "taskDialogId": "contoso_LearningSessionQuiz.topic.StartSessionAssessment",
+            "stepId": "<id-12>",
+            "arguments": {},
+            "planIdentifier": "<id-10>",
+            "autoFilledArguments": []
+          },
+          "name": "DynamicPlanStepBindUpdate",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 4307
+        },
+        {
+          "type": "typing",
+          "id": "<id-7>-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "text": "Processing",
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "informative",
+              "streamSequence": 2,
+              "streamId": "<id-7>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false,
+              "properties": {}
+            }
+          ],
+          "channelData": {
+            "streamType": "informative",
+            "streamId": "<id-7>",
+            "streamSequence": 2
+          },
+          "received_ms": 7747
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-14>",
+          "timestamp": "2026-12-24T14:48:47.478516Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "contoso_LearningSessionQuiz",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "inputHint": "acceptingInput",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "Which session category would you like to explore?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "categoryName",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Leadership & Culture",
+                        "value": "<id-15>"
+                      },
+                      {
+                        "title": "Technology & Innovation",
+                        "value": "<id-16>"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Category",
+                    "errorMessage": "Please select a category",
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "actionSubmitId": "Continue"
+                    },
+                    "title": "Continue"
+                  }
+                ]
+              }
+            }
+          ],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-7>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-7>"
+          },
+          "replyToId": "<id-9>",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 9249
+        }
+      ]
+    }
+  ]
+}

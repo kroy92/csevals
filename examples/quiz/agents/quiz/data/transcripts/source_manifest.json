@@ -1,0 +1,26 @@
+[
+  {
+    "session": 1,
+    "source": "made up for the csevals examples",
+    "text_file": "session_1.txt",
+    "characters": 2515,
+    "words": 423,
+    "text_sha256": "c1db2733ffb94fe19fa8b3db9e7ed6d347a0a0f9abd113c05388c8185ad9965c"
+  },
+  {
+    "session": 2,
+    "source": "made up for the csevals examples",
+    "text_file": "session_2.txt",
+    "characters": 2063,
+    "words": 345,
+    "text_sha256": "c804172c8d4c271a31066fb8c601bb566d6b4acac652ded9e0953b0e00bb5cfd"
+  },
+  {
+    "session": 3,
+    "source": "made up for the csevals examples",
+    "text_file": "session_3.txt",
+    "characters": 2199,
+    "words": 346,
+    "text_sha256": "18dd5613df631e745efb748b00abcc80fdf356e34b92dfe771c48e11d14fb66e"
+  }
+]

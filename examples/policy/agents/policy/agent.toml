@@ -1,0 +1,31 @@
+# CSE-Policy (docs/sample-agents.md): answers questions about UK rules for shops on returns and refunds from
+# one gov.uk page, with a citation for every statement. It has no sign-in, so csevals talks to it over
+# Direct Line, with the token endpoint from Channels > Native app (docs/test-agents.md, wave 1).
+schema = 1
+name = "policy"
+chatbot_role = "CSE-Policy: answers questions about UK rules for shops on returns and refunds, using only the gov.uk guide it was given, with a citation for every statement. When the guide has no answer, it says it doesn't know and suggests gov.uk."
+
+[connection]
+transport = "directline"
+token_endpoint = "env:POLICY_TOKEN_ENDPOINT"
+region = "auto"
+turn_timeout_s = 60
+
+[auth]
+method = "directline_token_endpoint"
+
+# Used when a case leaves these columns empty.
+[defaults]
+metrics = ["quality", "citation_faithfulness"]
+repeats = 1
+severity = "major"
+
+# For csevals builtin-eval: Copilot Studio's own evaluation of this agent (its Evaluation tab), through the
+# Power Platform API, signed in as a maker with the "csevals evaluation" app (docs/builtin-eval.md).
+[builtin_eval]
+environment_id = "env:POLICY_ENVIRONMENT_ID"
+bot_id = "env:POLICY_BOT_ID"
+tenant_id = "env:POLICY_TENANT_ID"
+client_id = "env:POLICY_EVAL_CLIENT_ID"
+user = "env:POLICY_MAKER"
+dataverse_url = "env:POLICY_DATAVERSE_URL"

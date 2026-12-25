@@ -1,0 +1,3 @@
+case_id,title,rubric,message,expect_greeting,expect_text_any,metrics,severity
+C1,The agent greets,Basics,Hello,yes,,none,major
+C2,A question it should answer,Answers,What can you help me with?,,help,quality,major

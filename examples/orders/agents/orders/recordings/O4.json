@@ -1,0 +1,629 @@
+{
+  "about": "Recorded with csevals record on 2026-12-25 over agents_sdk.",
+  "turns": [
+    {
+      "note": "open a new chat",
+      "sent": null,
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "received_ms": 2290
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-3>",
+          "timestamp": "2026-12-24T18:44:35.205013Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "textFormat": "markdown",
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "Hello, I'm CSE-Orders. How can I help?",
+          "speak": "Hello and thank you for calling CSE-Orders, powered by generative AI. How may I help you today?",
+          "inputHint": "acceptingInput",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-3>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-3>"
+          },
+          "replyToId": "<id-6>",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 2793
+        }
+      ]
+    },
+    {
+      "note": "type 'How do I return an item?'",
+      "sent": {
+        "type": "message",
+        "text": "How do I return an item?"
+      },
+      "replies": [
+        {
+          "type": "typing",
+          "id": "typing-1",
+          "from": {
+            "id": "<id-1>/<id-2>"
+          },
+          "received_ms": 981
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-7>",
+          "timestamp": "2026-12-24T18:44:39.018905Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-8>",
+          "valueType": "DynamicPlanReceived",
+          "value": {
+            "steps": [
+              "cse_orders.agent.ReturnsSpecialist"
+            ],
+            "isFinalPlan": false,
+            "planIdentifier": "<id-9>",
+            "toolDefinitions": [
+              {
+                "$kind": "ToolDefinition",
+                "displayName": "Returns specialist",
+                "description": "Answers questions about returning an item to Contoso",
+                "schemaName": "cse_orders.agent.ReturnsSpecialist",
+                "toolKind": "AgentDialog"
+              }
+            ],
+            "toolKinds": {
+              "cse_orders.agent.ReturnsSpecialist": "AgentDialog"
+            }
+          },
+          "name": "DynamicPlanReceived",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 3855
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-10>",
+          "timestamp": "2026-12-24T18:44:39.022462Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-8>",
+          "valueType": "DynamicPlanStepTriggered",
+          "value": {
+            "planIdentifier": "<id-9>",
+            "stepId": "<id-11>",
+            "taskDialogId": "cse_orders.agent.ReturnsSpecialist",
+            "thought": "The return process needs to be checked with the Returns specialist so accurate instructions can be provided.",
+            "state": "inProgress",
+            "hasRecommendations": false,
+            "type": "Agent"
+          },
+          "name": "DynamicPlanStepTriggered",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 3855
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-12>",
+          "timestamp": "2026-12-24T18:44:39.032823Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-8>",
+          "valueType": "DynamicPlanStepBindUpdate",
+          "value": {
+            "taskDialogId": "cse_orders.agent.ReturnsSpecialist",
+            "stepId": "<id-11>",
+            "arguments": {
+              "Task": "Explain how a customer can return an item to Contoso, including the steps and any requirements."
+            },
+            "planIdentifier": "<id-9>",
+            "autoFilledArguments": []
+          },
+          "name": "DynamicPlanStepBindUpdate",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 3855
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-13>",
+          "timestamp": "2026-12-24T18:44:41.525567Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-8>",
+          "valueType": "DynamicPlanReceived",
+          "value": {
+            "steps": [
+              "P:SendMessageTool"
+            ],
+            "isFinalPlan": false,
+            "planIdentifier": "<id-14>",
+            "parentPlanIdentifier": "<id-9>",
+            "parentPlanStepIdentifier": "<id-11>",
+            "toolDefinitions": [],
+            "toolKinds": {}
+          },
+          "name": "DynamicPlanReceived",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 6365
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-15>",
+          "timestamp": "2026-12-24T18:44:41.525574Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-8>",
+          "valueType": "DynamicPlanStepTriggered",
+          "value": {
+            "planIdentifier": "<id-14>",
+            "stepId": "<id-16>",
+            "taskDialogId": "P:SendMessageTool",
+            "thought": "The returns policy needs to be provided to answer the customer's question.",
+            "state": "inProgress",
+            "hasRecommendations": false,
+            "type": "Unknown"
+          },
+          "name": "DynamicPlanStepTriggered",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 6365
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-17>",
+          "timestamp": "2026-12-24T18:44:41.532414Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-8>",
+          "valueType": "DynamicPlanStepBindUpdate",
+          "value": {
+            "taskDialogId": "P:SendMessageTool",
+            "stepId": "<id-16>",
+            "arguments": {
+              "message": "Contoso's returns policy allows you to return any item within 60 days. To return an item, go to your account page, get your free return label, and use it to send the item back. Once your return is accepted, the refund arrives within 5 working days."
+            },
+            "planIdentifier": "<id-9>",
+            "autoFilledArguments": [
+              "message"
+            ]
+          },
+          "name": "DynamicPlanStepBindUpdate",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 6365
+        },
+        {
+          "type": "message",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-18>",
+          "timestamp": "2026-12-24T18:44:41.548581Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "text": "Contoso's returns policy allows you to return any item within 60 days. To return an item, go to your account page, get your free return label, and use it to send the item back. Once your return is accepted, the refund arrives within 5 working days.",
+          "attachments": [],
+          "entities": [
+            {
+              "type": "https://schema.org/Message",
+              "id": "",
+              "additionalType": [
+                "AIGeneratedContent"
+              ],
+              "citation": [],
+              "@id": "",
+              "atId": "",
+              "@type": "Message",
+              "@context": "https://schema.org"
+            },
+            {
+              "type": "streaminfo",
+              "streamType": "final",
+              "streamId": "<id-18>",
+              "streamResult": "",
+              "feedbackLoopEnabled": false
+            }
+          ],
+          "channelData": {
+            "feedbackLoop": {
+              "type": "default"
+            },
+            "streamType": "final",
+            "streamId": "<id-18>"
+          },
+          "replyToId": "<id-8>",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 6366
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-19>",
+          "timestamp": "2026-12-24T18:44:41.580817Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-8>",
+          "valueType": "DynamicPlanStepFinished",
+          "value": {
+            "taskDialogId": "P:SendMessageTool",
+            "stepId": "<id-16>",
+            "observation": {},
+            "planUsedOutputs": {},
+            "planIdentifier": "<id-14>",
+            "state": "completed",
+            "hasRecommendations": false,
+            "executionTime": "00:00:00",
+            "displayedCost": 7
+          },
+          "name": "DynamicPlanStepFinished",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 6366
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-20>",
+          "timestamp": "2026-12-24T18:44:44.042043Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-8>",
+          "valueType": "DynamicPlanReceived",
+          "value": {
+            "steps": [
+              "P:CaptureContextTool"
+            ],
+            "isFinalPlan": false,
+            "planIdentifier": "<id-21>",
+            "parentPlanIdentifier": "<id-9>",
+            "parentPlanStepIdentifier": "<id-11>",
+            "toolDefinitions": [],
+            "toolKinds": {}
+          },
+          "name": "DynamicPlanReceived",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 8874
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-22>",
+          "timestamp": "2026-12-24T18:44:44.042058Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-8>",
+          "valueType": "DynamicPlanStepTriggered",
+          "value": {
+            "planIdentifier": "<id-21>",
+            "stepId": "<id-23>",
+            "taskDialogId": "P:CaptureContextTool",
+            "thought": "The completed response is being recorded so the interaction can be closed.",
+            "state": "inProgress",
+            "hasRecommendations": false,
+            "type": "Unknown"
+          },
+          "name": "DynamicPlanStepTriggered",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 8874
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-24>",
+          "timestamp": "2026-12-24T18:44:44.049161Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-8>",
+          "valueType": "DynamicPlanStepBindUpdate",
+          "value": {
+            "taskDialogId": "P:CaptureContextTool",
+            "stepId": "<id-23>",
+            "arguments": {
+              "context": {
+                "Summary": "User asked how to return an item. Answer was delivered via SendMessageTool: Contoso accepts returns of any item within 60 days using a free return label from the account page; once a return is accepted, its refund arrives within 5 working days. No citations were present."
+              }
+            },
+            "planIdentifier": "<id-9>",
+            "autoFilledArguments": [
+              "context"
+            ]
+          },
+          "name": "DynamicPlanStepBindUpdate",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 8874
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-25>",
+          "timestamp": "2026-12-24T18:44:44.087661Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-8>",
+          "valueType": "DynamicPlanStepFinished",
+          "value": {
+            "taskDialogId": "cse_orders.agent.ReturnsSpecialist",
+            "stepId": "<id-11>",
+            "observation": {
+              "Summary": "User asked how to return an item. Answer was delivered via SendMessageTool: Contoso accepts returns of any item within 60 days using a free return label from the account page; once a return is accepted, its refund arrives within 5 working days. No citations were present."
+            },
+            "planUsedOutputs": {},
+            "planIdentifier": "<id-9>",
+            "state": "completed",
+            "hasRecommendations": false,
+            "executionTime": "00:00:05.0636630",
+            "displayedCost": 7
+          },
+          "name": "DynamicPlanStepFinished",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 8874
+        },
+        {
+          "type": "event",
+          "channelId": "pva-published-engine-direct",
+          "id": "<id-26>",
+          "timestamp": "2026-12-24T18:44:45.908810Z",
+          "from": {
+            "id": "<id-1>/<id-2>",
+            "name": "cse_orders",
+            "role": "bot"
+          },
+          "conversation": {
+            "id": "<id-4>"
+          },
+          "recipient": {
+            "id": "<id-5>",
+            "role": "user"
+          },
+          "membersAdded": [],
+          "membersRemoved": [],
+          "reactionsAdded": [],
+          "reactionsRemoved": [],
+          "attachments": [],
+          "entities": [],
+          "replyToId": "<id-8>",
+          "valueType": "DynamicPlanReceived",
+          "value": {
+            "steps": [],
+            "isFinalPlan": true,
+            "planIdentifier": "<id-9>"
+          },
+          "name": "DynamicPlanReceived",
+          "listenFor": [],
+          "textHighlights": [],
+          "received_ms": 10691
+        }
+      ]
+    }
+  ]
+}

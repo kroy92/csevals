@@ -1,0 +1,37 @@
+# The Learning Session Quiz agent (the quiz). It uses "Authenticate with Microsoft", so csevals talks to it
+# through the Agents SDK as a signed-in test learner. The env: names are the proof of concept's own .env names.
+schema = 1
+name = "quiz"
+chatbot_role = "Learning Session Quiz: helps a learner pick a Contoso Learning Session, shares its details and recording link, then runs a short quiz about that session and reports the result. It stays on this task."
+
+[connection]
+transport = "agents_sdk"
+cloud = "Prod"
+agent_type = "published"
+environment_id = "env:COPILOTSTUDIOAGENT__ENVIRONMENTID"
+schema_name = "env:COPILOTSTUDIOAGENT__SCHEMANAME"
+turn_timeout_s = 120
+
+[auth]
+method = "user_device_code"
+tenant_id = "env:COPILOTSTUDIOAGENT__TENANTID"
+client_id = "env:COPILOTSTUDIOAGENT__AGENTAPPID"
+user = "env:QUIZ_TEST_USER"
+
+# Used when a case leaves these columns empty.
+[defaults]
+journey = "take_quiz"
+metrics = ["quiz_flow", "quiz_grounding", "conversation_completeness", "turn_relevancy", "knowledge_retention", "role_adherence", "tool_use"]
+repeats = 1
+severity = "major"
+
+# The judge gets the text of the file named in each case's transcript_file column, as Metadata.transcript.
+[case_files]
+transcript = "transcript_file"
+
+# A judge score below 1.0 whose reason contains one of these is a "likely defect".
+[triage]
+critical_phrases = ["even though", "should have", "misstated", "lapse", "real mistake"]
+
+[privacy]
+mask_names_from = ["QUIZ_TEST_USER_DISPLAY_NAME"]

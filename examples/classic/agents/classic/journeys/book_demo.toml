@@ -1,0 +1,9 @@
+schema = 1
+description = "Ask for a demo, fill in the card's form and press Book"
+[[step]]
+send = "Book a demo"
+expect_card = true
+[[step]]
+fill = { name = "{name}", date = "{date}", product = "{product}" }
+button = "Book"
+expect_text = "Demo booked"

@@ -1,0 +1,28 @@
+# Take one whole quiz: pick the case's category and session, say Yes, then answer every question card.
+schema = 1
+description = "Pick the case's category and session, say Yes, answer every question card"
+writes = "saves one quiz attempt for the signed-in test learner"
+
+[[step]]
+send = "Start assessment"
+expect_card = true
+
+[[step]]
+press = "{category}"
+button = "Continue"
+
+[[step]]
+press = "{session}"
+button = "Continue"
+abort_if_text = "already passed the assessment"
+
+[[step]]
+send = "Yes"
+
+# random = pick any offered option; short-answer boxes get text_answer, cut to the box's maxLength.
+[[step]]
+answer_cards = "random"
+inputs = ["answer", "shortAnswer"]
+text_answer = "Test response."
+max_cards = 30
+stop_when_text = '(Status|Result)\W+\**(PASS|FAIL)'

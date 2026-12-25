@@ -1,0 +1,3 @@
+# Like secure_sso: plain checks only, so there are no judged metrics here.
+schema = 1
+pass_mark = 0.75

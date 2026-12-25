@@ -1,0 +1,31 @@
+# Steps that check a csevals project's files (PLAN.md step E5), for a repository that tests its Copilot
+# Studio agent with csevals. Put them in the pipeline that runs for every pull request. Nothing is called,
+# so they need no secrets. See azure-pipelines.example.yml for a whole pipeline that uses them.
+
+parameters:
+  # The csevals project folder in your repository, like tests/csevals/my-agent.
+  - name: project
+    type: string
+  # The Azure Artifacts feed that csevals is published to: "project/feed", or "feed" for an organization feed.
+  - name: feed
+    type: string
+  - name: csevalsVersion
+    type: string
+    default: "0.1.0"
+
+steps:
+  - task: UsePythonVersion@0
+    displayName: Use Python 3.13
+    inputs:
+      versionSpec: "3.13"
+
+  - task: PipAuthenticate@1
+    displayName: Sign in to the feed
+    inputs:
+      artifactFeeds: ${{ parameters.feed }}
+
+  - script: python -m pip install csevals==${{ parameters.csevalsVersion }}
+    displayName: Install csevals ${{ parameters.csevalsVersion }}
+
+  - script: csevals check ${{ parameters.project }}
+    displayName: Check the csevals project

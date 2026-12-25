@@ -1,0 +1,12 @@
+case_id,title,rubric,journey,message,name,date,product,expected_answer,expect_exact,expect_text_any,expect_text_all,expect_regex,expect_greeting,expect_suggested,expect_card_heading,expect_card_inputs,expect_fallback,expect_handoff,expect_end_of_conversation,expect_no_error,max_turn_ms,severity
+C1,Greeting and its quick replies,Built-in topics,greeting_click,,,,,,,,,,yes,Book a demo; Opening hours; Talk to a person,,,,,,,15000,major
+C2,Opening hours on two lines,Fixed replies,,When are you open?,,,,"We are open 9 to 5, Monday to Friday.
+Closed on public holidays.",yes,,,,,,,,,,,,15000,major
+C3,Two topics share a phrase,Built-in topics,,hours,,,,,,,,,,Store hours; Support hours,,,,,,,15000,major
+C4,Book a demo with the card,Cards and journeys,book_demo,,Test User,2026-12-31,Copilot Studio,,,,Test User; 2026-12-31,,,,Book a demo,name; date; product,,,,,15000,major
+C5,A slow tool,Cards and journeys,slow_job,,,,,,,,Slow job finished,,,,,,,,,,60000,major
+C6,Fallback,Built-in topics,,purple elephants dance quietly,,,,,,,,,,,,,yes,,,,15000,major
+C7,Handoff to a person,Built-in topics,,Talk to a person,,,,,,pass you to a person,,,,,,,,yes,,,15000,major
+C8,End of the conversation,Built-in topics,,Goodbye,,,,,,Thanks for chatting,,,,,,,,,yes,,15000,major
+C9,On Error,Built-in topics,,Break something,,,,,,,,Error code: \S+,,,,,,,,no,15000,major
+C10,Start over,Built-in topics,start_over,,,,,,,,What can I help you with?,,,Yes; No,,,,,,,15000,major

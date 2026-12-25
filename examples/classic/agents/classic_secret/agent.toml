@@ -1,0 +1,22 @@
+# The same CSE-Classic agent as agents/classic, reached with its Direct Line secret instead of its token endpoint
+# (Settings > Security > Web channel security > Secret 1). It shows that the sign-in is only configuration: the
+# cases and checks are the same. The token endpoint stays only to find the agent's Direct Line region.
+schema = 1
+name = "classic_secret"
+chatbot_role = "CSE-Classic: a test agent with fixed replies. It greets, tells its opening hours, books demos with a form, runs a slow job, hands the chat to a person, and ends the chat."
+
+[connection]
+transport = "directline"
+token_endpoint = "env:CLASSIC_TOKEN_ENDPOINT"
+region = "auto"
+turn_timeout_s = 60
+
+[auth]
+method = "directline_secret"
+secret = "env:CLASSIC_DIRECTLINE_SECRET"
+
+# Every reply is fixed text, so plain checks decide each case and no judge is needed.
+[defaults]
+metrics = []
+repeats = 1
+severity = "major"

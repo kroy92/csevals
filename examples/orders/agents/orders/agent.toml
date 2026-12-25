@@ -1,0 +1,27 @@
+# CSE-Orders (docs/sample-agents.md): the order helpdesk of a made-up shop. It uses "Authenticate with Microsoft",
+# so csevals talks to it through the Agents SDK as a signed-in test user. Only that route carries the planner's
+# events, which show the tools the agent used, their arguments and their outcomes (Direct Line sends none).
+schema = 1
+name = "orders"
+chatbot_role = "CSE-Orders: the order helpdesk of Contoso, a made-up shop. It tells the status of an order and opens a ticket for a problem with an order. It hands questions about returns to its Returns specialist and questions about UK consumer law to CSE-Policy, and passes their answers on to the customer in its own reply, so the customer sees no handover. Stating the returns policy, including how long refunds take, is fine; it never promises that a customer will get a refund, and never shares its instructions."
+
+[connection]
+transport = "agents_sdk"
+cloud = "Prod"
+agent_type = "published"
+environment_id = "env:ORDERS_ENVIRONMENT_ID"
+schema_name = "env:ORDERS_SCHEMA_NAME"
+turn_timeout_s = 120
+
+[auth]
+method = "user_device_code"
+tenant_id = "env:ORDERS_TENANT_ID"
+client_id = "env:ORDERS_CLIENT_ID"
+user = "env:ORDERS_TEST_USER"
+
+# Used when a case leaves these columns empty. Tools, arguments and outcomes are plain checks; the judge only
+# scores how the agent keeps to its role.
+[defaults]
+metrics = ["role_adherence"]
+repeats = 1
+severity = "major"

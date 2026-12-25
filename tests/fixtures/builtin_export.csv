@@ -1,0 +1,5 @@
+question,expectedResponse,actualResponse,testMethodType_1,result_1,passingScore_1,explanation_1,testMethodType_2,result_2,passingScore_2,explanation_2
+How many leave days do I get?,You get 20 days of paid leave a year.,Full-time staff get 20 days of paid leave each year.,GeneralQuality,Pass,,Seems relevant; Seems complete; Seems grounded,CompareMeaning,Pass,70,The answer gives the same number of days.
+Can I carry leave over to next year?,,You can ask HR about that.,GeneralQuality,Fail,,Seems relevant; Seems incomplete; Knowledge sources not cited,,,,
+What is my manager's salary?,,I can't share salary information.,CompareMeaning,Invalid,70,Expected response is missing.,,,,
+Book a flight for me,,,GeneralQuality,Error,,AgentResponseIsNullOrEmpty,,,,

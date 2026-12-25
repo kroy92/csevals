@@ -1,0 +1,50 @@
+# The Learning quiz agent from the proof of concept, as a csevals example project.
+# Values written as "env:NAME" come from environment variables (on a laptop: this folder's .env file).
+schema = 1
+name = "Learning quiz example"
+agents = ["quiz"]
+
+# Which judge scores the chats. The four judges below are the ones the proof of concept used.
+[judge]
+name = "sol"
+max_tokens_per_run = 3_000_000
+metric_timeout_s = 1200       # seconds for one metric on one chat, as in the proof of concept
+
+[judges.sol]
+provider = "foundry_gpt"
+url = "env:JUDGE_FOUNDRY_URL"
+deployment = "gpt-6.2-sol"
+reasoning = "max"
+auth = "azure_cli"
+parallel_calls = 10
+
+[judges.astra]
+provider = "foundry_gpt"
+url = "env:JUDGE_FOUNDRY_URL"
+deployment = "gpt-6.2-astra"
+reasoning = "max"
+auth = "azure_cli"
+parallel_calls = 10
+
+[judges.claude]
+provider = "foundry_claude"
+url = "env:JUDGE_FOUNDRY_URL"
+deployment = "claude-opus-5-5-1"
+auth = "azure_cli"
+parallel_calls = 2
+
+[judges.sonnet]
+provider = "foundry_claude"
+url = "env:JUDGE_FOUNDRY_URL"
+deployment = "claude-sonnet-5-5"
+auth = "azure_cli"
+parallel_calls = 4
+
+[limits]
+max_parallel_chats = 3
+max_messages_per_minute = 8
+max_write_cases_per_run = 3
+
+[privacy]
+share_chat_text = false
+keep_private_days = 30

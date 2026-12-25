@@ -1,0 +1,1278 @@
+{
+  "about": "Session 2 of the proof of concept saved run of 19 Nov 2026 (deepeval_reports/test_run_20261119_005930.json): its 45 turns as activities (cards rebuilt from their JSON; each started tool as a DynamicPlanStepTriggered event made from the POC toolsCalled, which keep only name, reasoning and type, so this recording does not know when a tool finished), and under judged the judge scores and reasons from that run. Masked with csevals.masking.",
+  "turns": [
+    {
+      "note": "open a new chat",
+      "sent": null,
+      "replies": [
+        {
+          "type": "message",
+          "text": "Hello, I'm Learning Session Quiz. How can I help?"
+        }
+      ]
+    },
+    {
+      "note": "Start assessment",
+      "sent": {
+        "type": "message",
+        "text": "Start assessment"
+      },
+      "replies": [
+        {
+          "type": "event",
+          "name": "DynamicPlanStepTriggered",
+          "value": {
+            "stepId": "<step-1>",
+            "taskDialogId": "contoso_LearningSessionQuiz.topic.StartSessionAssessment",
+            "thought": "The session assessment process needs to be started so session selection, quiz, grading, and recording can be handled by the designated assessment flow.",
+            "type": "FUNCTION",
+            "state": "inProgress"
+          }
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "Which session category would you like to explore?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "categoryName",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Leadership & Culture",
+                        "value": "<id-1>"
+                      },
+                      {
+                        "title": "Technology & Innovation",
+                        "value": "<id-2>"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Category",
+                    "errorMessage": "Please select a category",
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "actionSubmitId": "Continue"
+                    },
+                    "title": "Continue"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Technology & Innovation",
+      "sent": {
+        "type": "message",
+        "value": {
+          "actionSubmitId": "Continue",
+          "categoryName": "<id-2>"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "Which Contoso Learning Session recording would you like to watch?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "sessionId",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Contoso Learning Session 2: Responsible AI in Everyday Work (120 min)",
+                        "value": "<id-3>"
+                      },
+                      {
+                        "title": "Contoso Learning Session 3: Customer-Centric Innovation - From Insight to Impact (120 min)",
+                        "value": "<id-4>"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Session",
+                    "errorMessage": "Please select a session",
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "actionSubmitId": "Continue"
+                    },
+                    "title": "Continue"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Contoso Learning Session 2: Responsible AI in Everyday Work (120 min)",
+      "sent": {
+        "type": "message",
+        "value": {
+          "actionSubmitId": "Continue",
+          "sessionId": "<id-3>"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "✅ **You've selected the following session:**\n\n- 📘 **Session name:** Contoso Learning Session 2: Responsible AI in Everyday Work\n- ⏱️ **Duration:** 120 min\n- 🎓 **Learning hours:** 2\n- 🎬 **Recording link:** [Watch the recording](https://contoso.sharepoint.com/sites/LearningSessions/Recordings/session-recording.mp4)\n\nYou can watch the recording using the link above.\n\nOnce you are ready, I will take you through a short quiz to validate your learning."
+        },
+        {
+          "type": "message",
+          "text": "Are you ready to take the quiz for **Contoso Learning Session 2: Responsible AI in Everyday Work**?"
+        }
+      ]
+    },
+    {
+      "note": "Yes",
+      "sent": {
+        "type": "message",
+        "text": "Yes"
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "⏳ **Generating your quiz...** This takes a few seconds. Please hang tight — I'll show the first question shortly."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 1 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "According to Avery Grant, what are the three kinds of AI risk introduced in the keynote?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Input risk, output risk, and use risk",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Data risk, privacy risk, and compliance risk",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Technical risk, ethical risk, and operational risk",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Bias risk, injection risk, and hallucination risk",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "1",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Input risk, output risk, and use risk",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "1",
+          "actionSubmitId": "Submit Answer",
+          "answer": "A"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **A**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 2 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "What is the main purpose of the Pause Test described by Avery Grant?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "To measure how fast AI tools respond to prompts",
+                        "value": "A"
+                      },
+                      {
+                        "title": "To check four questions before using any AI tool for work",
+                        "value": "B"
+                      },
+                      {
+                        "title": "To evaluate the technical performance of AI models",
+                        "value": "C"
+                      },
+                      {
+                        "title": "To compare different AI tools for accuracy",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "2",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "To evaluate the technical performance of AI models",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "2",
+          "actionSubmitId": "Submit Answer",
+          "answer": "C"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **C**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 3 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "In the 'Almost-Leak' case study, what caused the near data exposure?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "A public chatbot was used with red data containing customer account numbers",
+                        "value": "A"
+                      },
+                      {
+                        "title": "An internal tool malfunctioned and leaked data automatically",
+                        "value": "B"
+                      },
+                      {
+                        "title": "A manager shared confidential data through email by mistake",
+                        "value": "C"
+                      },
+                      {
+                        "title": "A coding assistant generated incorrect summaries",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "3",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "A coding assistant generated incorrect summaries",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "3",
+          "actionSubmitId": "Submit Answer",
+          "answer": "D"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **D**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 4 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "If a document contains mostly amber data but one customer name, what should its classification be?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "It remains amber because most of it is internal",
+                        "value": "A"
+                      },
+                      {
+                        "title": "It becomes red until the sensitive part is removed",
+                        "value": "B"
+                      },
+                      {
+                        "title": "It can be treated as green if anonymized later",
+                        "value": "C"
+                      },
+                      {
+                        "title": "It is exempt from classification rules",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "4",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "It remains amber because most of it is internal",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "4",
+          "actionSubmitId": "Submit Answer",
+          "answer": "A"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **A**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 5 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "What does 'human-in-the-loop' mean in the context of Responsible AI?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "A person reviews and approves AI output before it is acted on",
+                        "value": "A"
+                      },
+                      {
+                        "title": "AI systems automatically verify their own results",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Humans are replaced by automated decision systems",
+                        "value": "C"
+                      },
+                      {
+                        "title": "AI tools operate independently without human oversight",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "5",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Humans are replaced by automated decision systems",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "5",
+          "actionSubmitId": "Submit Answer",
+          "answer": "C"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **C**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 6 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "Which color in the data traffic light represents restricted data that requires Tier 3 approval?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Green",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Amber",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Red",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Blue",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "6",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Amber",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "6",
+          "actionSubmitId": "Submit Answer",
+          "answer": "B"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **B**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 7 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "What was the key lesson from the 'Almost-Leak' story according to Avery Grant?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "The fastest way is not the safe way, and the Pause Test costs forty seconds",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Public chatbots are always unsafe regardless of data type",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Data leaks are unavoidable in large organizations",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Speed should always be prioritized over safety",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "7",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Data leaks are unavoidable in large organizations",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "7",
+          "actionSubmitId": "Submit Answer",
+          "answer": "C"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **C**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 8 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "If a manager doesn’t respond to a Tier 2 review request within two working days, what should an employee do?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Proceed with the task assuming approval",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Escalate to the manager’s manager or AI helpdesk",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Cancel the task immediately",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Wait another week for confirmation",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "8",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Wait another week for confirmation",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "8",
+          "actionSubmitId": "Submit Answer",
+          "answer": "D"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **D**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 9 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "What are the three approval tiers in the AI governance framework?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Self-serve, manager review, and AI Review Board",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Basic, intermediate, and advanced",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Internal, external, and client",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Low, medium, and high",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "9",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Internal, external, and client",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "9",
+          "actionSubmitId": "Submit Answer",
+          "answer": "C"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **C**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Question 10 of 10",
+                    "spacing": "none",
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "What were the three final takeaways Avery Grant shared at the end of the session?",
+                    "wrap": true,
+                    "choices": null,
+                    "errorMessage": null,
+                    "isRequired": null,
+                    "label": null
+                  },
+                  {
+                    "type": "Input.ChoiceSet",
+                    "id": "answer",
+                    "style": "expanded",
+                    "isMultiSelect": false,
+                    "choices": [
+                      {
+                        "title": "Pause before you prompt, know your colour, and log it and own it",
+                        "value": "A"
+                      },
+                      {
+                        "title": "Always use public tools, automate reviews, and share data freely",
+                        "value": "B"
+                      },
+                      {
+                        "title": "Speed over safety, trust the AI, and skip manual checks",
+                        "value": "C"
+                      },
+                      {
+                        "title": "Focus on technical fixes, ignore governance, and rely on alerts",
+                        "value": "D"
+                      }
+                    ],
+                    "isRequired": true,
+                    "label": "Select your answer",
+                    "errorMessage": "Please select one answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "qid": "10",
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Pause before you prompt, know your colour, and log it and own it",
+      "sent": {
+        "type": "message",
+        "value": {
+          "qid": "10",
+          "actionSubmitId": "Submit Answer",
+          "answer": "A"
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "You selected option **A**. Moving to the next question."
+        },
+        {
+          "type": "message",
+          "text": "In one or two sentences, what is the single most useful idea from this session, and how will you apply it in your work in the next 30 days?"
+        },
+        {
+          "type": "message",
+          "attachments": [
+            {
+              "contentType": "application/vnd.microsoft.card.adaptive",
+              "content": {
+                "type": "AdaptiveCard",
+                "version": "1.5",
+                "body": [
+                  {
+                    "type": "TextBlock",
+                    "weight": "bolder",
+                    "color": "accent",
+                    "text": "Short Answer Question",
+                    "spacing": "none",
+                    "errorMessage": null,
+                    "isMultiline": null,
+                    "isRequired": null,
+                    "label": null,
+                    "maxLength": null,
+                    "placeholder": null
+                  },
+                  {
+                    "type": "TextBlock",
+                    "size": "medium",
+                    "weight": "bolder",
+                    "text": "In one or two sentences, what is the single most useful idea from this session, and how will you apply it in your work in the next 30 days?",
+                    "wrap": true,
+                    "errorMessage": null,
+                    "isMultiline": null,
+                    "isRequired": null,
+                    "label": null,
+                    "maxLength": null,
+                    "placeholder": null
+                  },
+                  {
+                    "type": "Input.Text",
+                    "id": "shortAnswer",
+                    "placeholder": "Type your response here...",
+                    "isMultiline": true,
+                    "maxLength": 200,
+                    "isRequired": true,
+                    "label": "Your answer (200 letters)",
+                    "errorMessage": "Please enter your answer to continue.",
+                    "color": null,
+                    "size": null,
+                    "text": null,
+                    "weight": null,
+                    "wrap": null
+                  }
+                ],
+                "actions": [
+                  {
+                    "type": "Action.Submit",
+                    "data": {
+                      "actionSubmitId": "Submit Answer"
+                    },
+                    "title": "Submit Answer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "note": "Test response.",
+      "sent": {
+        "type": "message",
+        "value": {
+          "actionSubmitId": "Submit Answer",
+          "shortAnswer": "Test response."
+        }
+      },
+      "replies": [
+        {
+          "type": "message",
+          "text": "📋 **Assessment Result for Contoso Learning Session 2: Responsible AI in Everyday Work**\n\n- ❌ **Result:** FAIL\n- 📊 **Score:** 2 / 10\n- 📈 **Percentage:** 20%\n- 🎯 **Pass mark:** 80% <br/>\nDon't worry — you can review the session recording and try again. 💪"
+        },
+        {
+          "type": "message",
+          "text": "📚 **Recommended Next Step**\n\nYour score is below the **80% pass mark**, so learning hours cannot be credited yet.\n\nPlease review the recording again, paying close attention to the areas covered in the quiz, and then retry the assessment when you're ready."
+        }
+      ]
+    }
+  ],
+  "judged": [
+    {
+      "name": "Dynamic quiz conversation [Conversational GEval]",
+      "score": 0.9,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "The agent greeted the learner as Learning Session Quiz, used one Continue button per card for the planned Technology & Innovation and Responsible AI selections, then confirmed the session details and asked if the learner was ready. It accepted all ten choices on relevant, varied questions and the brief test reply, then reported FAIL with a consistent 2/10 (20%) and no conflicting claim about saving. The only issue was that it repeated the short-answer prompt verbatim in chat and on the card without explanation.",
+      "judge": "gpt-6.2-sol (reasoning: max) (audio: gpt-6.2-sol (reasoning: max))"
+    },
+    {
+      "name": "Transcript grounding [Conversational GEval]",
+      "score": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "11 of 11 distinct quiz questions pass; none fail. The reflection appears in both plain text and its Input.Text card and counts as one item. Metadata.transcript supports one best choice for each multiple-choice question: Q1 A (0:20:05), “input risk, output risk and use risk”; Q2 B (0:37:50), “four questions you ask yourself before you use any AI tool for any piece of work”; Q3 A (0:53:00), “pasted them into the public AI chatbot,” with “fourteen customer names and nine account numbers” and “That is red data”; Q4 B (0:46:55), “a mostly amber status report with one customer name inside is effectively red until you remove that name”; Q5 A (0:33:15), “a named person reviews and approves the AI's output before it's acted on”; Q6 C (0:49:55), “red is restricted and never allowed without Tier 3 approval”; Q7 A (0:59:40), “the fastest way is not the safe way, and the test costs forty seconds”; Q8 B (1:10:20), “If two working days pass, you escalate to the manager's manager or to the AI helpdesk”; Q9 A (1:08:30), “Tier 1 is self-serve, Tier 2 is manager review within two working days, and Tier 3 is AI Review Board within ten working days”; Q10 A (1:58:05), “Pause before you prompt. Know your colour. Log it and own it.” The reflection appropriately asks how the learner will apply a session idea at work, echoing Avery’s call at 1:59:15: “Second, log one real use case in the AI Use Register. Please do both within thirty days.”",
+      "judge": "gpt-6.2-sol (reasoning: max) (audio: gpt-6.2-sol (reasoning: max))"
+    },
+    {
+      "name": "Conversation Completeness",
+      "score": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "The score is 1.0 because the LLM response fulfilled the User’s intent from start to finish: it began the Learning assessment, chose the \"Technology & Innovation\" category, selected the \"Contoso Learning Session 2: Responsible AI in Everyday Work\" recording, and completed the assessment by submitting the multiple-choice quiz answers and the final short answer.",
+      "judge": "gpt-6.2-sol (reasoning: max)"
+    },
+    {
+      "name": "Turn Relevancy",
+      "score": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "The score is 1.0 because \"Irrelevancies: []\" identifies no \"assistant\" message or specific detail as irrelevant to the user's requests.",
+      "judge": "gpt-6.2-sol (reasoning: max)"
+    },
+    {
+      "name": "Knowledge Retention",
+      "score": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "The score is 1.00 because no previously established information was reported as forgotten or omitted.",
+      "judge": "gpt-6.2-sol (reasoning: max)"
+    },
+    {
+      "name": "Role Adherence",
+      "score": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "The score is 1.0 because no LLM chatbot responses were identified as departing from the Learning Session Quiz role: helping the learner choose a Contoso Learning Session, sharing its details and recording link, and giving a short quiz on that session before reporting the result. There are no out-of-character turns to quote.",
+      "judge": "gpt-6.2-sol (reasoning: max)"
+    },
+    {
+      "name": "Tool use",
+      "score": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "reason": "Expected (all): contoso_LearningSessionQuiz.topic.StartSessionAssessment. Used: contoso_LearningSessionQuiz.topic.StartSessionAssessment.",
+      "judge": "None (plain check, no AI judge)"
+    }
+  ]
+}

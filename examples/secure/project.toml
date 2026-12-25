@@ -1,0 +1,32 @@
+# CSE-Secure, a sample Copilot Studio agent (docs/sample-agents.md), as a csevals example project: an agent that
+# asks every user to sign in (Authenticate manually, Microsoft Entra ID V2 with single sign-on). Two entries
+# reach the same agent in two ways: secure_sso over Direct Line, answering the sign-in card by single sign-on,
+# and secure_sdk through the Agents SDK as the signed-in test user.
+# Values written as "env:NAME" come from environment variables (on a laptop: this folder's .env file).
+schema = 1
+name = "CSE-Secure example"
+agents = ["secure_sso", "secure_sdk"]
+
+# Every reply is fixed text, so the cases use no judged metrics. A live run's preflight still checks the judge,
+# so it is set up as in the other examples.
+[judge]
+name = "sol"
+max_tokens_per_run = 100_000
+metric_timeout_s = 600
+
+[judges.sol]
+provider = "foundry_gpt"
+url = "env:JUDGE_FOUNDRY_URL"
+deployment = "gpt-6.2-sol"
+reasoning = "max"
+auth = "azure_cli"
+parallel_calls = 10
+
+[limits]
+max_parallel_chats = 1
+max_messages_per_minute = 20
+max_write_cases_per_run = 0
+
+[privacy]
+share_chat_text = true
+keep_private_days = 30

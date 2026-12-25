@@ -1,0 +1,10 @@
+# The agent's greeting is a sign-in card. Answer it by single sign-on, then ask whether the sign-in worked.
+schema = 1
+description = "Sign in by single sign-on, then ask the agent whether the user is signed in"
+
+[[step]]
+sign_in = "sso"
+
+[[step]]
+send = "Am I signed in?"
+expect_text = "Signed in: yes"

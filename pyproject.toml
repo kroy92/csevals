@@ -1,0 +1,44 @@
+# csevals: test any Microsoft Copilot Studio agent from data files (TOML and CSV).
+# The exact versions used in CI are pinned in requirements.lock.txt (runtime) and requirements-dev.lock.txt (dev tools).
+# Packages come only from the approved feed: https://packagefeedproxy.microsoft.io/pypi/simple/
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csevals"
+dynamic = ["version"]
+description = "Test any Microsoft Copilot Studio agent from data files: conversations, cards, tools, judges and reports."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "microsoft-agents-copilotstudio-client>=1.9.0,<1.10",
+    "msal>=1.39.0,<2",
+    "msal-extensions>=1.3.1,<2",
+    "azure-identity>=1.27.0,<2",
+    "deepeval>=4.3.1,<4.4",
+    "anthropic>=2.0.0,<3",
+    "openai>=3.38.0,<4",
+    "pytest>=9.1.1,<10",
+    "pytest-xdist>=3.8.0,<4",
+    "python-dotenv>=1.2.4,<2",
+    "requests>=2.34.2,<3",
+]
+
+[project.optional-dependencies]
+# Development only. Projects that use csevals never need these.
+dev = ["coverage", "ruff", "twine"]
+
+[project.scripts]
+csevals = "csevals.cli:main"
+
+[tool.setuptools]
+packages = ["csevals"]
+
+# The project template that "csevals new" copies ships inside the package.
+[tool.setuptools.package-data]
+csevals = ["templates/project/*", "templates/project/agents/agent/*", "templates/project/agents/agent/cases/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "csevals.__version__" }

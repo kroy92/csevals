@@ -1,0 +1,28 @@
+# Read-only Dataverse checks for the quiz: after each take_quiz chat, the attempt it saved for the test learner.
+# They are the proof of concept's test_02_answer_key_shuffled.py, kept to each case's own rows.
+# csevals only reads (GET). Sign-in: the Azure CLI account of the agent's tenant, added once with
+#   az login --tenant <tenant id> --allow-no-subscriptions
+schema = 1
+url = "env:DATAVERSE_URL"
+tenant_id = "env:COPILOTSTUDIOAGENT__TENANTID"
+journeys = ["take_quiz"]
+
+# The test learner (the user in agent.toml [auth]), and how a query keeps to that learner's rows.
+[learner]
+lookup = "systemusers?$select=systemuserid&$filter=domainname eq '{test_user}'"
+id_column = "systemuserid"
+filter = "_createdby_value eq {learner_id}"   # to confirm (PLAN.md open question 3)
+
+[[check]]
+name = "quiz attempt saved"
+query = "contoso_assessmenttakens?$select=contoso_assessmenttakenid,contoso_score,contoso_percentage&$filter={learner_filter} and createdon ge {case_started} and createdon le {case_finished}"
+rows = 1
+not_null = ["contoso_score", "contoso_percentage"]
+save_as = "attempt"
+
+# The quiz prompt's rule: each letter is the right answer about equally often, never more than 2 in a row.
+# The short-answer question is saved as "NA", so it is skipped.
+[[check]]
+name = "answer key shuffled"
+query = "contoso_assessmentdetails?$select=contoso_order,contoso_correctanswer&$filter=_contoso_assessmenttakenid_value eq {attempt.contoso_assessmenttakenid}&$orderby=contoso_order"
+balanced = { column = "contoso_correctanswer", values = ["A", "B", "C", "D"], max_run = 2 }

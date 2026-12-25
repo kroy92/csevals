@@ -1,0 +1,8 @@
+# Ask for a ticket in one message. The agent's Create ticket tool (an agent flow) adds a row to the Ticket table,
+# and a cloud flow then sets the row's priority (side_effects.toml reads both back).
+schema = 1
+description = "Ask the agent to open a ticket, in the case's own words"
+writes = "adds one row to the Ticket table (cse_ticket)"
+
+[[step]]
+send = "{message}"

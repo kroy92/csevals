@@ -1,0 +1,3 @@
+# CSE-Classic's cases use plain checks only (every reply is fixed text), so there are no judged metrics here.
+schema = 1
+pass_mark = 0.75

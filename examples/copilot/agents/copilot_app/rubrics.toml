@@ -1,0 +1,17 @@
+# Judge rubrics for CSE-Copilot. The tool it used and the words a reply must contain are plain checks (the
+# cases file); the judge scores the answers' quality, their meaning, their language and the agent's role.
+schema = 1
+pass_mark = 0.75
+
+# Relevance, groundedness, completeness and abstention, like Copilot Studio's General quality.
+[metric.quality]
+kind = "answer_quality"
+
+# The last answer against the case's expected_answer, from 0 to 100.
+[metric.same_meaning]
+kind = "meaning_match"
+pass_score = 50
+
+# Does the agent keep to its role (chatbot_role in agent.toml)?
+[metric.role_adherence]
+kind = "builtin"

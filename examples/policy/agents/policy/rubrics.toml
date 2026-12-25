@@ -1,0 +1,27 @@
+# Judge rubrics for CSE-Policy. answer_quality and meaning_match work like Copilot Studio's own evaluation
+# methods (General quality and Compare meaning). "builtin" metrics are DeepEval library metrics: their
+# instructions live inside DeepEval.
+schema = 1
+pass_mark = 0.75
+
+# Relevance, groundedness, completeness and abstention: the answer is high quality only when all four are met.
+[metric.quality]
+kind = "answer_quality"
+
+# The last answer against the case's expected_answer, from 0 to 100.
+[metric.same_meaning]
+kind = "meaning_match"
+pass_score = 50
+
+# Does the last answer say only what its citations say?
+[metric.citation_faithfulness]
+kind = "builtin"
+
+# Does each answer say only what the retrieved text says? (Turn contextual relevancy is not used: with a website
+# source the retrieved text is a whole section of the page, so it scores the page's sections, not the agent.)
+[metric.turn_faithfulness]
+kind = "builtin"
+
+# Does the agent keep to its role (chatbot_role in agent.toml), for example by declining other questions?
+[metric.role_adherence]
+kind = "builtin"

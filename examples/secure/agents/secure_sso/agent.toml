@@ -1,0 +1,27 @@
+# CSE-Secure (docs/sample-agents.md) over Direct Line, with its token endpoint. Every chat starts with a sign-in
+# card, which the journey's sign_in step answers by single sign-on: csevals sends the test user's token for the
+# agent's Token exchange URL (sso_scope), from the sign-in that csevals signin saved with the test client app.
+schema = 1
+name = "secure_sso"
+chatbot_role = "CSE-Secure: a test agent that asks every user to sign in, then tells them whether they are signed in."
+
+[connection]
+transport = "directline"
+token_endpoint = "env:SECURE_TOKEN_ENDPOINT"
+region = "auto"
+turn_timeout_s = 60
+
+[auth]
+method = "directline_token_endpoint"
+sign_in = "sso"
+sso_tenant_id = "env:SECURE_TENANT_ID"
+sso_client_id = "env:SECURE_SSO_CLIENT_ID"
+sso_scope = "env:SECURE_SSO_SCOPE"
+user = "env:SECURE_TEST_USER"
+
+# Every reply is fixed text, so plain checks decide each case and no judge is needed.
+[defaults]
+journey = "signed_in"
+metrics = []
+repeats = 1
+severity = "major"

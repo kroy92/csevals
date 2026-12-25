@@ -1,0 +1,106 @@
+# Framework CI for csevals (PLAN.md step E3), for every pull request to main and for main itself:
+# lint, the offline tests under coverage, a check of every example project, and the wheel.
+# Nothing here calls an agent or a judge, so this pipeline needs no secrets and no service connection.
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+variables:
+  # Packages come only from the approved feed.
+  PIP_INDEX_URL: https://packagefeedproxy.microsoft.io/pypi/simple/
+
+jobs:
+  - job: test
+    displayName: Lint and offline tests
+    # The same steps on Windows (where most testers run csevals) and on Linux (where most pipelines run).
+    strategy:
+      matrix:
+        windows:
+          imageName: windows-latest
+        linux:
+          imageName: ubuntu-latest
+    pool:
+      vmImage: $(imageName)
+    steps:
+      - task: UsePythonVersion@0
+        displayName: Use Python 3.13
+        inputs:
+          versionSpec: "3.13"
+
+      - script: python -m pip install -r requirements.lock.txt -r requirements-dev.lock.txt
+        displayName: Install the pinned packages
+
+      - script: python -m pip install -e . --no-deps
+        displayName: Install csevals from this checkout
+
+      - script: python -m ruff check csevals tests
+        displayName: Lint (ruff check)
+
+      - script: python -m ruff format --check csevals tests
+        displayName: Format (ruff format --check)
+
+      - script: python -m coverage run --source=csevals -m csevals selftest --junitxml=$(Agent.TempDirectory)/selftest.xml
+        displayName: Offline tests under coverage (csevals selftest)
+
+      # Even when a test failed, its result goes to the Tests tab.
+      - task: PublishTestResults@2
+        displayName: Publish the test results
+        condition: succeededOrFailed()
+        inputs:
+          testResultsFormat: JUnit
+          testResultsFiles: $(Agent.TempDirectory)/selftest.xml
+          testRunTitle: csevals selftest on $(imageName)
+
+      - script: python -m coverage xml -o $(Agent.TempDirectory)/coverage.xml
+        displayName: Write the coverage report
+        condition: succeededOrFailed()
+
+      - task: PublishCodeCoverageResults@2
+        displayName: Publish the coverage report
+        condition: succeededOrFailed()
+        inputs:
+          summaryFileLocation: $(Agent.TempDirectory)/coverage.xml
+
+      - script: python -m coverage report --fail-under=85
+        displayName: At least 85% of csevals is covered by the tests
+
+      - script: python -m csevals check examples/quiz && python -m csevals check examples/policy && python -m csevals check examples/classic
+        displayName: Check the example projects
+
+  - job: wheel
+    displayName: Build the wheel and try it in a clean venv
+    pool:
+      vmImage: ubuntu-latest
+    steps:
+      - task: UsePythonVersion@0
+        displayName: Use Python 3.13
+        inputs:
+          versionSpec: "3.13"
+
+      - script: python -m pip wheel . --no-deps --wheel-dir $(Build.ArtifactStagingDirectory)/dist
+        displayName: Build the wheel
+
+      # A tester's first steps with the wheel: install it, make a new project, check it.
+      - script: |
+          set -e
+          python -m venv $(Agent.TempDirectory)/clean
+          $(Agent.TempDirectory)/clean/bin/python -m pip install -r requirements.lock.txt
+          $(Agent.TempDirectory)/clean/bin/python -m pip install --no-deps $(Build.ArtifactStagingDirectory)/dist/csevals-*.whl
+          cd $(Agent.TempDirectory)
+          clean/bin/csevals --version
+          clean/bin/csevals new new-project
+          clean/bin/csevals check new-project
+        displayName: Install the wheel in a clean venv, then make and check a new project
+
+      - task: PublishPipelineArtifact@1
+        displayName: Keep the wheel
+        inputs:
+          targetPath: $(Build.ArtifactStagingDirectory)/dist
+          artifact: csevals-wheel

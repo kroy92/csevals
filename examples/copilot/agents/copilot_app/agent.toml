@@ -1,0 +1,29 @@
+# CSE-Copilot (docs/sample-agents.md) through the Agents SDK as an app, with no user: the app registration
+# "CSE-Copilot caller" signs in with its certificate (application permission CopilotStudio.Copilots.Invoke).
+# The agent is set to "No authentication" and shared with that app, which is what lets an app call it.
+# The sample agents' environment answers "App-only S2S access is not enabled for this environment" (405), and
+# Microsoft says app-only access needs an environment where it is available. So this entry's case is switched
+# off (enabled = no in its cases file) until it is; the sign-in itself works (csevals check --preflight).
+schema = 1
+name = "copilot_app"
+chatbot_role = "CSE-Copilot: answers questions about UK rules for shops on returns and refunds from the gov.uk guide in its knowledge, in the language of the question and in short answers. For an order number it uses its CSE Get order status workflow."
+
+[connection]
+transport = "agents_sdk"
+cloud = "Prod"
+agent_type = "published"
+environment_id = "env:COPILOT_ENVIRONMENT_ID"
+schema_name = "env:COPILOT_SCHEMA_NAME"
+turn_timeout_s = 120
+
+[auth]
+method = "app_certificate"
+tenant_id = "env:COPILOT_TENANT_ID"
+client_id = "env:COPILOT_APP_CLIENT_ID"
+certificate = "env:COPILOT_APP_CERTIFICATE"
+
+# Used when a case leaves these columns empty.
+[defaults]
+metrics = ["quality", "role_adherence"]
+repeats = 1
+severity = "major"

@@ -1,0 +1,27 @@
+# The same CSE-Copilot agent through the Agents SDK as the signed-in test user, with the quiz's test client app
+# (delegated permission CopilotStudio.Copilots.Invoke). The agent is set to "No authentication", and it still
+# takes a signed-in user. This harness sends no planner events: csevals finds its tools in the toolCall
+# entities of its progress messages, so the same tool checks work.
+schema = 1
+name = "copilot_user"
+chatbot_role = "CSE-Copilot: answers questions about UK rules for shops on returns and refunds from the gov.uk guide in its knowledge, in the language of the question and in short answers. For an order number it uses its CSE Get order status workflow."
+
+[connection]
+transport = "agents_sdk"
+cloud = "Prod"
+agent_type = "published"
+environment_id = "env:COPILOT_ENVIRONMENT_ID"
+schema_name = "env:COPILOT_SCHEMA_NAME"
+turn_timeout_s = 120
+
+[auth]
+method = "user_device_code"
+tenant_id = "env:COPILOT_TENANT_ID"
+client_id = "env:COPILOT_CLIENT_ID"
+user = "env:COPILOT_TEST_USER"
+
+# Used when a case leaves these columns empty.
+[defaults]
+metrics = ["quality"]
+repeats = 1
+severity = "major"

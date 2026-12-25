@@ -1,0 +1,6 @@
+schema = 1
+description = "Ask to start over and confirm with the Yes quick reply"
+[[step]]
+send = "Start over"
+[[step]]
+click = "Yes"
