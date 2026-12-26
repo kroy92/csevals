@@ -2,7 +2,7 @@
 
 All notable changes to csevals. Versions follow semantic versioning.
 
-## Unreleased
+## 0.2.0 (2026-12-27)
 
 csevals is now small enough for a class 12 student to explain: 86 modules (8,036 lines) became 49 (about 7,600
 lines), one file for each job, and 70 test files became 48. No setting or feature was dropped: a replay of all six

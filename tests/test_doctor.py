@@ -2,6 +2,7 @@
 
 from run_helpers import copy_example
 
+import csevals
 from csevals import cli, doctor
 
 SECRET = "made-up-app-secret-123"
@@ -38,7 +39,7 @@ def test_doctor_names_each_credential_and_prints_no_value(tmp_path, monkeypatch,
     assert cli.main(["doctor", str(folder)]) == 3  # some variables are not set
     printed = capsys.readouterr().out
 
-    assert printed.startswith("csevals 0.1.0 · Python ")
+    assert printed.startswith("csevals " + csevals.__version__ + " · Python ")
     assert "Agent quiz: transport agents_sdk (cloud Prod, published agent)" in printed
     assert "  sign-in app_secret: azure-identity ClientSecretCredential" in printed
     assert "application permission CopilotStudio.Copilots.Invoke" in printed
