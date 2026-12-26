@@ -17,12 +17,13 @@ class EvaluationResult(BaseModel):
     score: float
 
 
-def judge_named(name, monkeypatch):
-    """One of the example project's judges (claude, sonnet, astra or sol), with a made-up Foundry address."""
+def judge_named(name, monkeypatch, workers=1):
+    """One of the example project's judges (claude, sonnet, astra or sol), with a made-up Foundry address,
+    for a run with this many workers."""
     monkeypatch.setenv("JUDGE_FOUNDRY_URL", "https://res.services.ai.azure.com")
     chosen = dict(EXAMPLE)
     chosen["judge"] = {"name": name}
-    return judges.make_judge(chosen)
+    return judges.make_judge(chosen, workers)
 
 
 def usage(input_tokens, output_tokens, reasoning_tokens):
@@ -127,7 +128,7 @@ def azure_judge(monkeypatch, client):
     monkeypatch.setenv("AZURE_JUDGE_URL", "https://res.openai.azure.com")
     table = {"provider": "azure_openai", "url": "env:AZURE_JUDGE_URL", "deployment": "gpt-judge"}
     table["api_version"] = "2024-10-21"
-    judge = judges.make_judge({"judge": {"name": "az"}, "judges": {"az": table}})
+    judge = judges.make_judge({"judge": {"name": "az"}, "judges": {"az": table}}, 1)
 
     # DeepEval asks load_model() for its client before every call.
     def fake_load_model(async_mode=False):

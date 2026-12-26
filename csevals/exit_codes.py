@@ -46,13 +46,16 @@ def problem_code(text):
     return TRANSPORT
 
 
-def run_code(run_results, pytest_code):
-    """The exit code of a finished run, from its results and pytest's exit code."""
-    # pytest gives 0 when every case passed and 1 when one did not; its other codes are problems with the run.
-    codes = [CONFIG]
-    if pytest_code == PASSED or pytest_code == FAILED:
-        codes = [pytest_code]
+def run_code(run_results, stopped):
+    """The exit code of a run, from its results. A run stopped with Ctrl+C did not run everything (2)."""
+    codes = []
+    if stopped:
+        codes.append(CONFIG)
     for result in run_results:
+        # A known defect that fails (xfail) is expected. One that passes (xpass) fails the run: the defect may
+        # be fixed, so the case should be updated.
+        if result["status"] == "fail" or result["status"] == "xpass":
+            codes.append(FAILED)
         if result["status"] == "error":
             codes.append(ERROR_CODES.get(result["exit_reason"], CONFIG))
     return first_to_fix(codes)

@@ -31,7 +31,7 @@ def test_the_judge_setting_picks_the_right_judge(monkeypatch):
 
 
 def test_astra_uses_max_reasoning_and_returns_the_schema(monkeypatch):
-    judges.start_ledger(None, None)
+    judges.start_ledger(None, None, 1)
     judge = judge_named("astra", monkeypatch)
     answer = gpt_answer("", EvaluationResult(reason="Matches.", score=9))
     judge.client, judge.async_client = fake_clients(answer)
@@ -46,7 +46,7 @@ def test_astra_uses_max_reasoning_and_returns_the_schema(monkeypatch):
 
 
 def test_a_missing_structured_answer_is_an_error(monkeypatch):
-    judges.start_ledger(None, None)
+    judges.start_ledger(None, None, 1)
     astra = judge_named("astra", monkeypatch)
     astra.client, astra.async_client = fake_clients(gpt_answer("", None))
     with pytest.raises(ValueError, match="structured evaluation result"):
@@ -59,7 +59,7 @@ def test_a_missing_structured_answer_is_an_error(monkeypatch):
 
 
 def test_claude_joins_its_text_parts(monkeypatch):
-    judges.start_ledger(None, None)
+    judges.start_ledger(None, None, 1)
     judge = judge_named("claude", monkeypatch)
     answer = claude_answer("First.", None)
     answer.content.append(SimpleNamespace(type="text", text="Second."))
@@ -69,7 +69,7 @@ def test_claude_joins_its_text_parts(monkeypatch):
 
 
 def test_the_async_judge_forwards_the_schema(monkeypatch):
-    judges.start_ledger(None, None)
+    judges.start_ledger(None, None, 1)
     judge = judge_named("claude", monkeypatch)
     answer = claude_answer("", EvaluationResult(reason="Matches.", score=10))
     judge.client, judge.async_client = fake_clients(answer)

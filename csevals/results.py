@@ -26,7 +26,7 @@ def run_from(project, run_id):
     run = run_at(Path(project["folder"]) / "runs" / run_id)
     run["share_chat_text"] = project["settings"].get("privacy", {}).get("share_chat_text", False)
     run["project_folder"] = Path(project["folder"])
-    run["live"] = False  # pytest_cases.py makes it True for csevals run --live
+    run["live"] = False  # csevals run --live makes it True
     return run
 
 

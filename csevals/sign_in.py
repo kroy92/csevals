@@ -119,7 +119,7 @@ def post_token(talk, step, card):
 
 def sign_in_by_hand(talk, step, card):
     """A person signs in with the card's link and types the validation code, which is sent as a message."""
-    # Pipelines, parallel workers and pytest's captured input have no keyboard, and then isatty() is False.
+    # Pipelines and parallel workers have no keyboard, and then isatty() is False.
     if not sys.stdin.isatty():
         message = "sign-in: manual sign-in needs a person at the keyboard"
         raise RuntimeError(message + ", so it can't run unattended")

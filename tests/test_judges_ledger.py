@@ -19,7 +19,7 @@ from csevals import judges, masking
 
 
 def test_tokens_add_up_for_each_kind_of_judge(monkeypatch):
-    judges.start_ledger(None, None)
+    judges.start_ledger(None, None, 1)
     claude = judge_named("claude", monkeypatch)
     claude.client, claude.async_client = fake_clients(claude_answer("Fine.", None))
     claude.generate("First question.")
@@ -37,7 +37,7 @@ def test_tokens_add_up_for_each_kind_of_judge(monkeypatch):
 
 
 def test_the_token_budget_stops_judge_calls(monkeypatch):
-    judges.start_ledger(250, None)
+    judges.start_ledger(250, None, 1)
     judge = judge_named("claude", monkeypatch)
     judge.client, judge.async_client = fake_clients(claude_answer("Fine.", None))
     # Each call uses 120 tokens: 120, 240, then 360 is over the budget of 250.
@@ -48,22 +48,20 @@ def test_the_token_budget_stops_judge_calls(monkeypatch):
     with pytest.raises(RuntimeError, match="budget is used up: 360 of 250 tokens"):
         judge.generate("Question 4.")
     assert len(judge.client.calls) == 3  # question 4 was never sent
-    judges.start_ledger(None, None)
+    judges.start_ledger(None, None, 1)
 
 
 def test_workers_share_the_parallel_calls_and_the_budget(monkeypatch):
-    monkeypatch.setenv("PYTEST_XDIST_WORKER_COUNT", "3")
-
-    assert judge_named("sol", monkeypatch).parallel_calls == 3  # 10 calls for 3 workers
-    assert judge_named("claude", monkeypatch).parallel_calls == 1  # 2 calls, but at least 1 each
-    judges.start_ledger(3_000_000, None)
+    assert judge_named("sol", monkeypatch, 3).parallel_calls == 3  # 10 calls for 3 workers
+    assert judge_named("claude", monkeypatch, 3).parallel_calls == 1  # 2 calls, but at least 1 each
+    judges.start_ledger(3_000_000, None, 3)
     assert judges.LEDGER["max_tokens"] == 1_000_000
-    judges.start_ledger(None, None)
+    judges.start_ledger(None, None, 1)
 
 
 def test_each_judge_call_is_saved_masked_under_its_case(monkeypatch, tmp_path):
     masking.start_fresh()
-    judges.start_ledger(None, tmp_path)
+    judges.start_ledger(None, tmp_path, 1)
     judges.start_case("quiz-S1-r1")
     judge = judge_named("claude", monkeypatch)
     answer = claude_answer("", EvaluationResult(reason="Clear.", score=10))
@@ -78,4 +76,4 @@ def test_each_judge_call_is_saved_masked_under_its_case(monkeypatch, tmp_path):
     assert json.loads(saved["answer"]) == {"reason": "Clear.", "score": 10.0}
     assert (tmp_path / "quiz-S1-r1-2.json").is_file()
     assert judges.LEDGER["saved"] == 2
-    judges.start_ledger(None, None)
+    judges.start_ledger(None, None, 1)

@@ -78,7 +78,7 @@ def test_an_api_key_judge_uses_the_key_and_hides_it(monkeypatch):
     table = {"provider": "foundry_gpt", "url": "env:AZURE_JUDGE_URL", "deployment": "gpt-6.2-sol"}
     table["auth"] = "api_key"
     table["api_key"] = "env:JUDGE_KEY"
-    judge = judges.make_judge({"judge": {"name": "k"}, "judges": {"k": table}})
+    judge = judges.make_judge({"judge": {"name": "k"}, "judges": {"k": table}}, 1)
 
     assert judge.client.api_key == "key-123"
     assert masking.mask_text("the key is key-123") == "the key is <secret>"

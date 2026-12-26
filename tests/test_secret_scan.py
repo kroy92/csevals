@@ -41,8 +41,8 @@ def judged_by_a_talkative_judge(monkeypatch):
     """Score with DeepEval and the project's judge, which repeats the secrets in its reason."""
     reason = NAME + " (" + EMAIL + ") finished the quiz in conversation " + GUID + "."
 
-    def make_judge(project_settings):
-        judge = MAKE_JUDGE(project_settings)
+    def make_judge(project_settings, workers):
+        judge = MAKE_JUDGE(project_settings, workers)
         judge.client, judge.async_client = form_filling_clients({"score": 9, "reason": reason})
         return judge
 

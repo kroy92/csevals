@@ -23,15 +23,14 @@ dependencies = [
     "deepeval>=4.3.1,<4.4",
     "anthropic>=2.0.0,<3",
     "openai>=3.38.0,<4",
-    "pytest>=9.1.1,<10",
-    "pytest-xdist>=3.8.0,<4",
     "python-dotenv>=1.2.4,<2",
     "requests>=2.34.2,<3",
 ]
 
 [project.optional-dependencies]
-# Development only. Projects that use csevals never need these.
-dev = ["coverage", "ruff", "twine"]
+# Development only: the framework's own tests (csevals selftest) and tools. Projects that use csevals never
+# need these. pytest is pinned in requirements.lock.txt, because DeepEval needs it too.
+dev = ["coverage", "pytest", "ruff", "twine"]
 
 [project.scripts]
 csevals = "csevals.cli:main"

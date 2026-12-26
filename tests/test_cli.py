@@ -4,6 +4,8 @@ import subprocess
 import sys
 from importlib.metadata import version
 
+import pytest
+
 import csevals
 from csevals import cli
 
@@ -60,6 +62,6 @@ def test_selftest_passes_extra_words_to_pytest(monkeypatch):
         seen.append(words)
         return 0
 
-    monkeypatch.setattr(cli.pytest, "main", fake_pytest_main)
+    monkeypatch.setattr(pytest, "main", fake_pytest_main)  # csevals selftest loads pytest when it starts
     assert cli.main(["selftest", "-k", "masking"]) == 0
     assert seen[0][-2:] == ["-k", "masking"]

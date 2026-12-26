@@ -2,7 +2,7 @@
 
 from run_helpers import EXAMPLE, copy_example, keep_environment, run_results, set_column
 
-from csevals import cli, cli_run, project, results, selection
+from csevals import cli, cli_run, project, results, runner
 
 
 def run(folder, words, capsys):
@@ -39,7 +39,7 @@ def test_a_known_defect_is_an_expected_failure(tmp_path, monkeypatch, capsys):
 
 
 def test_a_known_defect_that_passes_fails_the_run(tmp_path, monkeypatch, capsys):
-    # pytest's strict xfail: the defect may be fixed, so the case should be updated.
+    # The defect may be fixed, so the case should be updated.
     keep_environment(monkeypatch)
     folder = copy_example(tmp_path)
     set_column(folder, "known_defect", {"S2": "made up for this test"})
@@ -111,7 +111,7 @@ def test_cases_are_chosen_by_agent_case_and_rubric():
 
     def names(agents, case_ids, rubric):
         found = []
-        for item in selection.selected_cases(loaded, agents, case_ids, rubric):
+        for item in cli_run.selected_cases(loaded, agents, case_ids, rubric):
             found.append(item["name"])
         return found
 
@@ -124,3 +124,25 @@ def test_cases_are_chosen_by_agent_case_and_rubric():
     assert names([], [], "R1 Quiz flow") == sessions
     assert names([], [], "R8 Entry routing") == ["quiz-RT01-r1", "quiz-RT03-r1", "quiz-SC02-r1"]
     assert names([], [], "R2") == []
+
+
+def test_after_ctrl_c_the_finished_cases_are_reported(tmp_path, monkeypatch, capsys):
+    keep_environment(monkeypatch)
+    folder = copy_example(tmp_path)
+    run_case = runner.run_case
+    played = []
+
+    def stopped_at_the_second_case(run, agent, case, judge, custom, repeat):
+        played.append(case["case_id"])
+        if len(played) == 2:
+            raise KeyboardInterrupt()  # what Python raises when someone presses Ctrl+C
+        return run_case(run, agent, case, judge, custom, repeat)
+
+    monkeypatch.setattr(runner, "run_case", stopped_at_the_second_case)
+    code, printed = run(folder, ["--case", "S2", "--case", "S3"], capsys)
+
+    assert code == 2  # not every case ran
+    assert "Stopped with Ctrl+C. The reports show the cases that finished." in printed
+    assert list(run_results(folder)) == ["quiz-S2-r1"]
+    summary = list(folder.glob("runs/*/share/summary.md"))[0].read_text(encoding="utf-8")
+    assert "PASS 1 · FAIL 0" in summary

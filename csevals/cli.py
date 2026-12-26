@@ -3,8 +3,6 @@
 import sys
 from pathlib import Path
 
-import pytest
-
 import csevals
 from csevals import (
     builtin_eval,
@@ -83,6 +81,8 @@ def run_selftest(extra_words):
     if not (FRAMEWORK_FOLDER / "tests").is_dir():
         print("No tests folder in " + str(FRAMEWORK_FOLDER) + ". Run selftest from the framework folder.")
         return 2
+    import pytest  # only the framework's own tests need pytest, so it is not loaded for the other commands
+
     return int(pytest.main(selftest_words(extra_words)))
 
 

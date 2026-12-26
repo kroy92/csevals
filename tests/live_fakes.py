@@ -13,7 +13,7 @@ from azure.core.exceptions import ClientAuthenticationError
 from microsoft_agents.activity import Activity
 from run_helpers import QUIZ_VALUES
 
-from csevals import credentials, limits, preflight, scoring, transport_sdk
+from csevals import credentials, journey_steps, preflight, scoring, transport_sdk
 
 # Where the preflight asks the quiz example's judge for its list of models.
 MODELS = QUIZ_VALUES["JUDGE_FOUNDRY_URL"] + "/openai/v1/models"
@@ -73,8 +73,8 @@ async def fail_if_asked(failures, call):
 
 
 def no_waiting(monkeypatch):
-    """Message pacing (limits.py) uses a made-up clock that moves only when pacing waits, so nobody really
-    sleeps. Gives back the clock: {"now": seconds, "waited": [each wait in seconds]}."""
+    """Message pacing (journey_steps.py) uses a made-up clock that moves only when pacing waits, so nobody
+    really sleeps. Gives back the clock: {"now": seconds, "waited": [each wait in seconds]}."""
     clock = {"now": 0, "waited": []}
 
     def monotonic():
@@ -84,7 +84,7 @@ def no_waiting(monkeypatch):
         clock["waited"].append(seconds)
         clock["now"] = clock["now"] + seconds
 
-    monkeypatch.setattr(limits, "time", SimpleNamespace(monotonic=monotonic, sleep=sleep))
+    monkeypatch.setattr(journey_steps, "time", SimpleNamespace(monotonic=monotonic, sleep=sleep))
     return clock
 
 

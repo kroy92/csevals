@@ -3,7 +3,7 @@
 --replay plays each case's recording (agents/<agent>/recordings/<case_id>.json) as it happened, with the
 judge scores saved in it, so nothing is called. --live chats with the agent (live_chat.py), scores the chat
 with the judge, and reads back what the chat saved in Dataverse (side_effects.py).
-pytest_cases.py calls run_case once for each case and repeat.
+csevals run (cli_run.py) calls run_case once for each case and repeat.
 Import this module only after settings.quiet_deepeval(), because scoring imports DeepEval.
 """
 

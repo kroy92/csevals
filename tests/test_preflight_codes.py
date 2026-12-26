@@ -23,14 +23,17 @@ def test_setup_and_service_problems_come_before_the_agents_failures():
 def test_a_runs_exit_code_comes_from_its_results():
     passed = {"status": "pass", "exit_reason": ""}
     failed = {"status": "fail", "exit_reason": "check failed"}
-    assert exit_codes.run_code([passed], 0) == 0
-    assert exit_codes.run_code([passed, failed], 1) == 1
+    assert exit_codes.run_code([passed], False) == 0
+    assert exit_codes.run_code([passed, failed], False) == 1
+    # A known defect that fails is expected; one that passes fails the run, so the case gets updated.
+    assert exit_codes.run_code([{"status": "xfail", "exit_reason": "check failed"}], False) == 0
+    assert exit_codes.run_code([{"status": "xpass", "exit_reason": ""}], False) == 1
     errors = {"setup error": 2, "sign-in error": 3, "transport error": 4, "throttled": 4, "judge error": 4}
     errors["budget"] = 5
     for reason in errors:
         error = {"status": "error", "exit_reason": reason}
-        assert exit_codes.run_code([failed, error], 1) == errors[reason]
-    assert exit_codes.run_code([passed], 3) == 2  # pytest's own problem, like an internal error
+        assert exit_codes.run_code([failed, error], False) == errors[reason]
+    assert exit_codes.run_code([passed], True) == 2  # stopped with Ctrl+C: not every case ran
 
 
 def journey_ending_with(error):

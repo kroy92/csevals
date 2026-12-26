@@ -79,7 +79,7 @@ def test_dev_lock_only_adds_packages():
 def test_pyproject_command_and_dev_tools():
     data = read_pyproject()
     assert data["project"]["scripts"]["csevals"] == "csevals.cli:main"
-    assert data["project"]["optional-dependencies"]["dev"] == ["coverage", "ruff", "twine"]
+    assert data["project"]["optional-dependencies"]["dev"] == ["coverage", "pytest", "ruff", "twine"]
     assert data["tool"]["setuptools"]["dynamic"]["version"] == {"attr": "csevals.__version__"}
 
 

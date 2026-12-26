@@ -12,7 +12,7 @@ import sys
 import time
 from pathlib import Path
 
-from csevals import drafts, exit_codes, live_chat, masking, preflight, results, selection, settings, validate
+from csevals import cli_run, drafts, exit_codes, live_chat, masking, preflight, results, settings, validate
 from csevals.timeline import timeline_text
 from csevals.trace import build_trace
 from csevals.triage import journey_error
@@ -103,7 +103,7 @@ def what_to_record(loaded, options):
             return None, None, "No agent " + options["agent"] + " in this project."
         names = [options["agent"]]
     if options["case"] != "":
-        found = selection.selected_cases(loaded, names, [options["case"]], "")
+        found = cli_run.selected_cases(loaded, names, [options["case"]], "")
         if len(found) == 0:
             return None, None, "No enabled case " + options["case"] + " in this project."
         return loaded["agents"][found[0]["agent"]], found[0]["case"], ""

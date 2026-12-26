@@ -1,15 +1,41 @@
-"""The journey steps. Each one sends one thing to the agent (or waits) and keeps what happened as a turn."""
+"""The journey steps. Each one sends one thing to the agent (or waits) and keeps what happened as a turn.
+
+Messages keep to project.toml [limits] max_messages_per_minute. Agents in trial and developer environments
+allow about 10 generative requests a minute and answer more with throttling errors, so each worker waits long
+enough between two of its own messages; events and invokes are not counted.
+"""
 
 import re
+import time
 
-from csevals import buttons, cards, limits
+from csevals import buttons, cards
+
+# This worker's pacing: the least time between two of its messages, and when it sent the last one.
+PACE = {"gap_s": 0, "last_sent": None}
+
+
+def start_pacing(limits, workers):
+    """Set this worker's gap between messages: its share of max_messages_per_minute (no limit, no gap)."""
+    PACE["gap_s"] = 0
+    PACE["last_sent"] = None
+    per_minute = limits.get("max_messages_per_minute")
+    if per_minute:
+        PACE["gap_s"] = 60 * workers / per_minute
+
+
+def pace():
+    """Before a message: wait until the gap since this worker's last message is over, then note the time."""
+    if PACE["last_sent"] is not None:
+        wait_s = PACE["gap_s"] - (time.monotonic() - PACE["last_sent"])
+        if wait_s > 0:
+            time.sleep(wait_s)
+    PACE["last_sent"] = time.monotonic()
 
 
 def send_turn(talk, note, activity, step):
     """Send one activity, keep it and the agent's replies as a turn, and give back the replies."""
-    # Messages keep to [limits] max_messages_per_minute; events and invokes are not counted.
     if activity.get("type") == "message":
-        limits.pace()
+        pace()
     replies = talk["transport"].send(talk["chat"], activity, step.get("timeout_s"))
     talk["turns"].append({"note": note, "sent": activity, "replies": replies})
     return replies

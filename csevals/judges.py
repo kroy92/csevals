@@ -20,7 +20,6 @@ from openai import AsyncOpenAI, OpenAI
 
 from csevals import credentials, masking, settings
 from csevals.exit_codes import BUDGET_USED_UP
-from csevals.limits import worker_count
 from csevals.validate_basics import did_you_mean
 
 # Longest answer (in tokens) Claude may write. The grounding reason quotes transcript evidence for every
@@ -35,12 +34,13 @@ MAX_RETRIES = 10
 LEDGER = {"tokens": 0, "max_tokens": None, "folder": None, "case": "", "saved": 0}
 
 
-def start_ledger(max_tokens_per_run, folder):
-    """Start this worker's ledger. Each worker (csevals run -n) gets an equal share of the token budget."""
+def start_ledger(max_tokens_per_run, folder, workers):
+    """Start this worker's ledger. Each of the run's workers (csevals run -n) gets an equal share of the
+    token budget."""
     LEDGER["tokens"] = 0
     LEDGER["max_tokens"] = None
     if max_tokens_per_run is not None:
-        LEDGER["max_tokens"] = max_tokens_per_run // worker_count()
+        LEDGER["max_tokens"] = max_tokens_per_run // workers
     LEDGER["folder"] = folder
 
 
@@ -91,7 +91,7 @@ def filled_in(answer):
     return answer
 
 
-def make_judge(project_settings):
+def make_judge(project_settings, workers):
     """Build the judge named in [judge] of project.toml, with this worker's share of its parallel calls."""
     name = project_settings["judge"]["name"]
     judges = project_settings.get("judges", {})
@@ -100,7 +100,7 @@ def make_judge(project_settings):
     table = judges[name]
     url = settings.get_value(table["url"]).rstrip("/")
     # Each worker may make its share of the judge's parallel calls (at least 1), so together they keep it.
-    calls = table.get("parallel_calls", 2) // worker_count()
+    calls = table.get("parallel_calls", 2) // workers
     if calls < 1:
         calls = 1
 

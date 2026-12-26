@@ -20,8 +20,8 @@ def judged_quiz(monkeypatch, tmp_path, clients):
     folder, fakes = live_quiz(monkeypatch, tmp_path, {})
     set_column(folder, "metrics", {"S1": "quiz_flow"})
 
-    def make_judge(project_settings):
-        judge = MAKE_JUDGE(project_settings)
+    def make_judge(project_settings, workers):
+        judge = MAKE_JUDGE(project_settings, workers)
         judge.client, judge.async_client = clients
         return judge
 

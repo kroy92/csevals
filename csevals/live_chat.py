@@ -1,8 +1,8 @@
 """A live chat for one case: open a chat with the agent through its transport, signed in as agent.toml says,
 run the case's journey (or send its one message), and give back the turns in a recording's shape.
 
-It runs in a pytest worker, after the preflight checked every sign-in in the main process. A worker can't ask
-anyone to sign in, so a user's sign-in comes only from the one saved on this computer (auth_user.py).
+It runs after the preflight checked every sign-in. A run never asks anyone to sign in in the middle of it, so
+a user's sign-in comes only from the one saved on this computer (auth_user.py).
 """
 
 import random
