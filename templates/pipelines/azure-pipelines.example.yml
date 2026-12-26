@@ -1,4 +1,4 @@
-# An example pipeline for a repository that tests its Copilot Studio agent with csevals (PLAN.md step E5).
+# An example pipeline for a repository that tests its Copilot Studio agent with csevals.
 # Every pull request checks the project's files. Every night, and when started by hand, it runs live.
 # Change the names marked "yours" to your own.
 

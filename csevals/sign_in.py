@@ -1,7 +1,7 @@
 """A journey's sign_in step: answer the sign-in card of an agent set to "Authenticate manually". The agent
 sends its card over Direct Line and over the Agents SDK alike.
 
-The agent.toml [auth] sign_in says how (PLAN.md sections 2.3 and 4.3):
+The agent.toml [auth] sign_in says how (docs/sign-in.md):
 - sso: the card's tokenExchangeResource asks for a token to the agent's Token exchange URL. csevals takes
   the test user's token from the saved sign-in (csevals signin) and sends it in the invoke
   signin/tokenExchange, as Microsoft's SSO sample does. Then the agent goes on without showing the card.

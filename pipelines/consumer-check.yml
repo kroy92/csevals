@@ -1,4 +1,4 @@
-# The consumer templates' check (PLAN.md step E5) on this repository's own examples: csevals is installed from
+# The consumer templates' check on this repository's own examples: csevals is installed from
 # the feed on a clean machine, as a team that tests its agent installs it, and then an example project is
 # checked. Run it by hand after a release.
 

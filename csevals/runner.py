@@ -65,7 +65,7 @@ def run_case(run, agent, case, judge, custom, repeat):
     for metric in scored:
         triage_metric(metric, critical)
 
-    # Step 3: the verdict, and the record (PLAN.md section 5.8) saved with the case's trace.
+    # Step 3: the verdict, and the record (docs/how-csevals-works.md) saved with the case's trace.
     severity = text_in(case, "severity")
     if severity == "":
         severity = agent["settings"].get("defaults", {}).get("severity", "major")

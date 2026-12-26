@@ -1,7 +1,8 @@
 # Working on csevals
 
 `csevals` tests any Microsoft Copilot Studio agent from data files (TOML and CSV).
-Read [PLAN.md](PLAN.md) first. Build it one step at a time, in order, and finish each step with its "Prove it" command.
+Read [docs/how-csevals-works.md](docs/how-csevals-works.md) first: what a run does, why, and where each step's code
+is. The original plan, step by step, is kept in [docs/archive/PLAN.md](docs/archive/PLAN.md).
 
 The people who read and change this project are class 12 (CBSE) students. Every file must look like a class 12
 student wrote it by hand, and that student must be able to explain every line.
@@ -34,11 +35,14 @@ No "black box" code: nothing that looks like only an AI would write it. Model ne
 
 - Plain functions, `for` loops, `if` statements, lists, dictionaries and files. Join strings with `+`.
   Write counters as `count = count + 1`.
-- A few small, clearly named functions instead of one long one. About 150 lines per file at most.
+- A few small, clearly named functions instead of one long one. One file for each job, named after it, and
+  about 300 lines per file at most.
 - Records (a case, a turn, a result) are plain dictionaries.
 - Avoid type hints, list comprehensions, lambdas, generators written by hand, decorators, and clever one-liners.
-- The only classes are the ones a library needs (DeepEval judge and metric classes).
-- `async` code only in the Agents SDK transport file, with a short comment explaining it.
+- The only classes are the ones a library needs: DeepEval's judge and metric classes, and the pydantic forms a
+  judge fills in.
+- `async` code only in the Agents SDK transport and in the judge and metric classes, where the Agents SDK and
+  DeepEval need it, with a short comment explaining it.
 
 ## Judges must be explainable too
 

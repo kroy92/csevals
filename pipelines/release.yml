@@ -1,8 +1,8 @@
-# Release csevals (PLAN.md step E4): when a version tag like v0.1.0 is pushed, build the wheel and publish
-# it to the team's Azure Artifacts feed with twine. Projects then install it with pip install csevals==0.1.0.
+# Release csevals: when a version tag like v0.1.0 is pushed, build the wheel and publish it to the team's
+# Azure Artifacts feed with twine. Projects then install it with pip install csevals==0.1.0.
 #
-# Before the first release (PLAN.md section 12, question 12): the approved PyPI proxy only serves downloads,
-# so csevals needs a feed it can publish to, with the proxy as its upstream. Put that feed's name below.
+# The approved PyPI proxy only serves downloads, so csevals is published to the team's own feed, which holds
+# only csevals (docs/ci.md). Put that feed's name below.
 
 trigger:
   tags:

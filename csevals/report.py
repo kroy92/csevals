@@ -89,7 +89,7 @@ def trend_row(manifest, run_results):
     if counts["cases"] > 0:
         row["pass_rate"] = round((counts["pass"] + counts["xfail"]) / counts["cases"], 2)
     row["judge_tokens"] = counts["tokens"]
-    row["judge_cost"] = ""  # needs judge prices (PLAN.md open question 7)
+    row["judge_cost"] = ""  # needs the judges' prices, which csevals does not know
     row["estimated_credits"] = ""
     row["minutes"] = manifest["minutes"]
     return row

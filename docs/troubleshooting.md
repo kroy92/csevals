@@ -25,7 +25,7 @@ message. Codes 2 to 5 are problems with the test or a service, never the agent's
 | `sign-in: AADSTS...` | Microsoft Entra ID's own message: the code (like AADSTS7000215, a wrong secret) says what to fix. |
 | `Judge ...: sign-in: the judge's service refused the sign-in (400): ...Token tenant does not match resource tenant` | The Azure CLI signed in to another tenant: `az login --tenant <the judge's tenant>`, or set the judge's `tenant_id`. |
 | `manual sign-in needs a person at the keyboard and no parallel workers` | Run it yourself in a terminal without `-n`, or answer the card with `sso` or `token_post`. |
-| `sign-in: the SSO token exchange did not work: the agent answered 412: The bot is unable to exchange token...` (Agents SDK), or `...service: the service failed (502)` (Direct Line) | The agent could not swap the test user's token. Set its service provider to "Microsoft Entra ID V2 with client secrets" (not federated credentials), check that the Token exchange URL is the scope in `sso_scope`, then publish again ([sign-in-cards.md](sign-in/sign-in-cards.md)). |
+| `sign-in: the SSO token exchange did not work: the agent answered 412: The bot is unable to exchange token...` (Agents SDK), or `...service: the service failed (502)` (Direct Line) | The agent could not swap the test user's token. Set its service provider to "Microsoft Entra ID V2 with client secrets" (not federated credentials), check that the Token exchange URL is the scope in `sso_scope`, then publish again ([sign-in.md](sign-in.md#sign-in-cards)). |
 | `CONFIDENT_API_KEY is set, so DeepEval would upload results to Confident AI.` | Remove that variable before running csevals. |
 
 ## 4: csevals could not talk to the agent or the judge
@@ -53,12 +53,16 @@ afresh.
 ## 1: a case did not pass
 
 Read the case's line, then its timeline in `runs\<id>\share\traces\`. A judged score below 1.0 is marked "needs
-review": read the judge's reason in `report.html` (the judge's whole question and answer are in the run's
-`private\judge_calls`). A case whose repeats disagree is marked flaky. A known defect that suddenly passes is
+review": read the judge's reason in `report.html`. Every question the judge was asked, and its whole answer, is in
+the run's `private\judge_calls\<case>-1.json`, `-2.json`, ..., linked from the case in `report.html`. A case
+whose repeats disagree is marked flaky. A known defect that suddenly passes is
 reported too, so its case can be updated.
 
 ## Other things
 
 - Windows prints `?` for some characters in a pipeline log: the reports keep them.
+- `Warning: DeepEval is configured for read only environment. Test runs will not be written to disk.` at the
+  start of a run is expected: csevals tells DeepEval not to write its own files (`settings.py`), because they
+  would hold the chats unmasked.
 - `csevals doctor <folder>` shows the versions, the sign-in and credential of every agent and judge, and which
   variables are set, without calling anything or showing any value.

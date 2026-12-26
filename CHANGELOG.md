@@ -2,6 +2,31 @@
 
 All notable changes to csevals. Versions follow semantic versioning.
 
+## Unreleased
+
+csevals is now small enough for a class 12 student to explain: 86 modules (8,036 lines) became 49 (about 7,600
+lines), one file for each job, and 70 test files became 48. No setting or feature was dropped: a replay of all six
+example projects gives the same result for every case before and after.
+
+- `csevals run` plays the cases itself instead of through pytest, and prints a line as each case finishes. With
+  `-n`, worker processes (Python's `concurrent.futures`) share the run as before: each has its share of the
+  messages a minute, the judge's parallel calls and the token budget. After Ctrl+C the cases that finished are
+  still reported (exit code 2). pytest is now only a development dependency of csevals (DeepEval still installs it).
+- A sign-in card answered by a person (`sign_in = "manual"`) now works in a run without `-n`: under pytest a run
+  had no keyboard.
+- Every judge call is saved as `private\judge_calls\<case>-<n>.json` and linked from its case in `report.html`;
+  a result's `judge_calls` says how many there were.
+- `[connection] locale` is now used: it is the locale of every case without its own (it was accepted but ignored).
+- `csevals check` now checks that each judge has the settings its provider and sign-in need; before, only the
+  live preflight did.
+- A likely defect's critical phrase has its own field in a judged score (`critical_phrase`).
+- One table lists every sign-in method (`validate_agent.AUTH_METHODS`): what it needs and what it signs in with.
+  `csevals new` and `csevals doctor` read it.
+- Removed the transcript check that 0.1.0 lists under step A14 (`read_transcript`, `check_transcript`): no setting
+  could switch it on, so no project could use it.
+- Docs: a new guide to how csevals works inside (`docs/how-csevals-works.md`); the six sign-in pages are one
+  `docs/sign-in.md`; `docs/test-agents.md` is part of `docs/sample-agents.md`; PLAN.md moved to `docs/archive/`.
+
 ## 0.1.0 (2026-12-26)
 
 - Step A1: repository skeleton; runtime packages pinned to the proof of concept's versions; development tools

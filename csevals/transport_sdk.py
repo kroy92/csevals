@@ -1,9 +1,9 @@
 """The Agents SDK transport: chat with a published or prebuilt Copilot Studio agent through Microsoft's
-CopilotClient (microsoft-agents-copilotstudio-client 1.9.0, read in PLAN.md section 2.1).
+CopilotClient (microsoft-agents-copilotstudio-client 1.9.0).
 
-Like the replay transport it has start and send, and gives back the agent's activities as plain dictionaries
-in the shape the agent sends them, each with received_ms: the milliseconds from sending to receiving it, for
-the trace's timings. The rules come from the client's own code:
+Like the Direct Line transport it has start and send, and gives back the agent's activities as plain
+dictionaries in the shape the agent sends them, each with received_ms: the milliseconds from sending to
+receiving it, for the trace's timings. The rules come from the client's own code:
 - Every chat gets its own settings, because the client writes the address it discovers into them.
 - Only opening a chat is tried again after a passing problem (too many requests, a server error, no answer in
   time, no connection). Anything sent later may have reached the agent, and sending it twice would change the
@@ -115,7 +115,7 @@ async def read_all(stream, replies, started):
 
 
 def as_dictionary(activity):
-    """An SDK Activity as a plain dictionary with the names the agent uses, like replyToId (PLAN.md K3)."""
+    """An SDK Activity as a plain dictionary with the names the agent uses, like replyToId."""
     return activity.model_dump(mode="json", by_alias=True, exclude_none=True)
 
 

@@ -1,4 +1,4 @@
-# Steps that run a csevals project against the real agent and judge (PLAN.md step E5), for a nightly or
+# Steps that run a csevals project against the real agent and judge, for a nightly or
 # manual pipeline. Only one live run should talk to an agent at a time: azure-pipelines.example.yml shows how.
 #
 # The project's env: values come from the pipeline's variables (a variable group linked to Key Vault is

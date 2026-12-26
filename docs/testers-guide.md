@@ -11,7 +11,7 @@ files; you never write Python. The three example projects (`examples\quiz`, `exa
 .\.venv\Scripts\csevals check my-agent
 ```
 
-Pick `--auth` from [sign-in/README.md](sign-in/README.md). The new folder has:
+Pick `--auth` from [sign-in.md](sign-in.md). The new folder has:
 
 | File | What it is |
 |---|---|
@@ -56,6 +56,26 @@ Lists are written with `;`, like `Book a demo; Opening hours`.
 Plain checks decide what can be decided by a rule; the judge (rubrics.toml) scores only what a rule can't. A case
 with a `known_defect` is expected to fail; when it passes, the report says so, so the case can be updated.
 
+### What the judge scores (rubrics.toml)
+
+Each `[metric.<name>]` in `rubrics.toml` has a `kind`. `pass_mark` at the top is the threshold of the metrics
+that don't set their own.
+
+| `kind` | What it scores | Its settings |
+|---|---|---|
+| `geval` | A rubric you write out: the judge follows your steps | `name`, `steps`, `params` (the parts of the chat it reads), `threshold` |
+| `answer_quality` | Relevance, groundedness, completeness and abstention, like Copilot Studio's General quality | `pass_score` (0 to 100) |
+| `meaning_match` | The last answer against the case's `expected_answer`, in meaning | `pass_score`; a case's `meaning_match_min` wins |
+| `labels` | Puts one of your labels on the chat, like Copilot Studio's Custom method | `instructions`, `labels` (each with `pass`) |
+| `content_safety` | Harmful content, rated by Azure AI Content Safety, or by the judge without an `endpoint` | `categories`, `max_severity` (0 to 7), `endpoint` |
+| `tool_use` | The case's `tools_all` or `tools_any` were used (a plain check, no judge) | |
+| `builtin` | One of DeepEval's own metrics, named by the table: `turn_relevancy`, `conversation_completeness`, `knowledge_retention`, `role_adherence`, `topic_adherence`, `goal_accuracy`, `deepeval_tool_use`, `turn_faithfulness`, `turn_contextual_relevancy`, `citation_faithfulness` | `threshold` |
+
+The judge is in project.toml `[judges.<name>]`: `provider` is `foundry_gpt` or `foundry_claude` (a model on an
+Azure AI Foundry resource, with `reasoning` for GPT) or `azure_openai` (an Azure OpenAI deployment, with
+`api_version`); then `url`, `deployment`, `auth` ([sign-in.md](sign-in.md#the-judge-and-dataverse)) and
+`parallel_calls`. `[judge] name` picks the one a run uses, and `max_tokens_per_run` is its token budget.
+
 ## 4. Journeys
 
 A journey is a list of steps in a TOML file, used by a case's `journey` column. A `{name}` in a step is filled in
@@ -70,7 +90,7 @@ from the case's column of that name.
 | `answer_cards` | `answer_cards = "random"` | Answers every card in turn (random, first or scripted) until `stop_when_text` |
 | `execute` | `execute = "Approve"` | Presses an Action.Execute button |
 | `click` | `click = "Yes"` | Clicks a quick reply or a card button |
-| `sign_in` | `sign_in = "sso"` | Answers a sign-in card ([sign-in/sign-in-cards.md](sign-in/sign-in-cards.md)); with `only_if_asked = true` it does nothing when no card came |
+| `sign_in` | `sign_in = "sso"` | Answers a sign-in card ([sign-in.md](sign-in.md#sign-in-cards)); with `only_if_asked = true` it does nothing when no card came |
 | `wait_for_text` | `wait_for_text = "Slow job finished"`, `timeout_s = 90` | Waits for a reply without sending anything (Direct Line only) |
 | `end` | `end = true` | Ends the chat |
 

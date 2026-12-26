@@ -1,4 +1,4 @@
-"""The secret scan (PLAN.md step E6): after a live run, no file it wrote (shared or private, and the history)
+"""The secret scan: after a live run, no file it wrote (shared or private, and the history)
 and nothing it printed shows a token, a secret, an ID, an e-mail address or a test user's name.
 
 The run is the recorded quiz (quiz_fakes.py) with made-up secrets planted where a real run meets them: in

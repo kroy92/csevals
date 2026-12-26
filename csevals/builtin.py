@@ -1,5 +1,5 @@
 """Copilot Studio's built-in evaluation (its Evaluate tab) next to csevals: its CSV, csevals runs made from
-its results, and the parity report (PLAN.md D9).
+its results, and the parity report (docs/builtin-eval.md).
 
 The Evaluate tab exports one row per test case: question, expectedResponse, actualResponse, then for each test
 method N: testMethodType_N, result_N (Pass, Fail, Invalid or Error), passingScore_N and explanation_N.
@@ -152,8 +152,9 @@ def make_run(loaded, rows, mode):
 
 
 def imported_result(run_id, number, row):
-    """A csevals result (PLAN.md section 5.8) for one row, with one grade per test method. A row fails when a
-    method failed, and is an error when a method had an error (the built-in evaluation's problem)."""
+    """A csevals result record (docs/how-csevals-works.md) for one row, with one grade per test method. A
+    row fails when a method failed, and is an error when a method had an error (the built-in evaluation's
+    problem)."""
     grades = []
     status = "pass"
     reason = ""

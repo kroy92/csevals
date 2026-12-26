@@ -4,7 +4,7 @@ schema = 1
 name = "My agent tests"
 agents = ["agent"]
 
-# The judge that scores answers. Put your own deployment here; PLAN.md section 5.1 lists the other judges.
+# The judge that scores answers. Put your own deployment here; the csevals testers guide lists the other judges.
 [judge]
 name = "main"
 max_tokens_per_run = 500_000

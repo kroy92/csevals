@@ -1,6 +1,6 @@
 # CSE-Policy (docs/sample-agents.md): answers questions about UK rules for shops on returns and refunds from
 # one gov.uk page, with a citation for every statement. It has no sign-in, so csevals talks to it over
-# Direct Line, with the token endpoint from Channels > Native app (docs/test-agents.md, wave 1).
+# Direct Line, with the token endpoint from Channels > Native app (docs/sample-agents.md, wave 1).
 schema = 1
 name = "policy"
 chatbot_role = "CSE-Policy: answers questions about UK rules for shops on returns and refunds, using only the gov.uk guide it was given, with a citation for every statement. When the guide has no answer, it says it doesn't know and suggests gov.uk."

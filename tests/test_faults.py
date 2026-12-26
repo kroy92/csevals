@@ -1,4 +1,4 @@
-"""Fault injection (PLAN.md step E6): each fault a live run can meet ends it with its documented exit code
+"""Fault injection: each fault a live run can meet ends it with its documented exit code
 (exit_codes.py) and a message that says what went wrong. The agent is the recorded quiz over the Agents SDK
 (quiz_fakes.py) or the classic example over a fake Direct Line service (directline_fakes.py), and the judge's
 service is a fake (judge_fakes.py), each made to fail on purpose. Nothing is called."""

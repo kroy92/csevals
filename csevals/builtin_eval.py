@@ -6,7 +6,7 @@ test set by its name, starts a run, reads the run every 20 seconds until it has 
 results. The results give each test case's id and each method's result, but not the question: that is in the
 test case's own row in Dataverse (botcomponents), which csevals only reads. Each test case becomes a row like
 the ones builtin.read_export reads from the Evaluate tab's export, so the run joins the report and the trend
-the same way. The settings are in agent.toml [builtin_eval] (PLAN.md D9).
+the same way. The settings are in agent.toml [builtin_eval] (docs/builtin-eval.md).
 """
 
 import csv

@@ -19,7 +19,7 @@ CREDENTIALS = {
     "azure_pipelines": "azure-identity AzurePipelinesCredential",
     "api_key": "an API key",
 }
-# What the agent's app registration needs, from the Copilot Studio client's documentation (PLAN.md 2.3).
+# What the agent's app registration needs, from the Copilot Studio client's documentation.
 USER_HINT = "the app registration needs the delegated permission CopilotStudio.Copilots.Invoke"
 APP_HINT = "the app registration needs the application permission CopilotStudio.Copilots.Invoke"
 

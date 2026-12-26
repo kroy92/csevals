@@ -1,4 +1,4 @@
-"""Results: a run's folders, one record per case (PLAN.md section 5.8), and the files saved for each case.
+"""Results: a run's folders, one record per case (docs/how-csevals-works.md), and the files saved for each.
 
 runs/<id>/share/ is for everyone who reads the report: results and traces, masked, and without the agent's
 words when the project's [privacy] share_chat_text is false. runs/<id>/private/ keeps the whole chat and trace

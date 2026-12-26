@@ -3,7 +3,7 @@ agents that sign in as an app also secret, certificate and workload_identity.
 
 The judges (project.toml [judges.<name>]) and the Dataverse reads (side_effects.toml) sign in this way, and so
 do agents that sign in as an app, with no user (agent.toml [auth] method app_...): for example a Microsoft
-Copilot harness agent set to "No authentication" and shared with an app registration (PLAN.md section 4.3).
+Copilot harness agent set to "No authentication" and shared with an app registration (docs/sign-in.md).
 Building a credential calls nothing: the first token request does. Secrets are hidden from everything printed
 or saved, and nothing is printed while signing in.
 """

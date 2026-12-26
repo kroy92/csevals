@@ -43,7 +43,7 @@ ANSWER_STRATEGIES = ["random", "first", "scripted"]
 # A variable in a step, like {category}. Its value comes from the case's column with the same name.
 VARIABLE = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
-# Every column a cases file may have (PLAN.md section 5.4), apart from journey variables and file columns.
+# Every column a cases file may have (docs/testers-guide.md), apart from journey variables and file columns.
 CASE_COLUMNS = (
     ["case_id", "title", "rubric", "enabled", "journey", "message", "repeats", "severity"]
     + ["known_defect", "writes", "custom", "metrics", "scenario", "expected_outcome"]

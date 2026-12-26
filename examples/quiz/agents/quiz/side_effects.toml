@@ -11,7 +11,7 @@ journeys = ["take_quiz"]
 [learner]
 lookup = "systemusers?$select=systemuserid&$filter=domainname eq '{test_user}'"
 id_column = "systemuserid"
-filter = "_createdby_value eq {learner_id}"   # to confirm (PLAN.md open question 3)
+filter = "_createdby_value eq {learner_id}"   # the attempt rows the test learner created
 
 [[check]]
 name = "quiz attempt saved"

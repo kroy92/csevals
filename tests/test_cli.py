@@ -1,4 +1,4 @@
-"""Tests for the csevals command, and csevals new (PLAN.md step E2): a new project for every sign-in method,
+"""Tests for the csevals command, and csevals new: a new project for every sign-in method,
 which csevals check accepts."""
 
 import subprocess

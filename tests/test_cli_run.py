@@ -22,7 +22,7 @@ def test_one_case_can_be_chosen(tmp_path, monkeypatch, capsys):
     code, printed = run(folder, ["--replay", "--case", "S1"], capsys)
 
     assert list(run_results(folder)) == ["quiz-S1-r1"]
-    assert code == 1  # S1 fails no_card_after (open question 14 in PLAN.md)
+    assert code == 1  # S1 fails no_card_after: the agent showed a card after the result
 
 
 def test_live_runs_need_csevals_live(monkeypatch, capsys):

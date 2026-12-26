@@ -1,4 +1,4 @@
-# What the judge checks. PLAN.md section 5.5 lists every kind of metric.
+# What the judge checks. The csevals testers guide lists every kind of metric.
 schema = 1
 pass_mark = 0.75
 

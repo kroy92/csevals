@@ -1,8 +1,8 @@
 # CI guide (Azure Pipelines)
 
 Two kinds of pipeline use csevals: the ones that build csevals itself, and the ones in a repository that tests its
-own agent with csevals. Framework CI has run in Azure DevOps (all green on Windows and Linux); the release and the
-consumer pipelines need a feed first (PLAN.md section 12, questions 1 and 12).
+own agent with csevals. All of them have run in Azure DevOps: framework CI (green on Windows and Linux), the
+release (csevals 0.1.0 is in the team's feed) and the consumer check, which installed it from there.
 
 ## csevals itself
 
@@ -53,7 +53,7 @@ to an agent at a time and its message limits hold.
 | Direct Line (`directline_token_endpoint`, `directline_secret`) | Any agent pool; the token endpoint or secret as a secret variable. |
 | A signed-in test user (`user_cached`) | A self-hosted Windows agent whose service account ran `csevals signin` once; the saved sign-in is encrypted for that account. |
 | An app (`app_azure_pipelines`) | Any agent pool; a service connection with workload identity federation, its ids as variables. No stored secret. |
-| Judge and Dataverse (`azure_pipelines`) | The same kind of service connection, with only the roles in [sign-in/judge-and-dataverse.md](sign-in/judge-and-dataverse.md). |
+| Judge and Dataverse (`azure_pipelines`) | The same kind of service connection, with only the roles in [sign-in.md](sign-in.md#the-judge-and-dataverse). |
 
 Each pipeline run starts with an empty `history`, so the trend in its report has one row. Keep the trend with the
 reports artifacts, or run live from one self-hosted agent whose workspace is kept.

@@ -1,4 +1,4 @@
-# Steps that check a csevals project's files (PLAN.md step E5), for a repository that tests its Copilot
+# Steps that check a csevals project's files, for a repository that tests its Copilot
 # Studio agent with csevals. Put them in the pipeline that runs for every pull request. Nothing is called,
 # so they need no secrets. See azure-pipelines.example.yml for a whole pipeline that uses them.
 

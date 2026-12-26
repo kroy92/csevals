@@ -1,4 +1,4 @@
-# Framework CI for csevals (PLAN.md step E3), for every pull request to main and for main itself:
+# Framework CI for csevals, for every pull request to main and for main itself:
 # lint, the offline tests under coverage, a check of every example project, and the wheel.
 # Nothing here calls an agent or a judge, so this pipeline needs no secrets and no service connection.
 

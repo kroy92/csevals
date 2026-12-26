@@ -1,4 +1,4 @@
-"""Every csevals command in the docs works (PLAN.md step E1). The commands in each page's powershell blocks
+"""Every csevals command in the docs works. The commands in each page's powershell blocks
 are run in order, on copies of the examples, with fakes for every sign-in and service, so nothing is called.
 
 Not run: csevals selftest (it is this test run), and commands with a <placeholder> for the reader to fill in.

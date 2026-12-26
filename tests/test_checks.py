@@ -1,4 +1,4 @@
-"""Tests for the checks: every check has an example that passes and one that fails (PLAN.md section 7), and
+"""Tests for the checks: every check has an example that passes and one that fails, and
 on the quiz the 19 Nov defect, a good recorded quiz, and a project's own checks."""
 
 from pathlib import Path

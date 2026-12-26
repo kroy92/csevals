@@ -1,6 +1,6 @@
 """The Direct Line transport: chat with an agent published to the web channel, through Direct Line 3.0 (REST).
 
-It has start, send and wait like the other transports (PLAN.md sections 2.3 and 4.2):
+It has start, send and wait like the Agents SDK transport:
 - A token comes from the agent's token endpoint (secured access off) or is made from its Direct Line secret
   (secured access on). It is refreshed when half its life is over, because an expired token can't be.
 - Replies are read by polling once a second with a watermark. Direct Line has no "last reply" signal, so a

@@ -1,4 +1,4 @@
-"""csevals' exit codes: one for each kind of problem, so a pipeline can tell them apart (PLAN.md step B6).
+"""csevals' exit codes: one for each kind of problem, so a pipeline can tell them apart.
 
 0  everything passed
 1  a case did not pass: the agent's failure
