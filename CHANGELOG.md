@@ -188,3 +188,6 @@ All notable changes to csevals. Versions follow semantic versioning.
   transcripts, people and links); the proof of concept's real content stays private. Masking now also hides
   a key after an id's "@", which GitHub's push protection found in a handoff transcript, and a test scans
   every saved recording for anything not hidden.
+- Step E3: framework CI ran in Azure Pipelines for the first time, all green: 333 tests on Windows and on
+  Linux with 97% coverage, the six example projects checked, and the wheel tried in a clean venv. It now
+  checks all six examples, and docs/ci.md says how to run it on an Azure Repos copy of the repository.

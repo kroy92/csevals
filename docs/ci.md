@@ -1,8 +1,8 @@
 # CI guide (Azure Pipelines)
 
 Two kinds of pipeline use csevals: the ones that build csevals itself, and the ones in a repository that tests its
-own agent with csevals. None of them have been run in Azure DevOps yet: they need an organization, a project and a
-feed (PLAN.md section 12, questions 1 and 12).
+own agent with csevals. Framework CI has run in Azure DevOps (all green on Windows and Linux); the release and the
+consumer pipelines need a feed first (PLAN.md section 12, questions 1 and 12).
 
 ## csevals itself
 
@@ -13,7 +13,19 @@ feed (PLAN.md section 12, questions 1 and 12).
 
 Set up once: create both pipelines from their YAML files, add a branch policy on main that needs framework CI to
 pass, and give the project's Build Service the **Feed Publisher (Contributor)** role on the feed. Packages come
-only from the approved feed (`PIP_INDEX_URL` in both files).
+only from the approved feed (`PIP_INDEX_URL` in both files); it answers without a sign-in, so Microsoft-hosted
+agents can use it.
+
+Where the pipeline gets the code: from the GitHub repository (**Create Pipeline** > **GitHub**, which the
+repository's owner approves once; then it also runs for pull requests), or from an Azure Repos copy of it, which
+needs no GitHub sign-in at all:
+
+```powershell
+az repos import create --git-source-url https://github.com/<owner>/csevals.git --repository csevals --org https://dev.azure.com/<organization> --project <project>
+az pipelines create --name "csevals framework CI" --repository csevals --repository-type tfsgit --branch main --yml-path pipelines/framework-ci.yml --org https://dev.azure.com/<organization> --project <project>
+```
+
+A copy doesn't follow GitHub by itself: push to both (`git push` and `git push azure`), or import again.
 
 To release: set the version in `csevals\__init__.py`, give it a heading in CHANGELOG.md (replace "unreleased" with
 the date), merge, then tag that commit `v<version>` and push the tag.

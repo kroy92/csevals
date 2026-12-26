@@ -38,3 +38,6 @@ recordings/
 !examples/secure/agents/secure_sdk/recordings/
 !examples/copilot/agents/copilot_app/recordings/
 !examples/copilot/agents/copilot_user/recordings/
+
+# Claude Code's own settings for this folder (local permissions and paths): never shared.
+.claude/
