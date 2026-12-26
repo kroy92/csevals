@@ -3,7 +3,8 @@
 # Packages come only from the approved feed: https://packagefeedproxy.microsoft.io/pypi/simple/
 
 [build-system]
-requires = ["setuptools>=70"]
+# 77 or newer understands license = "MIT" (an SPDX name) and puts the LICENSE file in the wheel.
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -11,6 +12,8 @@ name = "csevals"
 dynamic = ["version"]
 description = "Test any Microsoft Copilot Studio agent from data files: conversations, cards, tools, judges and reports."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = [
     "microsoft-agents-copilotstudio-client>=1.9.0,<1.10",

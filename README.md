@@ -70,3 +70,7 @@ codes 2 to 5 come first (in that order), then 1: with a broken setup or service 
 | `docs/security.md` | What csevals keeps safe, threat notes for each sign-in method, and the tests that prove it. |
 | `pipelines/framework-ci.yml`, `pipelines/release.yml` | Azure Pipelines for csevals itself: lint, tests, coverage and the wheel on every pull request; publishing on a `v*` tag. |
 | `templates/pipelines/` | Pipeline steps for projects that use csevals: `csevals-check.yml` (every pull request), `csevals-live.yml` (nightly or by hand), and an example pipeline that uses both. |
+
+## Licence
+
+MIT: see [LICENSE](LICENSE).
