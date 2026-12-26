@@ -10,9 +10,8 @@ transport had a problem, like a refused sign-in).
 import random
 
 from csevals import cards, journey_steps, sign_in
-from csevals.answer_cards import answer_cards
+from csevals.exit_codes import kind_of
 from csevals.project import text_in
-from csevals.transport_problems import kind_of
 from csevals.validate_cases import ACTIONS, VARIABLE
 
 
@@ -81,22 +80,27 @@ def action_of(step):
 
 def run_step(talk, action, step):
     """Do what one step says, like typing a message or pressing a card's button."""
-    if action == "end":
+    value = step[action]
+    if action == "send":
+        journey_steps.send_text(talk, step, value)
+    elif action == "event":
+        journey_steps.send_event(talk, step, value)
+    elif action == "press":
+        journey_steps.press(talk, step, value)
+    elif action == "fill":
+        journey_steps.fill(talk, step, value)
+    elif action == "answer_cards":
+        journey_steps.answer_cards(talk, step, value)
+    elif action == "execute":
+        journey_steps.execute(talk, step, value)
+    elif action == "click":
+        journey_steps.click(talk, step, value)
+    elif action == "wait_for_text":
+        journey_steps.wait_for_text(talk, step, value)
+    elif action == "sign_in":
+        sign_in.sign_in_step(talk, step, value)
+    else:
         journey_steps.end_chat(talk, step)
-        return
-    # Each other kind of step, and the function that does it with the talk, the step and the step's value.
-    step_functions = {
-        "send": journey_steps.send_text,
-        "event": journey_steps.send_event,
-        "press": journey_steps.press,
-        "fill": journey_steps.fill,
-        "answer_cards": answer_cards,
-        "execute": journey_steps.execute,
-        "click": journey_steps.click,
-        "wait_for_text": journey_steps.wait_for_text,
-        "sign_in": sign_in.sign_in_step,
-    }
-    step_functions[action](talk, step, step[action])
 
 
 def unmet_expectation(step, replies):

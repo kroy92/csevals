@@ -12,7 +12,7 @@ from msal_fakes import TEST_USER, TOKEN, fake_msal, signed_in_as
 from quiz_fakes import SAVED_ATTEMPT, live_quiz, set_quiz_values
 from run_helpers import run_results, set_column
 
-from csevals import cli, credentials, live_chat, project, report, results, side_effects
+from csevals import cli, credentials, live_chat, project, report, results, side_effects, transport_directline
 from csevals.judges import FoundryGPT
 
 QUIZ_FOLDER = Path(__file__).resolve().parent.parent / "examples" / "quiz" / "agents" / "quiz"
@@ -104,3 +104,21 @@ def test_dataverse_is_read_for_the_chats_own_time(monkeypatch):
     reason = reason + "AADSTS7000215: Invalid client secret provided."
     expected = {"check": "side effects", "result": "invalid", "reason": reason}
     assert side_effects.case_grades(project.load_agent(QUIZ_FOLDER), chat) == [expected]
+
+
+def test_a_case_without_a_locale_uses_the_agents_connection_locale(monkeypatch, tmp_path):
+    opened = []
+
+    def fake_start(connection, auth, locale):
+        opened.append(locale)
+        return {}, []
+
+    monkeypatch.setattr(transport_directline, "start", fake_start)
+    connection = {"transport": "directline", "locale": "fr-FR"}
+    agent = {"settings": {"connection": connection, "auth": {"method": "directline_secret"}}}
+    live_chat.open_chat(agent, {"case_id": "L1"}, tmp_path)
+    live_chat.open_chat(agent, {"case_id": "L2", "locale": "de-DE"}, tmp_path)
+    del connection["locale"]
+    live_chat.open_chat(agent, {"case_id": "L3"}, tmp_path)
+
+    assert opened == ["fr-FR", "de-DE", ""]  # the case's own wins; with neither, the agent's own language

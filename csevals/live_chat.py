@@ -9,8 +9,8 @@ import random
 import time
 
 from csevals import auth_user, credentials, journeys, sign_in, transport_directline, transport_sdk
+from csevals.exit_codes import kind_of
 from csevals.project import text_in
-from csevals.transport_problems import kind_of
 
 
 def play_live(agent, case, project_folder):
@@ -53,7 +53,10 @@ def open_chat(agent, case, project_folder):
     """Open a chat in the case's locale. Gives back the transport, the chat and the agent's greeting."""
     connection = agent["settings"]["connection"]
     auth = agent["settings"]["auth"]
+    # The case's locale, else the agent's [connection] locale, else "" (the agent's own language).
     locale = text_in(case, "locale")
+    if locale == "":
+        locale = connection.get("locale", "")
     if connection["transport"] == "directline":
         transport = transport_directline
         chat, greeting = transport_directline.start(connection, auth, locale)

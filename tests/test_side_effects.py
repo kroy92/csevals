@@ -1,6 +1,5 @@
 """Side effects: read-only Dataverse checks, each kept to one case's rows. A fake Dataverse answers them."""
 
-import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -114,30 +113,3 @@ def test_sign_in_asks_for_a_token_for_this_dataverse(monkeypatch):
     monkeypatch.setattr(credentials, "credential_for", fake_credential_for)
     assert dataverse.sign_in(TABLE) == (URL, "token-1")
     assert scopes == [URL + "/.default"]
-
-
-def transcript_row(kinds):
-    """A conversationtranscript row whose content has one activity of each kind (valueType)."""
-    activities = []
-    for kind in kinds:
-        activities.append({"type": "trace", "valueType": kind, "value": {}})
-    return {"content": json.dumps({"activities": activities})}
-
-
-def test_the_transcript_check_reads_every_row_of_one_chat(monkeypatch):
-    # A long chat is split over several rows; all of them count.
-    rows = [transcript_row(["ConversationInfo", "IntentRecognition"]), transcript_row(["SessionInfo"])]
-    asked = fake_dataverse(monkeypatch, {"conversationtranscripts": rows})
-    activities = side_effects.read_transcript(URL, "token-1", "conv-1")
-
-    assert "conversationtranscripts?$select=content&$filter=startswith(name,'conv-1_')" in asked[0]
-    found = "Found ConversationInfo, IntentRecognition, SessionInfo."
-    assert side_effects.check_transcript(activities, ["IntentRecognition", "SessionInfo"]) == (
-        "pass",
-        "Expected IntentRecognition, SessionInfo. " + found,
-    )
-    assert side_effects.check_transcript(activities, ["CSATSurveyResponse"]) == (
-        "fail",
-        "Expected CSATSurveyResponse. " + found,
-    )
-    assert side_effects.check_transcript([], ["SessionInfo"]) == ("invalid", side_effects.NO_TRANSCRIPT)

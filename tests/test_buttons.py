@@ -1,14 +1,16 @@
-"""Tests for buttons.py: the quiz agent's recorded Yes/No quick replies and a small made-up hero card."""
+"""Tests for the buttons in cards.py: the quiz agent's recorded Yes/No quick replies and a small made-up
+hero card."""
 
 from pathlib import Path
 
 import pytest
+import replay_transport
 from microsoft_agents.activity import Activity
 
-from csevals import buttons, transport_replay
+from csevals import cards
 
 RECORDING = Path(__file__).resolve().parent / "fixtures" / "recordings" / "quiz_session1_full.json"
-TURNS = transport_replay.load_recording(RECORDING)["turns"]
+TURNS = replay_transport.load_recording(RECORDING)["turns"]
 
 # Made up: a hero card with a messageBack button and a link button.
 SHOW_MORE = {"type": "messageBack", "title": "Show more", "text": "show more", "value": {"page": 2}}
@@ -22,29 +24,29 @@ def test_recorded_quick_replies():
     # After a session is chosen, the quiz agent asks "Are you ready...?" with Yes and No buttons.
     replies = TURNS[3]["replies"]
     titles = []
-    for button in buttons.quick_replies(replies):
+    for button in cards.quick_replies(replies):
         titles.append(button["title"])
 
     assert titles == ["Yes", "No"]
-    assert buttons.click_activity(buttons.find_click(replies, "Yes")) == {"type": "message", "text": "Yes"}
+    assert cards.click_activity(cards.find_click(replies, "Yes")) == {"type": "message", "text": "Yes"}
 
 
 def test_unknown_title_gives_none():
-    assert buttons.find_click(TURNS[3]["replies"], "Maybe") is None
+    assert cards.find_click(TURNS[3]["replies"], "Maybe") is None
 
 
 def test_hero_card_message_back_button():
-    activity = buttons.click_activity(buttons.find_click(HERO_REPLY, "Show more"))
+    activity = cards.click_activity(cards.find_click(HERO_REPLY, "Show more"))
     assert activity == {"type": "message", "text": "show more", "value": {"page": 2}}
     Activity.model_validate(activity)
 
 
 def test_link_button_sends_nothing():
     with pytest.raises(ValueError) as error:
-        buttons.click_activity(buttons.find_click(HERO_REPLY, "Open the policy"))
+        cards.click_activity(cards.find_click(HERO_REPLY, "Open the policy"))
     assert "sends nothing to the agent" in str(error.value)
 
 
 def test_post_back_without_a_value_sends_the_title():
-    activity = buttons.click_activity({"type": "postBack", "title": "Start"})
+    activity = cards.click_activity({"type": "postBack", "title": "Start"})
     assert activity == {"type": "message", "text": "Start"}

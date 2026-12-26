@@ -6,9 +6,12 @@
 3  sign-in or preflight: a variable not set, a sign-in that does not work, a judge that is not ready
 4  transport: csevals could not talk to the agent or the judge, or was throttled
 5  budget: no judge token budget for a live run, or the budget ran out
-"""
 
-from csevals.transport_problems import kind_of
+A problem with a service (the agent's, Direct Line, the judge's, Dataverse) is raised as a RuntimeError whose
+text starts with its kind, like RuntimeError("timeout: the agent did not finish its reply in time"). kind_of
+reads the kind back, so a journey can end as an error (not as the agent failing a step), and each kind gets
+its exit code. An HTTP status gives its kind and words in problem_of_status.
+"""
 
 PASSED = 0
 FAILED = 1
@@ -27,6 +30,9 @@ ERROR_CODES = {
 }
 # The words a judge's error starts with when the token budget stops it (judges.py), so runner.py can tell.
 BUDGET_USED_UP = "The judge token budget is used up"
+# The kinds of a service's problem: the ones an HTTP status gives (problem_of_status), and timeout and
+# connection.
+KINDS = ["sign-in", "not found", "throttled", "service", "refused", "timeout", "connection"]
 
 
 def first_to_fix(codes):
@@ -70,3 +76,25 @@ def run_code(run_results, stopped):
         if result["status"] == "error":
             codes.append(ERROR_CODES.get(result["exit_reason"], CONFIG))
     return first_to_fix(codes)
+
+
+def kind_of(text):
+    """The kind a problem's text starts with, like "timeout" in "timeout: the agent did not ...", or ""."""
+    kind = text.split(":")[0]
+    if kind in KINDS:
+        return kind
+    return ""
+
+
+def problem_of_status(status):
+    """The kind of problem an HTTP status means, and what to say about it."""
+    code = " (" + str(status) + ")"
+    if status == 401 or status == 403:
+        return ["sign-in", "the agent refused the sign-in" + code + "; sign in again or check its access"]
+    if status == 404 or status == 405:
+        return ["not found", "no agent answers at this address" + code + "; check the agent's settings"]
+    if status == 429:
+        return ["throttled", "too many requests" + code]
+    if status >= 500:
+        return ["service", "the service failed" + code]
+    return ["refused", "the service refused the request" + code]

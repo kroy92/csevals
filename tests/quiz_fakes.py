@@ -4,15 +4,16 @@ Dataverse."""
 
 from pathlib import Path
 
+import replay_transport
 from dataverse_fakes import ATTEMPT, SHUFFLED, fake_dataverse, quiz_tables
 from live_fakes import fake_azure_sign_in, fake_judge_service, fake_judging, no_waiting, recorded_agent
 from msal_fakes import TEST_USER, fake_msal, signed_in_as
 from run_helpers import QUIZ_VALUES, copy_example, keep_environment
 
-from csevals import project, transport_directline, transport_replay, transport_sdk
+from csevals import project, transport_directline, transport_sdk
 
 HERE = Path(__file__).resolve().parent
-RECORDING = transport_replay.load_recording(HERE / "fixtures" / "recordings" / "quiz_session1_full.json")
+RECORDING = replay_transport.load_recording(HERE / "fixtures" / "recordings" / "quiz_session1_full.json")
 SAVED_ATTEMPT = {"contoso_assessmenttakenid": ATTEMPT, "contoso_score": 8, "contoso_percentage": 80}
 
 

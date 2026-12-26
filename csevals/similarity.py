@@ -9,8 +9,8 @@ between the two). As in the built-in methods, a case without an expected answer 
 import math
 import re
 
-from csevals.checks_text import with_line_breaks
 from csevals.project import text_in
+from csevals.trace import with_line_breaks
 
 NO_EXPECTED_ANSWER = "Expected an expected_answer to compare with. Found none, so this could not be checked."
 

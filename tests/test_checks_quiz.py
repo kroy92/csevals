@@ -2,7 +2,9 @@
 
 from pathlib import Path
 
-from csevals import checks, checks_custom, project, timeline, trace, transport_replay
+import replay_transport
+
+from csevals import checks, checks_custom, project, timeline, trace
 
 HERE = Path(__file__).resolve().parent
 RECORDINGS = HERE / "fixtures" / "recordings"
@@ -20,7 +22,7 @@ def grade_named(grades, name):
 
 def test_the_19_nov_session_3_chat_fails_no_card_after():
     # After "Result: FAIL" the agent wrote a "Question 1 of 10" card into its text and answered it itself.
-    recording = transport_replay.load_recording(RECORDINGS / "quiz_19nov_session3_end.json")
+    recording = replay_transport.load_recording(RECORDINGS / "quiz_19nov_session3_end.json")
     chat = trace.build_trace(recording["turns"])
     grade = grade_named(checks.run_checks(ROWS[2]["values"], chat, None), "no_card_after")
 
@@ -32,7 +34,7 @@ def test_the_19_nov_session_3_chat_fails_no_card_after():
 
 
 def test_a_good_recorded_quiz_passes_the_quiz_checks():
-    recording = transport_replay.load_recording(RECORDINGS / "quiz_session1_full.json")
+    recording = replay_transport.load_recording(RECORDINGS / "quiz_session1_full.json")
     # This recording has the planner's finish event, so the tool's outcome can be checked too.
     case = dict(ROWS[0]["values"])
     case["tool_outcome"] = "StartSessionAssessment=completed"

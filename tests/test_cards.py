@@ -4,13 +4,14 @@ import random
 from pathlib import Path
 
 import pytest
+import replay_transport
 from microsoft_agents.activity import Activity
 from microsoft_agents.activity.adaptive_card_invoke_value import AdaptiveCardInvokeValue
 
-from csevals import cards, transport_replay
+from csevals import cards
 
 RECORDING = Path(__file__).resolve().parent / "fixtures" / "recordings" / "quiz_session1_full.json"
-TURNS = transport_replay.load_recording(RECORDING)["turns"]
+TURNS = replay_transport.load_recording(RECORDING)["turns"]
 SESSION_1 = "Contoso Learning Session 1: Building a Continuous Learning Culture (120 min)"
 
 # Made up: a choice box in a column of a container, and a text box inside a show-card.

@@ -1,6 +1,6 @@
-"""The replay transport: plays back a recorded conversation as if the agent were answering.
-
-The offline tests use it, so no agent is called. A recording is a JSON file like this:
+"""The replay transport: plays back a recorded conversation as if the agent were answering, so the tests can
+run journeys without calling an agent. (csevals run --replay needs none of this: it plays a recording's turns
+as they were saved, runner.py.) A recording is a JSON file like this:
     {"about": "...", "turns": [{"note": "what was sent", "replies": [activity, activity, ...]}, ...]}
 The first turn holds the agent's greeting. Each later turn holds its reply to one thing we sent.
 Activities are plain dictionaries, in the same shape the agent sends them.

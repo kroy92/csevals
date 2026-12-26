@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import requests
 
-from csevals import directline_http, masking, transport_directline
+from csevals import masking, transport_directline
 
 HOST = "https://directline.botframework.com"
 REGION_HOST = "https://europe.directline.botframework.com"
@@ -47,9 +47,8 @@ def fake_service(monkeypatch, plan, failures):
 
     clock = SimpleNamespace(monotonic=monotonic, sleep=sleep)
     monkeypatch.setattr(transport_directline, "time", clock)
-    monkeypatch.setattr(directline_http, "time", clock)
     fake_requests = SimpleNamespace(get=get, post=post, RequestException=requests.RequestException)
-    monkeypatch.setattr(directline_http, "requests", fake_requests)
+    monkeypatch.setattr(transport_directline, "requests", fake_requests)
     monkeypatch.setattr(masking, "HIDDEN_VALUES", [])  # what a test hides is forgotten after it
     monkeypatch.setenv("FAQ_TOKEN_ENDPOINT", TOKEN_ENDPOINT)
     monkeypatch.setenv("FAQ_DIRECTLINE_SECRET", SECRET)
@@ -163,7 +162,7 @@ def failure_for(happened, failures, label):
 
 
 def response(status, body):
-    """A made-up HTTP response with the parts directline_http.py reads."""
+    """A made-up HTTP response with the parts transport_directline.py reads."""
 
     def read_json():
         return body

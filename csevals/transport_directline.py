@@ -2,20 +2,27 @@
 
 It has start, send and wait like the other transports (PLAN.md sections 2.3 and 4.2):
 - A token comes from the agent's token endpoint (secured access off) or is made from its Direct Line secret
-  (secured access on). directline_http.py keeps it fresh and makes the requests.
+  (secured access on). It is refreshed when half its life is over, because an expired token can't be.
 - Replies are read by polling once a second with a watermark. Direct Line has no "last reply" signal, so a
   turn ends when a reply to what was sent has come and the agent has then been quiet for quiet_s seconds
   (3 unless agent.toml says otherwise), or on endOfConversation. A longer turn stops with an error.
+- A GET is tried again after a passing problem (waiting as long as the service's Retry-After asks); a POST
+  never is, because the service may already have acted on it.
 """
 
 import secrets
 import time
 from urllib.parse import urlsplit
 
+import requests
+
 from csevals import masking, settings
-from csevals.directline_http import fresh_token, get_json, keep_token, post_json
+from csevals.exit_codes import problem_of_status
 
 DEFAULT_HOST = "https://directline.botframework.com"
+GET_TRIES = 4
+# Statuses worth another try: too many requests, and the service's own passing failures.
+TRY_AGAIN = [429, 500, 502, 503, 504]
 # Each chat is a new test user, dl_csevals_ and 16 random hex digits: an agent remembers a sign-in per user
 # id, and every chat must start signed out. (Direct Line wants dl_ when the id is inside a token.)
 USER_ID_START = "dl_csevals_"
@@ -163,3 +170,69 @@ def host_of(connection, endpoint):
     if region != "":
         return "https://" + region
     return DEFAULT_HOST
+
+
+def get_json(url, token):
+    """GET a JSON answer (with the token, if there is one). Tried again after a passing problem."""
+    tries = 0
+    while True:
+        tries = tries + 1
+        try:
+            response = requests.get(url, headers=headers_for(token), timeout=30)
+        except requests.RequestException as error:
+            if tries == GET_TRIES:
+                raise RuntimeError("connection: could not reach Direct Line: " + str(error)) from error
+            time.sleep(2)
+            continue
+        if response.status_code == 200:
+            return response.json()
+        if response.status_code not in TRY_AGAIN or tries == GET_TRIES:
+            raise RuntimeError(problem_text(response))
+        time.sleep(seconds_to_wait(response))
+
+
+def post_json(url, token, body):
+    """POST a JSON body (with the token) and give back the JSON answer. Never tried again."""
+    try:
+        response = requests.post(url, headers=headers_for(token), json=body, timeout=30)
+    except requests.RequestException as error:
+        raise RuntimeError("connection: could not reach Direct Line: " + str(error)) from error
+    # 201: a new conversation was started; 200: everything else that worked.
+    if response.status_code != 200 and response.status_code != 201:
+        raise RuntimeError(problem_text(response))
+    return response.json()
+
+
+def keep_token(chat, got):
+    """Keep a new token in the chat, and when to refresh it: when half its life is over."""
+    chat["token"] = got["token"]
+    masking.hide(got["token"], "<token>")  # masking spots sign-in tokens (eyJ...) only, so it is told
+    chat["refresh_at"] = time.monotonic() + got.get("expires_in", 1800) / 2
+
+
+def fresh_token(chat):
+    """The chat's token, refreshed first when half its life is over."""
+    if time.monotonic() >= chat["refresh_at"]:
+        keep_token(chat, post_json(chat["host"] + "/v3/directline/tokens/refresh", chat["token"], {}))
+    return chat["token"]
+
+
+def headers_for(token):
+    """The request headers: the token, when there is one (a token endpoint is called without)."""
+    if token is None:
+        return {}
+    return {"Authorization": "Bearer " + token}
+
+
+def seconds_to_wait(response):
+    """How long the service asks us to wait before trying again (its Retry-After), or 2 seconds."""
+    asked = response.headers.get("Retry-After", "")
+    if asked.isdigit():
+        return int(asked)
+    return 2
+
+
+def problem_text(response):
+    """A problem's kind and words, then the start of Direct Line's answer (like the code TokenExpired)."""
+    kind, words = problem_of_status(response.status_code)
+    return kind + ": " + words + ": " + response.text[:200]

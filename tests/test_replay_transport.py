@@ -3,8 +3,7 @@
 from pathlib import Path
 
 import pytest
-
-from csevals import transport_replay
+import replay_transport
 
 RECORDING = Path(__file__).resolve().parent / "fixtures" / "recordings" / "quiz_session1_full.json"
 
@@ -19,14 +18,14 @@ def message_texts(replies):
 
 
 def test_start_gives_the_greeting():
-    chat, replies = transport_replay.start(transport_replay.load_recording(RECORDING))
+    chat, replies = replay_transport.start(replay_transport.load_recording(RECORDING))
     assert message_texts(replies) == ["Hello, I'm Learning Session Quiz. How can I help?"]
     assert chat["sent"] == []
 
 
 def test_each_send_gets_the_next_reply():
-    chat, replies = transport_replay.start(transport_replay.load_recording(RECORDING))
-    replies = transport_replay.send(chat, {"type": "message", "text": "Start assessment"})
+    chat, replies = replay_transport.start(replay_transport.load_recording(RECORDING))
+    replies = replay_transport.send(chat, {"type": "message", "text": "Start assessment"})
 
     events = []
     card = None
@@ -42,17 +41,17 @@ def test_each_send_gets_the_next_reply():
 
 
 def test_sending_past_the_end_is_an_error():
-    chat, replies = transport_replay.start(transport_replay.load_recording(RECORDING))
+    chat, replies = replay_transport.start(replay_transport.load_recording(RECORDING))
     for number in range(15):
-        transport_replay.send(chat, {"type": "message", "text": "turn " + str(number)})
+        replay_transport.send(chat, {"type": "message", "text": "turn " + str(number)})
 
     with pytest.raises(ValueError) as error:
-        transport_replay.send(chat, {"type": "message", "text": "one too many"})
+        replay_transport.send(chat, {"type": "message", "text": "one too many"})
     assert "no more replies" in str(error.value)
 
 
 def test_replies_are_copies():
-    recording = transport_replay.load_recording(RECORDING)
-    chat, replies = transport_replay.start(recording)
+    recording = replay_transport.load_recording(RECORDING)
+    chat, replies = replay_transport.start(recording)
     replies[0]["type"] = "changed"
     assert recording["turns"][0]["replies"][0]["type"] != "changed"

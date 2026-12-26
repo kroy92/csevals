@@ -4,16 +4,17 @@ import copy
 import json
 from pathlib import Path
 
+import replay_transport
 from deepeval import evaluate
 from judge_fakes import form_judge, judge_named
 
-from csevals import journeys, metrics, project, scoring, trace_tools, transport_replay, validate_rubrics
+from csevals import journeys, metrics, project, scoring, trace_tools, validate_rubrics
 from csevals.project import text_in
 
 HERE = Path(__file__).resolve().parent
 QUIZ = project.load_agent(HERE.parent / "examples" / "quiz" / "agents" / "quiz")
 S1 = QUIZ["case_files"][0]["rows"][0]["values"]
-RECORDING = transport_replay.load_recording(HERE / "fixtures" / "recordings" / "quiz_session1_full.json")
+RECORDING = replay_transport.load_recording(HERE / "fixtures" / "recordings" / "quiz_session1_full.json")
 FULL_NAME = "contoso_LearningSessionQuiz.topic.StartSessionAssessment"
 
 
@@ -24,8 +25,8 @@ def test_metric_names_come_from_the_case_or_the_agents_defaults():
 
 
 def test_a_journey_becomes_a_test_case_shaped_like_the_proof_of_concepts():
-    chat, greeting = transport_replay.start(RECORDING)
-    result = journeys.run_journey(QUIZ["journeys"]["take_quiz"], S1, transport_replay, chat, greeting, 7)
+    chat, greeting = replay_transport.start(RECORDING)
+    result = journeys.run_journey(QUIZ["journeys"]["take_quiz"], S1, replay_transport, chat, greeting, 7)
     test_case = scoring.conversation_case(S1, QUIZ, result["turns"])
 
     turns = test_case.turns

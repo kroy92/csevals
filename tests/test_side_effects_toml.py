@@ -5,7 +5,7 @@ import copy
 from dataverse_fakes import QUIZ, SHUFFLED, TABLE, answer_key
 
 from csevals import validate_side_effects
-from csevals.side_effect_rules import grade_rows
+from csevals.side_effects import grade_rows
 
 
 def test_the_answer_key_rule_of_the_proof_of_concept():

@@ -2,10 +2,12 @@
 
 from pathlib import Path
 
-from csevals import journeys, project, timeline, trace, transport_replay
+import replay_transport
+
+from csevals import journeys, project, timeline, trace
 
 HERE = Path(__file__).resolve().parent
-RECORDING = transport_replay.load_recording(HERE / "fixtures" / "recordings" / "quiz_session1_full.json")
+RECORDING = replay_transport.load_recording(HERE / "fixtures" / "recordings" / "quiz_session1_full.json")
 TRACE = trace.build_trace(RECORDING["turns"])
 
 
@@ -73,7 +75,7 @@ def test_the_timeline_shows_each_tool_where_it_started_and_finished():
 def test_a_journeys_turns_give_the_same_trace():
     agent = project.load_agent(HERE.parent / "examples" / "quiz" / "agents" / "quiz")
     case = agent["case_files"][0]["rows"][0]["values"]
-    chat, greeting = transport_replay.start(RECORDING)
-    result = journeys.run_journey(agent["journeys"]["take_quiz"], case, transport_replay, chat, greeting, 7)
+    chat, greeting = replay_transport.start(RECORDING)
+    result = journeys.run_journey(agent["journeys"]["take_quiz"], case, replay_transport, chat, greeting, 7)
 
     assert trace.build_trace(result["turns"])["tool_calls"] == TRACE["tool_calls"]

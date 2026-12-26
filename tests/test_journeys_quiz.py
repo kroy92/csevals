@@ -3,20 +3,21 @@
 import copy
 from pathlib import Path
 
+import replay_transport
 from microsoft_agents.activity import Activity
 
-from csevals import journeys, project, transport_replay
+from csevals import journeys, project
 
 HERE = Path(__file__).resolve().parent
-RECORDING = transport_replay.load_recording(HERE / "fixtures" / "recordings" / "quiz_session1_full.json")
+RECORDING = replay_transport.load_recording(HERE / "fixtures" / "recordings" / "quiz_session1_full.json")
 QUIZ = project.load_agent(HERE.parent / "examples" / "quiz" / "agents" / "quiz")
 S1 = QUIZ["case_files"][0]["rows"][0]["values"]  # Leadership & Culture, Session 1: the recorded quiz
 
 
 def take_quiz(journey, recording, case, seed):
     """Run a journey on a recording, as if the quiz agent were answering."""
-    chat, greeting = transport_replay.start(recording)
-    return journeys.run_journey(journey, case, transport_replay, chat, greeting, seed)
+    chat, greeting = replay_transport.start(recording)
+    return journeys.run_journey(journey, case, replay_transport, chat, greeting, seed)
 
 
 def sent_by(result):

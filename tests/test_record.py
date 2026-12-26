@@ -6,15 +6,16 @@ import csv
 import json
 from pathlib import Path
 
+import replay_transport
 from directline_fakes import fake_service
 from live_fakes import recorded_agent
 from msal_fakes import TEST_USER, fake_msal, signed_in_as
 from run_helpers import QUIZ_VALUES, copy_example, find_unmasked, keep_environment, run_results
 
-from csevals import cli, masking, transport_replay
+from csevals import cli, masking
 
 HERE = Path(__file__).resolve().parent
-RECORDING = transport_replay.load_recording(HERE / "fixtures" / "recordings" / "quiz_session1_full.json")
+RECORDING = replay_transport.load_recording(HERE / "fixtures" / "recordings" / "quiz_session1_full.json")
 QUESTION = "How long do I have to cancel?"
 GOV_UK = {"name": "Accepting returns", "url": "https://www.gov.uk/accepting-returns-and-giving-refunds"}
 ANSWER = {"type": "message", "text": "You have 14 days after the item arrives."}

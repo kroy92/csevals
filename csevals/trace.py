@@ -5,12 +5,16 @@ It reads the turns of a journey or a recording and never changes them. A live tr
 to each reply (milliseconds after our message was sent), which gives the timings. Without it there are none.
 """
 
-from csevals import buttons, cards
+import re
+
+from csevals import cards
 from csevals.trace_tools import tool_calls_of
 
 CITATION_ENTITY = "https://schema.org/Message"
 SIGN_IN_CARDS = ["application/vnd.microsoft.card.oauth", "application/vnd.microsoft.card.signin"]
 CARD_IN_TEXT = "[Adaptive card shown to user]"
+# An HTML line break, which agents may write inside a message: <br>, <br/> or <br />.
+LINE_BREAK = re.compile(r"<br\s*/?>", re.IGNORECASE)
 
 
 def build_trace(turns):
@@ -39,7 +43,7 @@ def summarize_turn(index, turn):
         "note": turn.get("note", ""),
         "sent_type": sent_type,
         "messages": messages_of(replies),
-        "suggested_actions": titles_of(buttons.quick_replies(replies)),
+        "suggested_actions": titles_of(cards.quick_replies(replies)),
         "events": event_names(replies),
         "citations": citations_of(replies, index),
         "chunks": chunks_of(replies),
@@ -223,3 +227,8 @@ def problem_in(text, turn):
     if code.endswith("RateLimitReached") or code == "EnforcementMessage":
         return {"turn": turn, "kind": "throttled", "detail": code}
     return {"turn": turn, "kind": "error", "detail": code}
+
+
+def with_line_breaks(text):
+    """The text with each HTML line break as a new line, as the chat window shows it."""
+    return LINE_BREAK.sub("\n", text)

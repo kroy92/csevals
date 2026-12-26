@@ -5,9 +5,10 @@ import os
 import shutil
 from pathlib import Path
 
+import replay_transport
 from run_helpers import find_unmasked, keep_environment
 
-from csevals import cli, masking, project, scoring, settings, transport_replay
+from csevals import cli, masking, project, scoring, settings
 
 HERE = Path(__file__).resolve().parent
 EXAMPLE = HERE.parent / "examples" / "quiz"
@@ -96,7 +97,7 @@ def test_a_case_without_a_recording_is_an_error(tmp_path, monkeypatch, capsys):
 def test_without_saved_scores_an_offline_run_scores_only_tool_use():
     quiz = project.load_agent(EXAMPLE / "agents" / "quiz")
     case = quiz["case_files"][0]["rows"][0]["values"]
-    recording = transport_replay.load_recording(HERE / "fixtures" / "recordings" / "quiz_session1_full.json")
+    recording = replay_transport.load_recording(HERE / "fixtures" / "recordings" / "quiz_session1_full.json")
     chat = {"turns": recording["turns"], "judged": None}
 
     scored = scoring.score_chat(quiz, case, chat, None)

@@ -11,6 +11,7 @@ though"), it is a likely defect, and a likely defect fails a case whose severity
 Import this module only after settings.quiet_deepeval(), because scoring imports DeepEval.
 """
 
+import json
 import time
 from pathlib import Path
 
@@ -18,7 +19,6 @@ from csevals import __version__, checks, judges, live_chat, results, scoring, si
 from csevals.exit_codes import BUDGET_USED_UP, journey_error
 from csevals.project import text_in
 from csevals.trace import build_trace
-from csevals.transport_replay import load_recording
 
 
 def play_chat(agent, case):
@@ -31,7 +31,7 @@ def play_chat(agent, case):
         journey = {"status": "error", "reason": missing + ".json"}
         turns = [{"note": "open a new chat", "replies": []}]
         return {"turns": turns, "journey": journey, "judged": None, "transport": "replay"}
-    recording = load_recording(path)
+    recording = json.loads(path.read_text(encoding="utf-8"))
     journey = {"status": "replayed", "reason": ""}
     chat = {"turns": recording["turns"], "journey": journey, "judged": recording.get("judged")}
     chat["transport"] = "replay"

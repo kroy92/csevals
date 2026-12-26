@@ -4,10 +4,11 @@ from pathlib import Path
 
 import aiohttp
 import pytest
+import replay_transport
 from microsoft_agents.activity import Activity
 from sdk_fakes import CONNECTION, DISCOVERED, HELLO, fake_agent
 
-from csevals import journeys, transport_replay, transport_sdk
+from csevals import journeys, transport_sdk
 from csevals.trace import build_trace
 
 RECORDING = Path(__file__).resolve().parent / "fixtures" / "recordings" / "quiz_session1_full.json"
@@ -102,7 +103,7 @@ def test_without_a_greeting_the_conversation_id_comes_from_the_client(monkeypatc
 def test_the_sdks_activities_make_the_same_trace_as_the_recording():
     # The lesson 3 quiz recording holds real activities. Turned into SDK Activities and back, as the transport
     # does, they must give the very same trace, so live chats and recordings are read the same way.
-    recording = transport_replay.load_recording(RECORDING)
+    recording = replay_transport.load_recording(RECORDING)
     turns = []
     for turn in recording["turns"]:
         replies = []

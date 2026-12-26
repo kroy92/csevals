@@ -2,26 +2,23 @@
 
 Each query keeps to one case's rows: the test learner's ({learner_filter}) in the case's own time window
 ({case_started} to {case_finished}), or a row an earlier check found that way, like
-{attempt.contoso_assessmenttakenid}. csevals check makes sure of that. The transcript check reads the
-conversationtranscript rows of one chat, found by its conversation id.
+{attempt.contoso_assessmenttakenid}. csevals check makes sure of that.
+
+The rules a check gives for the rows its query found: rows, not_null and balanced. balanced is the proof of
+concept's "answer keys are shuffled" rule, for any column: each allowed value about equally often, and never
+more than max_run times in a row. Values not in the list (like "NA") are skipped.
 """
 
-import json
 import time
 
 import requests
 from azure.core.exceptions import ClientAuthenticationError
 
 from csevals import dataverse, settings
-from csevals.side_effect_rules import grade_rows
 from csevals.validate_side_effects import PLACEHOLDER
 
 # How long a check with wait_s waits between two reads of its rows.
 WAIT_STEP_S = 10
-NO_TRANSCRIPT = (
-    "Found no transcript. Copilot Studio writes it about 30 minutes after a chat goes quiet, "
-    "and never in developer environments."
-)
 
 
 def case_grades(agent, chat):
@@ -114,28 +111,81 @@ def missing_value(query, values):
     return ""
 
 
-def read_transcript(url, token, conversation_id):
-    """Every activity Copilot Studio recorded for one chat, from its conversationtranscript rows."""
-    # A row's name is the conversation id, "_" and the agent's id. A long chat is split over several rows.
-    query = "conversationtranscripts?$select=content&$filter=startswith(name,'" + conversation_id + "_')"
-    activities = []
-    for row in dataverse.read_rows(url, token, query):
-        for activity in json.loads(row["content"])["activities"]:
-            activities.append(activity)
-    return activities
+def grade_rows(check, rows):
+    """Check the rows a query found against the check's rules. Gives back (result, reason)."""
+    problems = []
+    if "rows" in check and len(rows) != check["rows"]:
+        problems.append("Expected " + rows_text(check["rows"]) + ". Found " + rows_text(len(rows)) + ".")
+    for column in check.get("not_null", []):
+        for number in range(len(rows)):
+            if rows[number].get(column) is None:
+                found = "Found it empty in row " + str(number + 1) + "."
+                problems.append("Expected " + column + " in every row. " + found)
+    if "balanced" in check:
+        rule = check["balanced"]
+        problem = balance_problem(rule, rows)
+        if problem != "":
+            expected = "Expected " + rule["column"] + " spread evenly over " + ", ".join(rule["values"])
+            problems.append(expected + ", at most " + str(rule["max_run"]) + " the same in a row. " + problem)
+    if len(problems) > 0:
+        return "fail", " ".join(problems)
+    return "pass", "Found " + rows_text(len(rows)) + ", as expected."
 
 
-def check_transcript(activities, kinds):
-    """The ready-made transcript check: did Copilot Studio record these kinds of activity (valueType)?"""
-    if len(activities) == 0:
-        return "invalid", NO_TRANSCRIPT
+def rows_text(count):
+    """A number of rows in words: "1 row", "3 rows"."""
+    if count == 1:
+        return "1 row"
+    return str(count) + " rows"
+
+
+def values_in(rule, rows):
+    """The column's allowed values, row by row (rows with other values, like "NA", are skipped)."""
     found = []
-    for activity in activities:
-        kind = activity.get("valueType", "")
-        if kind != "" and kind not in found:
-            found.append(kind)
-    reason = "Expected " + ", ".join(kinds) + ". Found " + ", ".join(found) + "."
-    for kind in kinds:
-        if kind not in found:
-            return "fail", reason
-    return "pass", reason
+    for row in rows:
+        value = row.get(rule["column"])
+        if value in rule["values"]:
+            found.append(value)
+    return found
+
+
+def balance_problem(rule, rows):
+    """What was found when the values are not spread evenly (like "Found A A A B: ..."), or ""."""
+    key = values_in(rule, rows)
+    if len(key) == 0:
+        return "Found none of them."
+
+    # Each value about equally often. Example: 10 answers over 4 letters gives each letter 2 or 3 times.
+    fewest = len(key) // len(rule["values"])
+    most = fewest
+    if len(key) % len(rule["values"]) != 0:
+        most = fewest + 1
+    problems = []
+    for value in rule["values"]:
+        count = key.count(value)
+        if count < fewest or count > most:
+            problems.append(value + " " + str(count) + " (expected " + str(fewest) + " to " + str(most) + ")")
+
+    # Never the same value more than max_run times in a row.
+    run = longest_run(key)
+    if run > rule["max_run"]:
+        problems.append(str(run) + " the same in a row")
+    if len(problems) == 0:
+        return ""
+    return "Found " + " ".join(key) + ": " + ", ".join(problems) + "."
+
+
+def longest_run(key):
+    """The most times the same value comes in a row."""
+    longest = 0
+    run = 0
+    previous = None
+    for value in key:
+        if value == previous:
+            run = run + 1
+        else:
+            run = 1
+        previous = value
+        if run > longest:
+            longest = run
+    return longest

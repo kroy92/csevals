@@ -27,7 +27,7 @@ from microsoft_agents.copilotstudio.client import (
 )
 
 from csevals import settings
-from csevals.transport_problems import problem_of_status
+from csevals.exit_codes import problem_of_status
 
 # How long to wait before the second and the third try at opening a chat.
 OPEN_PAUSES_S = [5, 15]
@@ -124,7 +124,8 @@ def conversation_id_of(greeting, client):
     for reply in greeting:
         if reply.get("conversation", {}).get("id"):
             return reply["conversation"]["id"]
-    # An agent without a greeting sends no activity, but the client keeps the id the service sent it.
+    # An agent without a greeting sends no activity, but the client keeps the id the service sent it. The
+    # client has no public way to read it, so this reads its private field: a workaround (the SDK may change).
     if client._current_conversation_id != "":
         return client._current_conversation_id
     raise RuntimeError("service: the reply to opening the chat had no conversation id")

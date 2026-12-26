@@ -2,7 +2,7 @@
 
 from check_chats import HELLO, message, trace_of
 
-from csevals import checks, checks_text, similarity
+from csevals import checks, similarity
 
 ANSWER = "You get 20 days of paid leave a year."
 CHAT = trace_of([HELLO, [message("Let me check.")], [message(ANSWER)]])
@@ -74,5 +74,5 @@ def test_an_html_line_break_counts_as_a_new_line():
     assert similarity.answer_of(hours) == "Open 9 to 5.\nClosed on holidays.\nCall us."
     case = {"expected_answer": "Open 9 to 5.\nClosed on holidays.\nCall us.", "expect_exact": "yes"}
     assert grade_of(checks.run_checks(case, hours, None), "expect_exact")["result"] == "pass"
-    assert checks_text.expect_regex(r"5\.\nClosed", hours)[0] == "pass"
-    assert checks_text.expect_text_none("<br", hours)[0] == "pass"
+    assert checks.expect_regex(r"5\.\nClosed", hours)[0] == "pass"
+    assert checks.expect_text_none("<br", hours)[0] == "pass"

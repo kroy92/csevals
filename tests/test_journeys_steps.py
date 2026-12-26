@@ -1,8 +1,9 @@
 """Tests for journeys.py with small made-up chats: suggested actions, limits, waiting, forms and events."""
 
+import replay_transport
 from microsoft_agents.activity import Activity
 
-from csevals import cards, journeys, transport_replay
+from csevals import cards, journeys
 
 # Made up: a leave form with two boxes, and an approval card with an Action.Execute button.
 LEAVE_FORM = {
@@ -40,8 +41,8 @@ def run(steps, case, chat):
     turns = []
     for replies in chat:
         turns.append({"note": "made up", "replies": replies})
-    chat, greeting = transport_replay.start({"about": "made up", "turns": turns})
-    return journeys.run_journey({"step": steps}, case, transport_replay, chat, greeting, 1)
+    chat, greeting = replay_transport.start({"about": "made up", "turns": turns})
+    return journeys.run_journey({"step": steps}, case, replay_transport, chat, greeting, 1)
 
 
 def sent_by(result):
