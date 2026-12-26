@@ -3,7 +3,7 @@
 Test any Microsoft Copilot Studio agent from data files: conversations, Adaptive Cards, tools, judges and reports.
 Testers write TOML and CSV files; they never need to write Python.
 
-**Status:** csevals 0.1.0 is released, and its CI runs on Windows and Linux. It is proven live on the quiz example
+**Status:** csevals 0.2.0 is released, and its CI runs on Windows and Linux. It is proven live on the quiz example
 and on five sample agents ([docs/sample-agents.md](docs/sample-agents.md)): a knowledge agent and classic topics
 over Direct Line, tools and child agents over the Agents SDK, sign-in cards answered by SSO, and the Microsoft
 Copilot harness as a signed-in user (its app-only entry waits for the environment to allow app-only access).
