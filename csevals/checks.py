@@ -5,7 +5,7 @@ Every check gets the text in its column and the chat's trace. It gives back a re
 """
 
 from csevals import checks_builtin, checks_cards, checks_custom, checks_text, checks_tools, similarity
-from csevals.validate_cases import text_in
+from csevals.project import text_in
 
 # Each check column, and the function that checks it.
 CHECKS = {

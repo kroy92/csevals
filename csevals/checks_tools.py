@@ -1,6 +1,6 @@
 """Tool checks: which tools and topics the planner used, in what order, with which arguments and outcome."""
 
-from csevals.validate_cases import listed, split_list
+from csevals.project import listed, split_list
 
 
 def is_named(call, name):

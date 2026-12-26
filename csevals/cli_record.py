@@ -19,9 +19,9 @@ from urllib.parse import urlparse
 
 from csevals import checks, cli_run, exit_codes, live_chat, masking, preflight, results, settings, validate
 from csevals.checks_cards import all_cards
+from csevals.project import text_in
 from csevals.timeline import timeline_text
 from csevals.trace import build_trace
-from csevals.validate_cases import text_in
 
 USAGE = "Usage: csevals record <project folder> --live (--message TEXT | --case ID) [--agent A]"
 VALUE_OPTIONS = ["--message", "--case", "--agent"]

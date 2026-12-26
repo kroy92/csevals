@@ -2,7 +2,7 @@
 
 import re
 
-from csevals.validate_cases import split_list
+from csevals.project import split_list
 
 # An HTML line break, which agents may write inside a message: <br>, <br/> or <br />.
 LINE_BREAK = re.compile(r"<br\s*/?>", re.IGNORECASE)

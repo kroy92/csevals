@@ -2,7 +2,7 @@
 
 import re
 
-from csevals.validate_cases import listed, split_list
+from csevals.project import listed, split_list
 
 
 def all_cards(trace):

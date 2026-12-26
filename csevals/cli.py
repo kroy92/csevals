@@ -3,8 +3,9 @@ framework.
 
 csevals new <folder> [--auth METHOD] makes a new project from the template (templates/project): a
 project.toml, one agent with a rubric and two cases. The agent's [connection] and [auth] tables are written
-for the chosen sign-in method, using the settings that method needs (validate_sign_in.METHOD_NEEDS), each as
-env:NAME. .env.example lists every variable to fill in.
+for the chosen sign-in method, using the settings that method needs (validate_agent.AUTH_METHODS), each as
+env:NAME. .env.example lists every variable to fill in. csevals signin signs in once as each agent's test user
+and saves the sign-in for later runs (auth_user.py).
 """
 
 import re
@@ -14,18 +15,20 @@ from pathlib import Path
 
 import csevals
 from csevals import (
+    auth_user,
     builtin_eval,
     cli_record,
     cli_report,
     cli_run,
-    cli_signin,
     doctor,
     exit_codes,
     masking,
     preflight,
+    settings,
+    transport_sdk,
     validate,
 )
-from csevals.validate_sign_in import METHOD_NEEDS
+from csevals.validate_agent import AUTH_METHODS
 
 # The folder with pyproject.toml, pytest.ini and the tests.
 FRAMEWORK_FOLDER = Path(__file__).resolve().parent.parent
@@ -124,7 +127,7 @@ def main(words=None):
         "report": cli_report.report_command,
         "builtin-eval": builtin_eval.builtin_eval_command,
         "record": cli_record.record_command,
-        "signin": cli_signin.run_signin,
+        "signin": run_signin,
         "doctor": doctor.doctor_command,
         "selftest": run_selftest,
     }
@@ -177,8 +180,8 @@ def new_options(words):
         index = index + 1
     if folder is None:
         return folder, method, "Where should the new project go? Give a folder."
-    if method not in METHOD_NEEDS:
-        known = ", ".join(METHOD_NEEDS)
+    if method not in AUTH_METHODS:
+        known = ", ".join(AUTH_METHODS)
         return folder, method, "Unknown sign-in method " + method + ". Known: " + known + "."
     return folder, method, ""
 
@@ -202,7 +205,7 @@ def connection_and_auth(method):
     lines.append("")
     lines.append("[auth]")
     lines.append('method = "' + method + '"')
-    for key in METHOD_NEEDS[method]:
+    for key in AUTH_METHODS[method]["needs"]:
         lines.append(key + ' = "env:AGENT_' + key.upper() + '"')
     return "\n".join(lines)
 
@@ -215,3 +218,51 @@ def env_example(text):
         if name + "=" not in lines:
             lines.append(name + "=")
     return "\n".join(lines) + "\n"
+
+
+def run_signin(words):
+    """csevals signin <folder> [--agent A]: sign in once as each agent's test user, and save the sign-in."""
+    if len(words) == 0 or (len(words) > 1 and (len(words) != 3 or words[1] != "--agent")):
+        print("Usage: csevals signin <project folder> [--agent name]")
+        return exit_codes.CONFIG
+    loaded, problems, summary = validate.load_and_check(words[0])
+    for problem in problems:
+        masking.say(problem)
+    if loaded is None:
+        return exit_codes.CONFIG
+    # On a laptop the env: values come from the project's .env file; a pipeline's own variables win.
+    settings.load_env_file(loaded["folder"])
+    chosen = list(loaded["agents"])
+    if len(words) == 3:
+        if words[2] not in loaded["agents"]:
+            masking.say("No agent " + words[2] + " in this project.")
+            return exit_codes.CONFIG
+        chosen = [words[2]]
+
+    for name in chosen:
+        agent = loaded["agents"][name]
+        scopes = user_scopes(agent)
+        if len(scopes) == 0:
+            method = agent["settings"]["auth"]["method"]
+            masking.say("Agent " + name + " signs in with " + method + ": there is no user sign-in to save.")
+            continue
+        try:
+            # Each scope is its own sign-in (another app), so an entry may show two device codes.
+            for scope in scopes:
+                auth_user.get_token(agent, loaded["folder"], scope, True)
+        except RuntimeError as error:
+            masking.say(str(error))
+            return exit_codes.SIGN_IN
+        masking.say("Signed in for agent " + name + ". csevals run will use this saved sign-in.")
+    return exit_codes.PASSED
+
+
+def user_scopes(agent):
+    """What csevals signin signs the test user in for: the agent, and with SSO its Token exchange URL."""
+    auth = agent["settings"]["auth"]
+    scopes = []
+    if auth["method"].startswith("user_"):
+        scopes.append(transport_sdk.token_scope(agent["settings"]["connection"]))
+    if auth.get("sign_in") == "sso":
+        scopes.append(settings.get_value(auth["sso_scope"]))
+    return scopes

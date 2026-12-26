@@ -28,8 +28,8 @@ from csevals.metric_classes import (
     LanguageMetric,
     MeaningMatchMetric,
 )
+from csevals.project import split_list, text_in
 from csevals.safety import ContentSafetyMetric
-from csevals.validate_cases import split_list, text_in
 
 # DeepEval's own metrics that need nothing but the judge, by the name a rubric gives them.
 LIBRARY_METRICS = {

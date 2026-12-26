@@ -6,7 +6,7 @@ from msal_fakes import DEVICE_MESSAGE, TEST_USER, TOKEN, fake_msal, signed_in_as
 from quiz_fakes import set_quiz_values
 from run_helpers import copy_example
 
-from csevals import cli, masking, project, sign_in, validate_agent, validate_journeys
+from csevals import cli, masking, project, sign_in, validate_agent, validate_cases
 
 SCOPE = "api://auth-app-1/sso"
 # The quiz example's [auth] lines, and the ones that put its agent on Direct Line with SSO sign-in cards.
@@ -149,6 +149,6 @@ def test_csevals_check_names_what_sign_in_cards_need():
     steps = [{"send": "Hi"}, {"sign_in": "manual"}, {"sign_in": "sso"}]
     agent["journeys"] = {"ask": {"schema": 1, "step": steps}}
     problems = []
-    validate_journeys.check_journeys(agent, problems)
+    validate_cases.check_journeys(agent, problems)
     step = 'agents/it/journeys/ask.toml step 2: sign_in = "manual" needs [auth] sign_in = "manual"'
     assert problems == [step + " in agent.toml"]

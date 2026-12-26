@@ -16,9 +16,9 @@ from pathlib import Path
 
 from csevals import __version__, checks, judges, live_chat, results, scoring, side_effects
 from csevals.exit_codes import BUDGET_USED_UP, journey_error
+from csevals.project import text_in
 from csevals.trace import build_trace
 from csevals.transport_replay import load_recording
-from csevals.validate_cases import text_in
 
 
 def play_chat(agent, case):

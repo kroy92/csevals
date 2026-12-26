@@ -15,8 +15,8 @@ import time
 from pathlib import Path
 
 from csevals import masking, timeline
+from csevals.project import text_in
 from csevals.validate import how_many
-from csevals.validate_cases import text_in
 
 
 def new_run(project):

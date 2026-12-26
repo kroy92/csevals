@@ -10,7 +10,7 @@ import math
 import re
 
 from csevals.checks_text import with_line_breaks
-from csevals.validate_cases import text_in
+from csevals.project import text_in
 
 NO_EXPECTED_ANSWER = "Expected an expected_answer to compare with. Found none, so this could not be checked."
 

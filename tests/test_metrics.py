@@ -8,7 +8,7 @@ from deepeval import evaluate
 from judge_fakes import form_judge, judge_named
 
 from csevals import journeys, metrics, project, scoring, trace_tools, transport_replay, validate_rubrics
-from csevals.validate_cases import text_in
+from csevals.project import text_in
 
 HERE = Path(__file__).resolve().parent
 QUIZ = project.load_agent(HERE.parent / "examples" / "quiz" / "agents" / "quiz")

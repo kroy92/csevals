@@ -16,7 +16,6 @@ import requests
 from azure.core.exceptions import ClientAuthenticationError
 
 from csevals import (
-    auth_app,
     auth_user,
     credentials,
     dataverse,
@@ -145,12 +144,12 @@ def agent_token(agent, project_folder, attended):
     """Get the token a chat with this agent starts with, by its agent.toml [auth] method."""
     connection = agent["settings"]["connection"]
     method = agent["settings"]["auth"]["method"]
-    if method in auth_user.USER_METHODS:
+    if method.startswith("user_"):
         # A missing sign-in is asked for now, before any worker starts, if a person is there to answer.
         # user_cached never asks: it is for pipelines, where csevals signin was run once beforehand.
         may_ask = attended and method != "user_cached"
         auth_user.get_token(agent, project_folder, transport_sdk.token_scope(connection), may_ask)
-    elif method in auth_app.APP_METHODS:
-        auth_app.get_token(agent, transport_sdk.token_scope(connection))
+    elif method.startswith("app_"):
+        credentials.app_token(agent, transport_sdk.token_scope(connection))
     else:
         transport_directline.new_token(connection, agent["settings"]["auth"])

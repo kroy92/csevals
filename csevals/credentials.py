@@ -1,10 +1,14 @@
 """The azure-identity credential for an auth setting: azure_cli, managed_identity, azure_pipelines, and for
 agents that sign in as an app also secret, certificate and workload_identity.
 
-The judges (project.toml [judges.<name>]), the Dataverse reads (side_effects.toml) and app sign-ins
-(auth_app.py) sign in this way. Building a credential calls nothing: the first token request does.
+The judges (project.toml [judges.<name>]) and the Dataverse reads (side_effects.toml) sign in this way, and so
+do agents that sign in as an app, with no user (agent.toml [auth] method app_...): for example a Microsoft
+Copilot harness agent set to "No authentication" and shared with an app registration (PLAN.md section 4.3).
+Building a credential calls nothing: the first token request does. Secrets are hidden from everything printed
+or saved, and nothing is printed while signing in.
 """
 
+from azure.core.exceptions import ClientAuthenticationError
 from azure.identity import (
     AzureCliCredential,
     AzurePipelinesCredential,
@@ -59,3 +63,21 @@ def app_credential(auth, table):
         return CertificateCredential(tenant_id, client_id, certificate_path=path)
     # Its token file is named by AZURE_FEDERATED_TOKEN_FILE, which azure-identity reads by itself.
     return WorkloadIdentityCredential(tenant_id=tenant_id, client_id=client_id)
+
+
+def agent_app_credential(agent):
+    """The credential of an agent that signs in as an app. Its [auth] method without "app_" is the auth
+    setting credential_for knows: app_secret signs in with "secret", app_managed_identity with
+    "managed_identity", and so on."""
+    table = dict(agent["settings"]["auth"])
+    table["auth"] = table["method"][len("app_") :]
+    return credential_for(table)
+
+
+def app_token(agent, scope):
+    """A token for scope, signed in as the agent's app."""
+    try:
+        return agent_app_credential(agent).get_token(scope).token
+    except ClientAuthenticationError as error:
+        # azure-identity's message can be long; its first line says what went wrong.
+        raise RuntimeError("sign-in: " + str(error).splitlines()[0]) from error

@@ -28,8 +28,8 @@ from csevals import (
     settings,
     validate,
 )
+from csevals.project import text_in
 from csevals.transport_problems import problem_of_status
-from csevals.validate_cases import text_in
 
 API = "https://api.powerplatform.com/copilotstudio/environments/"
 API_VERSION = "?api-version=2024-10-01"

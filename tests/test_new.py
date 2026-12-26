@@ -1,7 +1,7 @@
 """csevals new (PLAN.md step E2): a new project for every sign-in method, which csevals check accepts."""
 
 from csevals import cli, project, settings
-from csevals.validate_sign_in import METHOD_NEEDS
+from csevals.validate_agent import AUTH_METHODS
 
 
 def test_a_new_project_passes_csevals_check(tmp_path, capsys):
@@ -15,12 +15,12 @@ def test_a_new_project_passes_csevals_check(tmp_path, capsys):
 
 
 def test_every_sign_in_method_makes_a_project_that_checks(tmp_path, capsys):
-    for method in METHOD_NEEDS:
+    for method in AUTH_METHODS:
         folder = tmp_path / method
         assert cli.main(["new", str(folder), "--auth", method]) == 0
         assert cli.main(["check", str(folder)]) == 0, capsys.readouterr().out
         auth = project.load_project(folder)["agents"]["agent"]["settings"]["auth"]
-        for key in METHOD_NEEDS[method]:
+        for key in AUTH_METHODS[method]["needs"]:
             assert auth[key] == "env:AGENT_" + key.upper()
 
 

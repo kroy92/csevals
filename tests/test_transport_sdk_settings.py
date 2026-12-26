@@ -4,7 +4,7 @@ import aiohttp
 from microsoft_agents.copilotstudio.client import AgentType, PowerPlatformCloud
 from sdk_fakes import CONNECTION
 
-from csevals import transport_sdk, validate_agent, validate_journeys
+from csevals import transport_sdk, validate_agent, validate_cases
 
 
 def test_settings_follow_agent_toml(monkeypatch):
@@ -53,7 +53,7 @@ def problems_of_agent(connection, journeys):
     agent = {"name": "helper", "settings": {"schema": 1, "connection": connection}, "journeys": journeys}
     problems = []
     validate_agent.check_agent_file(agent, problems)
-    validate_journeys.check_journeys(agent, problems)
+    validate_cases.check_journeys(agent, problems)
     return problems
 
 

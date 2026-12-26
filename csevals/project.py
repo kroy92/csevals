@@ -2,12 +2,37 @@
 
 A project folder has project.toml and agents/<agent>/ folders. Each agent folder has agent.toml, rubrics.toml,
 journeys/*.toml, cases/*.csv and maybe side_effects.toml. Loading only reads the files; validate.py checks
-what is in them.
+what is in them. A case is one row of a cases file, a dictionary from column name to text: text_in reads one
+of its columns, and split_list one that holds a list, like "a; b; c".
 """
 
 import csv
 import tomllib
 from pathlib import Path
+
+
+def text_in(values, column):
+    """The text in one column of a case. A short row gives None for missing columns, so that becomes ""."""
+    value = values.get(column)
+    if value is None:
+        return ""
+    return value.strip()
+
+
+def split_list(text):
+    """Turn "a; b;c" into ["a", "b", "c"]. Empty text gives an empty list."""
+    items = []
+    for part in text.split(";"):
+        if part.strip() != "":
+            items.append(part.strip())
+    return items
+
+
+def listed(items):
+    """The opposite of split_list: ["a", "b"] becomes "a; b". An empty list becomes "none"."""
+    if len(items) == 0:
+        return "none"
+    return "; ".join(items)
 
 
 def read_toml(path):

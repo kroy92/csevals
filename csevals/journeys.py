@@ -11,9 +11,9 @@ import random
 
 from csevals import cards, journey_steps, sign_in
 from csevals.answer_cards import answer_cards
+from csevals.project import text_in
 from csevals.transport_problems import kind_of
-from csevals.validate_cases import text_in
-from csevals.validate_journeys import ACTIONS, VARIABLE
+from csevals.validate_cases import ACTIONS, VARIABLE
 
 
 def run_journey(journey, case, transport, chat, greeting, seed):

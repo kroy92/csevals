@@ -17,8 +17,8 @@ from deepeval.evaluate import CacheConfig, DisplayConfig, ErrorConfig
 from deepeval.test_case import ConversationalTestCase, LLMTestCase, ToolCall, Turn
 
 from csevals import metrics, trace_tools
+from csevals.project import text_in
 from csevals.trace import citations_of
-from csevals.validate_cases import text_in
 
 # DeepEval prints every chat it scores. The report shows the results instead, so chat text stays out of logs.
 QUIET = DisplayConfig(print_results=False, show_indicator=False)

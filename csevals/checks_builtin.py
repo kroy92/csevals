@@ -1,6 +1,6 @@
 """Built-in feature checks: greeting, fallback, handoff, end, errors, sign-in, citations and speed."""
 
-from csevals.validate_cases import listed, split_list
+from csevals.project import listed, split_list
 
 # The default Fallback message is "I'm sorry, I'm not sure how to help with that. Can you try rephrasing?"
 FALLBACK_TEXT = "not sure how to help with that"

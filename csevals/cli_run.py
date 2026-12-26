@@ -24,7 +24,7 @@ from csevals import (
     settings,
     validate,
 )
-from csevals.validate_cases import text_in
+from csevals.project import text_in
 
 USAGE = (
     "Usage: csevals run <project folder> [--replay | --live] [--agent A] [--case C] [--rubric R] [-n WORKERS]"

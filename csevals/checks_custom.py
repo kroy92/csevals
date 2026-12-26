@@ -13,7 +13,7 @@ A custom check looks like this, and gives back (passed, reason):
 import importlib.util
 from pathlib import Path
 
-from csevals.validate_cases import split_list
+from csevals.project import split_list
 
 
 def load_custom_checks(agent_folder):

@@ -8,9 +8,9 @@ a user's sign-in comes only from the one saved on this computer (auth_user.py).
 import random
 import time
 
-from csevals import auth_app, auth_user, journeys, sign_in, transport_directline, transport_sdk
+from csevals import auth_user, credentials, journeys, sign_in, transport_directline, transport_sdk
+from csevals.project import text_in
 from csevals.transport_problems import kind_of
-from csevals.validate_cases import text_in
 
 
 def play_live(agent, case, project_folder):
@@ -60,10 +60,10 @@ def open_chat(agent, case, project_folder):
     else:
         transport = transport_sdk
         scope = transport_sdk.token_scope(connection)
-        if auth["method"] in auth_user.USER_METHODS:
+        if auth["method"].startswith("user_"):
             token = auth_user.get_token(agent, project_folder, scope, False)
         else:
-            token = auth_app.get_token(agent, scope)
+            token = credentials.app_token(agent, scope)
         chat, greeting = transport_sdk.start(connection, token, locale)
     # What the journey's sign_in steps answer the agent's sign-in cards with (sign_in.py).
     chat["sign_in"] = sign_in.chat_sign_in(agent, project_folder)

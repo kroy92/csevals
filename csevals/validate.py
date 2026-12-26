@@ -4,7 +4,6 @@ from csevals import (
     project,
     validate_agent,
     validate_cases,
-    validate_journeys,
     validate_rubrics,
     validate_side_effects,
 )
@@ -98,7 +97,7 @@ def check_project(loaded):
         agent = loaded["agents"][name]
         validate_agent.check_agent_file(agent, problems)
         metric_names = validate_rubrics.check_rubrics(agent, problems)
-        variables = validate_journeys.check_journeys(agent, problems)
+        variables = validate_cases.check_journeys(agent, problems)
         validate_cases.check_cases(agent, variables, metric_names, problems)
         side_effects = side_effects + validate_side_effects.check_side_effects(agent, problems)
 

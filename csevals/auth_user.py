@@ -18,17 +18,7 @@ import msal
 from msal_extensions import PersistedTokenCache, build_encrypted_persistence
 
 from csevals import settings
-
-USER_METHODS = ["user_device_code", "user_browser", "user_cached"]
-# The Microsoft Entra ID sign-in host of each cloud. GCC ("Gov") signs in worldwide; GCC High and DoD do not.
-SIGN_IN_HOSTS = {
-    "Prod": "login.microsoftonline.com",
-    "FirstRelease": "login.microsoftonline.com",
-    "Gov": "login.microsoftonline.com",
-    "High": "login.microsoftonline.us",
-    "DoD": "login.microsoftonline.us",
-    "Mooncake": "login.partner.microsoftonline.cn",
-}
+from csevals.validate_agent import SIGN_IN_HOSTS
 
 
 def get_token(agent, project_folder, scope, may_ask):

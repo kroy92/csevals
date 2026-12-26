@@ -1,4 +1,4 @@
-"""App sign-in (auth_app.py, credentials.py): each method builds its credential. Nothing reaches Entra ID."""
+"""App sign-in (credentials.py): each method builds its credential. Nothing reaches Entra ID."""
 
 from types import SimpleNamespace
 
@@ -11,7 +11,7 @@ from azure.identity import (
     WorkloadIdentityCredential,
 )
 
-from csevals import auth_app, credentials, masking, validate_agent
+from csevals import credentials, masking, validate_agent
 
 SECRET = "made-up-app-secret-123"
 PIPELINE_TOKEN = "made-up-pipeline-token"
@@ -55,7 +55,7 @@ def test_each_method_builds_its_credential(monkeypatch, tmp_path):
     }
     more = {"secret": "env:APP_SECRET", "service_connection_id": "env:APP_CONNECTION"}
     for method in kinds:
-        assert isinstance(auth_app.credential_of(app_agent(method, more)), kinds[method])
+        assert isinstance(credentials.agent_app_credential(app_agent(method, more)), kinds[method])
 
 
 def test_each_method_gives_its_credential_the_right_values(monkeypatch, tmp_path):
@@ -69,11 +69,13 @@ def test_each_method_gives_its_credential_the_right_values(monkeypatch, tmp_path
 
     for name in APP_CREDENTIALS:
         monkeypatch.setattr(credentials, name, build)
-    auth_app.credential_of(app_agent("app_secret", {"secret": "env:APP_SECRET"}))
-    auth_app.credential_of(app_agent("app_certificate", {"certificate": "env:APP_CERTIFICATE"}))
-    auth_app.credential_of(app_agent("app_workload_identity", {}))
-    auth_app.credential_of({"name": "hr", "settings": {"auth": {"method": "app_managed_identity"}}})
-    auth_app.credential_of(app_agent("app_azure_pipelines", {"service_connection_id": "env:APP_CONNECTION"}))
+    credentials.agent_app_credential(app_agent("app_secret", {"secret": "env:APP_SECRET"}))
+    credentials.agent_app_credential(app_agent("app_certificate", {"certificate": "env:APP_CERTIFICATE"}))
+    credentials.agent_app_credential(app_agent("app_workload_identity", {}))
+    credentials.agent_app_credential({"name": "hr", "settings": {"auth": {"method": "app_managed_identity"}}})
+    credentials.agent_app_credential(
+        app_agent("app_azure_pipelines", {"service_connection_id": "env:APP_CONNECTION"})
+    )
 
     pipelines = {"tenant_id": "tenant-1", "client_id": "client-1", "service_connection_id": "connection-1"}
     pipelines["system_access_token"] = PIPELINE_TOKEN
@@ -89,8 +91,10 @@ def test_each_method_gives_its_credential_the_right_values(monkeypatch, tmp_path
 def test_secrets_are_hidden_from_everything_printed(monkeypatch, tmp_path):
     set_app_values(monkeypatch, tmp_path)
     masking.start_fresh()
-    auth_app.credential_of(app_agent("app_secret", {"secret": "env:APP_SECRET"}))
-    auth_app.credential_of(app_agent("app_azure_pipelines", {"service_connection_id": "env:APP_CONNECTION"}))
+    credentials.agent_app_credential(app_agent("app_secret", {"secret": "env:APP_SECRET"}))
+    credentials.agent_app_credential(
+        app_agent("app_azure_pipelines", {"service_connection_id": "env:APP_CONNECTION"})
+    )
     assert masking.mask_text(SECRET + " and " + PIPELINE_TOKEN) == "<secret> and <secret>"
     masking.start_fresh()
 
@@ -112,10 +116,10 @@ def test_a_token_or_the_reason_there_is_none(monkeypatch):
     agent = app_agent("app_secret", {"secret": "env:APP_SECRET"})
     scope = "https://api.powerplatform.com/.default"
     monkeypatch.setattr(credentials, "credential_for", working)
-    assert auth_app.get_token(agent, scope) == "app-token-1"
+    assert credentials.app_token(agent, scope) == "app-token-1"
     monkeypatch.setattr(credentials, "credential_for", refused)
     with pytest.raises(RuntimeError, match=r"^sign-in: AADSTS7000215: Invalid client secret provided\.$"):
-        auth_app.get_token(agent, scope)
+        credentials.app_token(agent, scope)
 
 
 def test_csevals_check_names_what_each_app_method_needs():
