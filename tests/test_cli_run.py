@@ -2,6 +2,7 @@
 [limits] (message pacing for each worker, the cap on workers and on chats that write data). No calls, and
 nobody really waits."""
 
+import os
 from types import SimpleNamespace
 
 from agent_fakes import no_waiting
@@ -192,6 +193,15 @@ def test_workers_never_go_over_max_parallel_chats(tmp_path, monkeypatch):
     assert cli_run.workers_allowed({"max_parallel_chats": 3}, "5") == 3
     assert cli_run.workers_allowed({"max_parallel_chats": 3}, "2") == 2
     assert cli_run.workers_allowed({"max_parallel_chats": 3}, "auto") == 3
+    assert cli_run.workers_allowed({}, "auto") == os.cpu_count()  # no limit: one worker per processor
+
+    # On a computer with 2 processors, like a hosted pipeline agent, auto is still the project's limit.
+    def two_processors():
+        return 2
+
+    monkeypatch.setattr(cli_run.os, "cpu_count", two_processors)
+    assert cli_run.workers_allowed({"max_parallel_chats": 3}, "auto") == 3
+    assert cli_run.workers_allowed({}, "auto") == 2
     assert cli_run.workers_allowed({"max_parallel_chats": 3}, "") == 1  # without -n, one at a time
     assert cli_run.workers_allowed({}, "5") == 5
     assert cli_run.workers_allowed({}, "0") == 1

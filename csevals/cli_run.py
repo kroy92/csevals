@@ -194,14 +194,16 @@ def writes(agent, case):
 
 
 def workers_allowed(limits, workers):
-    """How many workers a run uses: -n's number (auto: one per processor), at most [limits]
-    max_parallel_chats, and 1 without -n."""
+    """How many workers a run uses: -n's number, at most [limits] max_parallel_chats, and 1 without -n.
+    -n auto means max_parallel_chats, or one worker per processor when the project sets no limit."""
+    most = limits.get("max_parallel_chats")
     count = 1
-    if workers == "auto":
+    if workers == "auto" and most:
+        count = most
+    elif workers == "auto":
         count = os.cpu_count()
     elif workers != "":
         count = int(workers)
-    most = limits.get("max_parallel_chats")
     if most and count > most:
         count = most
     if count < 1:
