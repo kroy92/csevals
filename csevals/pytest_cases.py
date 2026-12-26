@@ -9,7 +9,7 @@ import os
 
 import pytest
 
-from csevals import checks_custom, judge_ledger, limits, masking, project, results, selection, settings
+from csevals import checks_custom, limits, masking, project, results, selection, settings
 from csevals.validate_cases import split_list, text_in
 
 # The project and the run, set up once in each process (each pytest worker is a process).
@@ -27,8 +27,10 @@ def set_up():
     run = results.run_from(loaded, os.environ["CSEVALS_RUN_ID"])
     run["live"] = os.environ.get("CSEVALS_MODE") == "live"
     settings.quiet_deepeval(run["private"])
+    from csevals import judges  # judges imports DeepEval, so only now that it is quiet
+
     max_tokens = loaded["settings"].get("judge", {}).get("max_tokens_per_run")
-    judge_ledger.start(max_tokens, run["private"] / "judge_calls")
+    judges.start_ledger(max_tokens, run["private"] / "judge_calls")
     limits.start_pacing(loaded["settings"].get("limits", {}))
     # How long DeepEval gives one metric on one chat. Its own limit (about 3 minutes) is too short for a judge
     # that thinks hard about a long chat; the proof of concept used 1200 seconds.

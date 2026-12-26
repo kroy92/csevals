@@ -1,55 +1,55 @@
-"""Judge preflight and sign-in: checked before a run, without calling the model or showing any value."""
+"""A judge's settings, sign-in and preflight: checked before a run, without calling the model or showing any
+value."""
 
 import copy
 
 from azure.identity import AzureCliCredential, AzurePipelinesCredential, ManagedIdentityCredential
 from judge_fakes import EXAMPLE
+from quiz_fakes import ready_project
 
-from csevals import credentials, judge_preflight, judges, masking, validate
-
-NOT_SET = "is not set. Add it to the project's .env file or to the pipeline's variables."
-
-
-def test_an_unknown_judge_stops_in_preflight():
-    chosen = dict(EXAMPLE)
-    chosen["judge"] = {"name": "gpt5"}
-    assert judge_preflight.judge_problems(chosen) == ["project.toml [judge]: unknown judge 'gpt5'"]
+from csevals import credentials, judges, masking, preflight, validate
 
 
-def test_the_example_judge_is_ready_when_its_address_is_set(monkeypatch):
-    monkeypatch.delenv("CONFIDENT_API_KEY", raising=False)
-    monkeypatch.setenv("JUDGE_FOUNDRY_URL", "https://res.services.ai.azure.com")
-    assert judge_preflight.judge_problems(EXAMPLE) == []
-
-    monkeypatch.delenv("JUDGE_FOUNDRY_URL")
-    problem = "project.toml [judges.sol] url: The environment variable JUDGE_FOUNDRY_URL " + NOT_SET
-    assert judge_preflight.judge_problems(EXAMPLE) == [problem]
-
-    monkeypatch.setenv("JUDGE_FOUNDRY_URL", "https://res.services.ai.azure.com")
-    monkeypatch.setenv("CONFIDENT_API_KEY", "made-up")
-    assert "would upload results to Confident AI" in judge_preflight.judge_problems(EXAMPLE)[0]
+def test_the_judge_must_be_one_of_the_judges():
+    changed = copy.deepcopy(EXAMPLE)
+    changed["judge"] = {"name": "gpt5"}
+    problems = []
+    validate.check_project_file(changed, problems)
+    assert problems == ["project.toml [judge]: unknown judge 'gpt5'"]
 
 
-def test_each_sign_in_needs_its_settings(monkeypatch):
-    for name in ["JUDGE_KEY", "SYSTEM_ACCESSTOKEN"]:
-        monkeypatch.delenv(name, raising=False)
-    monkeypatch.setenv("AZURE_JUDGE_URL", "https://res.openai.azure.com")
-    table = {"provider": "azure_openai", "url": "env:AZURE_JUDGE_URL", "deployment": "gpt-judge"}
-    table["auth"] = "api_key"
-    table["api_key"] = "env:JUDGE_KEY"
-    assert judge_preflight.judge_problems({"judge": {"name": "az"}, "judges": {"az": table}}) == [
+def test_each_provider_and_sign_in_needs_its_settings():
+    changed = copy.deepcopy(EXAMPLE)
+    keyed = {"provider": "azure_openai", "url": "env:AZURE_JUDGE_URL", "deployment": "gpt-judge"}
+    keyed["auth"] = "api_key"
+    pipeline = {"provider": "foundry_gpt", "url": "env:AZURE_JUDGE_URL", "deployment": "gpt-6.2-sol"}
+    pipeline["auth"] = "azure_pipelines"
+    changed["judges"] = {"az": keyed, "ci": pipeline}
+    changed["judge"] = {"name": "az"}
+    problems = []
+    validate.check_project_file(changed, problems)
+    assert problems == [
         "project.toml [judges.az]: needs api_version",
-        "project.toml [judges.az] api_key: The environment variable JUDGE_KEY " + NOT_SET,
-    ]
-
-    table = {"provider": "foundry_gpt", "url": "env:AZURE_JUDGE_URL", "deployment": "gpt-6.2-sol"}
-    table["auth"] = "azure_pipelines"
-    assert judge_preflight.judge_problems({"judge": {"name": "ci"}, "judges": {"ci": table}}) == [
+        "project.toml [judges.az]: needs api_key",
         "project.toml [judges.ci]: needs tenant_id",
         "project.toml [judges.ci]: needs client_id",
         "project.toml [judges.ci]: needs service_connection_id",
-        "project.toml [judges.ci] auth: The environment variable SYSTEM_ACCESSTOKEN " + NOT_SET,
     ]
+
+
+def test_a_live_run_needs_a_judge_and_no_upload_to_confident_ai(monkeypatch, tmp_path):
+    loaded, happened = ready_project(monkeypatch, tmp_path)
+    monkeypatch.setenv("CONFIDENT_API_KEY", "made-up")
+    found = preflight.preflight(loaded, False)
+    assert found[0][0] == 3
+    assert found[0][1].startswith(
+        "CONFIDENT_API_KEY is set, so DeepEval would upload results to Confident AI."
+    )
+
+    monkeypatch.delenv("CONFIDENT_API_KEY")
+    del loaded["settings"]["judge"]["name"]
+    message = "project.toml [judge]: a live run needs a judge: its name, one of the [judges] tables"
+    assert preflight.preflight(loaded, False) == [[3, message]]
 
 
 def test_each_sign_in_gives_its_credential(monkeypatch):

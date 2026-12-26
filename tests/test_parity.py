@@ -1,8 +1,8 @@
-"""The parity report (parity.py): csevals' verdicts next to the built-in evaluation's, method by method."""
+"""The parity report (builtin.py): csevals' verdicts next to the built-in evaluation's, method by method."""
 
 from run_helpers import copy_example, keep_environment
 
-from csevals import cli, parity
+from csevals import builtin, cli
 
 FIRST = "How long does a customer have to cancel an online order?"
 SECOND = "How soon must a shop refund a cancelled online order?"
@@ -17,7 +17,7 @@ def ours(question, repeat, quality, meaning):
     return {"question": question, "repeat": repeat, "grades": [], "metrics": metrics}
 
 
-def builtin(question, methods):
+def theirs(question, methods):
     """A made-up imported built-in result: methods is a list of [type, result]."""
     grades = []
     for method_type, outcome in methods:
@@ -28,13 +28,13 @@ def builtin(question, methods):
 def test_the_verdicts_are_put_side_by_side_method_by_method():
     our_results = [ours(FIRST, 1, True, True), ours(SECOND, 1, True, False), ours(SECOND, 2, False, False)]
     their_results = [
-        builtin(FIRST, [["GeneralQuality", "pass"], ["CompareMeaning", "pass"]]),
-        builtin(SECOND, [["GeneralQuality", "pass"], ["CompareMeaning", "pass"]]),
-        builtin("What is the capital of France?", [["GeneralQuality", "fail"], ["CompareMeaning", "error"]]),
+        theirs(FIRST, [["GeneralQuality", "pass"], ["CompareMeaning", "pass"]]),
+        theirs(SECOND, [["GeneralQuality", "pass"], ["CompareMeaning", "pass"]]),
+        theirs("What is the capital of France?", [["GeneralQuality", "fail"], ["CompareMeaning", "error"]]),
     ]
-    found_by_us = parity.verdicts_of(our_results)
-    found_by_builtin = parity.verdicts_of(their_results)
-    text = parity.parity_text("run-a", "run-b", found_by_us, found_by_builtin)
+    found_by_us = builtin.verdicts_of(our_results)
+    found_by_builtin = builtin.verdicts_of(their_results)
+    text = builtin.parity_text("run-a", "run-b", found_by_us, found_by_builtin)
 
     assert "2 of the built-in run's 3 questions are in both." in text
     # The second repeat of SECOND is not compared: a case run more than once counts by its first repeat.

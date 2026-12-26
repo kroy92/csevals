@@ -4,20 +4,23 @@ its own exit code (exit_codes.py). Nothing here opens a chat or uses a judge's t
 - Each agent's sign-in gives a token: MSAL, azure-identity or Direct Line (3, or 4 when a service can't be
   reached). Its sign-in cards can be answered: an SSO sign-in is saved, a manual one has a person (3).
   Its side effects' Dataverse sign-in gives a token (3).
-- The judge's settings are complete, and its service takes its sign-in: it lists its models (3, or 4).
+- DeepEval would not upload results to Confident AI (3).
+- A judge is chosen, and its service takes its sign-in: it lists its models, which uses no tokens. A sign-in
+  from the wrong tenant gets a token from Entra ID but is refused here, before any chat (3, or 4).
 - A judge token budget is set (5).
 """
 
 import os
 
+import requests
 from azure.core.exceptions import ClientAuthenticationError
 
 from csevals import (
     auth_app,
     auth_user,
+    credentials,
     dataverse,
     exit_codes,
-    judge_preflight,
     masking,
     settings,
     sign_in,
@@ -25,6 +28,7 @@ from csevals import (
     transport_sdk,
     variables,
 )
+from csevals.transport_problems import problem_of_status
 
 
 def run_preflight(loaded, attended):
@@ -51,19 +55,53 @@ def preflight(loaded, attended):
 
     for name in loaded["agents"]:
         check_agent(loaded["agents"][name], loaded["folder"], attended, problems)
-    judge_found = judge_preflight.judge_problems(loaded["settings"])
-    for words in judge_found:
-        problems.append([exit_codes.SIGN_IN, words])
-    # The judge's service is asked only when the judge's settings are complete.
-    if len(judge_found) == 0:
-        problem = judge_preflight.service_problem(loaded["settings"])
+    if settings.upload_problem() != "":
+        problems.append([exit_codes.SIGN_IN, settings.upload_problem()])
+    # csevals check has made sure a judge that is named exists and has the settings it needs.
+    judge_name = loaded["settings"].get("judge", {}).get("name")
+    if judge_name is None:
+        message = "project.toml [judge]: a live run needs a judge: its name, one of the [judges] tables"
+        problems.append([exit_codes.SIGN_IN, message])
+    else:
+        problem = judge_service_problem(loaded["settings"]["judges"][judge_name])
         if problem != "":
-            where = "Judge " + loaded["settings"]["judge"]["name"] + ": "
-            problems.append([exit_codes.problem_code(problem), where + problem])
+            problems.append([exit_codes.problem_code(problem), "Judge " + judge_name + ": " + problem])
     if not loaded["settings"].get("judge", {}).get("max_tokens_per_run"):
         message = "project.toml [judge]: a live run needs max_tokens_per_run, the judge's token budget"
         problems.append([exit_codes.BUDGET, message])
     return problems
+
+
+def judge_service_problem(table):
+    """Sign in as the judge does and ask its service for its models. Gives back a problem that starts with its
+    kind, like "sign-in: ...", or "" when the judge is ready."""
+    headers = {}
+    if table.get("auth", "azure_cli") == "api_key":
+        headers["api-key"] = settings.get_secret(table["api_key"])
+    else:
+        scope = credentials.FOUNDRY_SCOPE
+        if table["provider"] == "azure_openai":
+            scope = credentials.COGNITIVE_SERVICES_SCOPE
+        try:
+            token = credentials.credential_for(table).get_token(scope)
+        except ClientAuthenticationError as error:
+            # azure-identity's first line says what went wrong, like an az login that has run out.
+            return "sign-in: " + str(error).splitlines()[0]
+        headers["Authorization"] = "Bearer " + token.token
+
+    url = settings.get_value(table["url"]).rstrip("/") + "/openai/v1/models"
+    try:
+        response = requests.get(url, headers=headers, timeout=30)
+    except requests.RequestException:
+        return "connection: could not reach the judge's address (project.toml [judges] url)"
+    if response.status_code == 200:
+        return ""
+    # A sign-in the service won't take, like a token from another tenant than the judge's, gets 400.
+    status = str(response.status_code)
+    if response.status_code in [400, 401, 403]:
+        return "sign-in: the judge's service refused the sign-in (" + status + "): " + response.text[:200]
+    kind, words = problem_of_status(response.status_code)
+    return kind + ": " + words + ": " + response.text[:200]
 
 
 def agent_problems(agent, project_folder, attended):

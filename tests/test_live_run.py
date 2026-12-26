@@ -13,7 +13,7 @@ from quiz_fakes import SAVED_ATTEMPT, live_quiz, set_quiz_values
 from run_helpers import run_results, set_column
 
 from csevals import cli, credentials, live_chat, project, report, results, side_effects
-from csevals.judge_gpt import FoundryGPT
+from csevals.judges import FoundryGPT
 
 QUIZ_FOLDER = Path(__file__).resolve().parent.parent / "examples" / "quiz" / "agents" / "quiz"
 

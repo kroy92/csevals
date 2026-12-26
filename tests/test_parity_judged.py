@@ -10,9 +10,13 @@ from judge_fakes import form_judge
 from test_report import made_up_result
 
 from csevals import junit, report_html, scoring
-from csevals.labels import LabelsMetric
-from csevals.meaning import LanguageMetric, MeaningMatchMetric
-from csevals.quality import ANSWER_QUALITY, AnswerQualityMetric
+from csevals.metric_classes import (
+    ANSWER_QUALITY,
+    AnswerQualityMetric,
+    LabelsMetric,
+    LanguageMetric,
+    MeaningMatchMetric,
+)
 
 QUESTION = "How many leave days do I get?"
 CITED = ["Staff get 20 days of leave."]

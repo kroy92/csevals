@@ -16,6 +16,11 @@ from azure.identity import (
 
 from csevals import settings
 
+# Who a sign-in token is for: Foundry (the proof of concept's judges), and Azure AI services like Azure OpenAI
+# and Content Safety.
+FOUNDRY_SCOPE = "https://ai.azure.com/.default"
+COGNITIVE_SERVICES_SCOPE = "https://cognitiveservices.azure.com/.default"
+
 
 def credential_for(table):
     """The azure-identity credential for a table's auth setting (azure_cli when it has none)."""

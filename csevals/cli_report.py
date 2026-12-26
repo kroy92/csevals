@@ -4,7 +4,7 @@ columns, or make a run from a built-in evaluation export so that its results joi
 
 from pathlib import Path
 
-from csevals import builtin_csv, builtin_import, builtin_run, masking, parity, report, results, validate
+from csevals import builtin, masking, report, results, validate
 
 USAGE = (
     "Usage: csevals report <run folder> [--format builtin-csv]\n"
@@ -91,9 +91,9 @@ def write_parity(run, builtin_folder):
         print("No finished run at " + str(builtin_folder) + " (a run folder has share/run.json).")
         return 2
     builtin_run = results.run_at(builtin_folder)
-    ours = parity.verdicts_of(results.read_results(run))
-    theirs = parity.verdicts_of(results.read_results(builtin_run))
-    text = parity.parity_text(run["id"], builtin_run["id"], ours, theirs)
+    ours = builtin.verdicts_of(results.read_results(run))
+    theirs = builtin.verdicts_of(results.read_results(builtin_run))
+    text = builtin.parity_text(run["id"], builtin_run["id"], ours, theirs)
     results.write_text(run["share"] / "parity.md", text)
     masking.say(text.strip())
     masking.say("")
@@ -104,8 +104,8 @@ def write_parity(run, builtin_folder):
 def write_builtin_csv(run):
     """share/builtin.csv: the run's results in the built-in evaluation's export columns."""
     run_results = results.read_results(run)
-    rows = builtin_csv.export_rows(run_results, report.read_traces(run, run_results))
-    results.write_text(run["share"] / "builtin.csv", builtin_csv.export_text(rows))
+    rows = builtin.export_rows(run_results, report.read_traces(run, run_results))
+    results.write_text(run["share"] / "builtin.csv", builtin.export_text(rows))
 
 
 def import_export(project_text, file_text):
@@ -119,10 +119,10 @@ def import_export(project_text, file_text):
         print("No file at " + file_text)
         return 2
     try:
-        rows = builtin_import.read_export(Path(file_text))
+        rows = builtin.read_export(Path(file_text))
     except ValueError as error:
         masking.say(str(error))
         return 2
-    run, summary = builtin_run.make_run(loaded, rows, "built-in evaluation import")
+    run, summary = builtin.make_run(loaded, rows, "built-in evaluation import")
     print_summary(run, summary)
     return 0

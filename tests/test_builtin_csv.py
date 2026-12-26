@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from run_helpers import copy_example, keep_environment
 
-from csevals import builtin_csv, builtin_import, cli, history, masking, results
+from csevals import builtin, cli, history, masking, results
 
 SAMPLE = Path(__file__).resolve().parent / "fixtures" / "builtin_export.csv"
 FIRST_COLUMNS = ["question", "expectedResponse", "actualResponse"]
@@ -61,10 +61,10 @@ def test_a_run_exports_in_the_builtin_evaluations_columns(tmp_path, monkeypatch,
 
 def test_an_export_reads_back_with_the_same_verdicts(tmp_path, monkeypatch):
     folder, run = replay_and_export(tmp_path, monkeypatch)
-    rows = builtin_import.read_export(run / "share" / "builtin.csv")
+    rows = builtin.read_export(run / "share" / "builtin.csv")
     statuses = []
     for number in range(len(rows)):
-        statuses.append(builtin_import.imported_result("test", number + 1, rows[number])["status"])
+        statuses.append(builtin.imported_result("test", number + 1, rows[number])["status"])
     assert statuses == ["fail", "pass", "fail"]  # S1, S2 and S3, as csevals found them
 
 
@@ -102,7 +102,7 @@ def test_checks_and_metrics_become_methods_with_builtin_names():
     labels = {"name": "HR compliance", "threshold": 1, "passed": False}
     labels["reason"] = "Label: Noncompliant (fail)."
     result = {"grades": [keyword], "metrics": [invalid, broken, labels]}
-    assert builtin_csv.methods_of(result) == [
+    assert builtin.methods_of(result) == [
         ["AnyKeywordMatch", "Pass", "", "Found: leave."],
         ["CompareMeaning", "Invalid", "50", "Invalid: no answer."],
         ["GeneralQuality", "Error", "100", "No answer."],
@@ -114,7 +114,7 @@ def test_an_imported_row_fails_or_is_an_error_like_a_csevals_case():
     failed = ["GeneralQuality", "Fail", "", "Seems incomplete"]
     broken = ["ExactMatch", "Error", "", "AgentResponseIsNullOrEmpty"]
     row = {"question": "Hi", "expectedResponse": "", "actualResponse": "", "methods": [failed, broken]}
-    result = builtin_import.imported_result("test", 1, row)
+    result = builtin.imported_result("test", 1, row)
     assert result["status"] == "error"  # the built-in evaluation's own error wins over a fail
     assert result["reason"] == "ExactMatch: AgentResponseIsNullOrEmpty"
 
@@ -123,7 +123,7 @@ def test_short_rows_are_filled_up_to_the_header():
     first = {"question": "Hi", "expectedResponse": "", "actualResponse": "Hello"}
     first["methods"] = [["GeneralQuality", "Pass", "", "Seems relevant"]]
     second = {"question": "Where?", "expectedResponse": "", "actualResponse": "", "methods": []}
-    lines = builtin_csv.export_text([first, second]).splitlines()
+    lines = builtin.export_text([first, second]).splitlines()
     assert lines[0] == ",".join(FIRST_COLUMNS)
     assert lines[2] == "Where?,,,,,,"  # 7 cells, like the header
 
@@ -138,4 +138,4 @@ def test_report_options_and_files_are_checked(tmp_path, capsys):
     other = tmp_path / "scores.csv"
     other.write_text("name,score\nA,1\n", encoding="utf-8")
     with pytest.raises(ValueError, match="not a built-in evaluation export"):
-        builtin_import.read_export(other)
+        builtin.read_export(other)

@@ -7,7 +7,7 @@ from pathlib import Path
 from deepeval import evaluate
 from judge_fakes import form_judge, judge_named
 
-from csevals import deepeval_case, journeys, metrics, project, trace_tools, transport_replay, validate_rubrics
+from csevals import journeys, metrics, project, scoring, trace_tools, transport_replay, validate_rubrics
 from csevals.validate_cases import text_in
 
 HERE = Path(__file__).resolve().parent
@@ -26,7 +26,7 @@ def test_metric_names_come_from_the_case_or_the_agents_defaults():
 def test_a_journey_becomes_a_test_case_shaped_like_the_proof_of_concepts():
     chat, greeting = transport_replay.start(RECORDING)
     result = journeys.run_journey(QUIZ["journeys"]["take_quiz"], S1, transport_replay, chat, greeting, 7)
-    test_case = deepeval_case.conversation_case(S1, QUIZ, result["turns"])
+    test_case = scoring.conversation_case(S1, QUIZ, result["turns"])
 
     turns = test_case.turns
     assert len(turns) == 45  # as in the proof of concept's runs
@@ -53,18 +53,18 @@ def test_a_knowledge_chat_gets_retrieval_context_from_its_citations():
         {"note": "open a new chat", "sent": None, "replies": [{"type": "message", "text": "Hello."}]},
         {"note": "type 'How many leave days do I get?'", "sent": question, "replies": [answer]},
     ]
-    test_case = deepeval_case.conversation_case({"case_id": "F01"}, QUIZ, turns)
+    test_case = scoring.conversation_case({"case_id": "F01"}, QUIZ, turns)
     assert test_case.turns[2].retrieval_context == [passage]
 
     # citation_faithfulness scores one answer, so it gets the last question and answer on their own.
-    single = deepeval_case.answer_case(test_case)
+    single = scoring.answer_case(test_case)
     assert single.input == "How many leave days do I get?"
     assert single.actual_output == "You get 20 days [1]."
     assert single.retrieval_context == [passage]
 
 
 def test_tool_use_scores_without_a_judge():
-    test_case = deepeval_case.conversation_case(S1, QUIZ, RECORDING["turns"])
+    test_case = scoring.conversation_case(S1, QUIZ, RECORDING["turns"])
 
     passing = metrics.tool_use_metric({"tools_all": "StartSessionAssessment"}, 0.75)
     assert passing.measure(test_case) == 1
@@ -79,7 +79,7 @@ def test_tool_use_scores_without_a_judge():
 
 def test_deepeval_scores_a_quiz_test_case_offline():
     # Tool use needs no judge, so DeepEval's own evaluate() can run here without calling a model.
-    test_case = deepeval_case.conversation_case(S1, QUIZ, RECORDING["turns"])
+    test_case = scoring.conversation_case(S1, QUIZ, RECORDING["turns"])
     result = evaluate(test_cases=[test_case], metrics=[metrics.tool_use_metric(S1, 0.75)])
     assert result.test_results[0].success
 

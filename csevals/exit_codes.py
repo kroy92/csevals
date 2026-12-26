@@ -25,6 +25,8 @@ ERROR_CODES = {
     "judge error": TRANSPORT,
     "budget": BUDGET,
 }
+# The words a judge's error starts with when the token budget stops it (judges.py), so triage.py can tell.
+BUDGET_USED_UP = "The judge token budget is used up"
 
 
 def first_to_fix(codes):

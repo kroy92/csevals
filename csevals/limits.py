@@ -7,13 +7,18 @@
 - max_write_cases_per_run: a live run makes at most this many chats that write data (each repeat counts).
 """
 
+import os
 import time
 
-from csevals.judge_ledger import worker_count
 from csevals.validate_cases import text_in
 
 # This worker's pacing: the least time between two of its messages, and when it sent the last one.
 PACE = {"gap_s": 0, "last_sent": None}
+
+
+def worker_count():
+    """How many test workers share the run. pytest -n sets PYTEST_XDIST_WORKER_COUNT; without -n it is 1."""
+    return int(os.environ.get("PYTEST_XDIST_WORKER_COUNT", "1"))
 
 
 def start_pacing(limits):

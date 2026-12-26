@@ -13,7 +13,7 @@ from azure.core.exceptions import ClientAuthenticationError
 from microsoft_agents.activity import Activity
 from run_helpers import QUIZ_VALUES
 
-from csevals import credentials, judge_preflight, limits, scoring, transport_sdk
+from csevals import credentials, limits, preflight, scoring, transport_sdk
 
 # Where the preflight asks the quiz example's judge for its list of models.
 MODELS = QUIZ_VALUES["JUDGE_FOUNDRY_URL"] + "/openai/v1/models"
@@ -135,5 +135,5 @@ def fake_judge_service(monkeypatch, status, text):
         return SimpleNamespace(status_code=status, text=text)
 
     fake_requests = SimpleNamespace(get=get, RequestException=requests.RequestException)
-    monkeypatch.setattr(judge_preflight, "requests", fake_requests)
+    monkeypatch.setattr(preflight, "requests", fake_requests)
     return asked

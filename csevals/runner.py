@@ -10,7 +10,7 @@ Import this module only after settings.quiet_deepeval(), because scoring imports
 import time
 from pathlib import Path
 
-from csevals import __version__, checks, judge_ledger, live_chat, results, scoring, side_effects
+from csevals import __version__, checks, judges, live_chat, results, scoring, side_effects
 from csevals.trace import build_trace
 from csevals.transport_replay import load_recording
 from csevals.triage import case_status, triage_metric
@@ -50,7 +50,8 @@ def run_case(run, agent, case, judge, custom, repeat):
 
     # Step 2: score it, then triage each judged score with the agent's critical phrases.
     started = time.monotonic()
-    used_before = judge_ledger.tokens_used()
+    used_before = judges.LEDGER["tokens"]
+    judges.start_case(results.case_name(agent["name"], text_in(case, "case_id"), repeat))
     scored = []
     # A chat that never started (a setup error, like a missing recording) has nothing to score.
     if chat["journey"]["status"] != "error":
@@ -83,7 +84,9 @@ def run_case(run, agent, case, judge, custom, repeat):
     result["grades"] = grades
     result["metrics"] = scored
     result["timing"] = results.timing_of(case_trace, chat_seconds, judge_seconds)
-    result["judge_tokens"] = judge_ledger.tokens_used() - used_before
+    result["judge_tokens"] = judges.LEDGER["tokens"] - used_before
+    # Saved as private/judge_calls/<case>-1.json, -2.json, ...: the report links them.
+    result["judge_calls"] = judges.LEDGER["saved"]
     result["files"] = results.file_refs(case, agent)
     result["trace"] = "traces/" + results.case_name(agent["name"], result["case_id"], repeat) + ".txt"
     result["flaky"] = False

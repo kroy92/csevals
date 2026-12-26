@@ -85,7 +85,7 @@ def test_nothing_a_live_run_writes_or_prints_shows_a_secret(monkeypatch, tmp_pat
     names = []
     for path in written:
         names.append(path.name)
-    for name in ["report.html", "junit.xml", "quiz-S1-r1.txt", "results.jsonl", "main-call-1.json"]:
+    for name in ["report.html", "junit.xml", "quiz-S1-r1.txt", "results.jsonl", "quiz-S1-r1-1.json"]:
         assert name in names
 
 

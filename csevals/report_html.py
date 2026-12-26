@@ -125,6 +125,14 @@ def case_details(result, traces):
     parts.append(table(["Metric", "Score", "Threshold", "Judge's reason"], rows))
     parts.append(tools_and_citations(traces.get(name)))
     parts.append("<p><a href='traces/" + safe(name) + ".txt'>Timeline of this chat</a></p>")
+    # Every judge call of the case, its question and answer, is in the run's private folder (judges.py).
+    # Results from before csevals counted them have no judge_calls.
+    links = []
+    for number in range(1, result.get("judge_calls", 0) + 1):
+        path = "../private/judge_calls/" + name + "-" + str(number) + ".json"
+        links.append("<a href='" + safe(path) + "'>" + str(number) + "</a>")
+    if len(links) > 0:
+        parts.append("<p>The judge's questions and answers (private): " + " ".join(links) + "</p>")
     return "\n".join(parts)
 
 

@@ -34,6 +34,9 @@ def check_project_file(settings, problems):
         check_keys(judge_where, judges[name], JUDGE_SETTINGS, problems)
         check_choice(judge_where + " provider", judges[name].get("provider"), PROVIDERS, problems)
         check_choice(judge_where + " auth", judges[name].get("auth", "azure_cli"), JUDGE_SIGN_IN, problems)
+        for key in judge_needs(judges[name]):
+            if key not in judges[name]:
+                problems.append(judge_where + ": needs " + key)
         check_env(judge_where, judges[name], JUDGE_ENV_SETTINGS, problems)
 
     judge = table_at(where, settings, "judge", problems)
@@ -48,6 +51,19 @@ def check_project_file(settings, problems):
     days = privacy.get("keep_private_days", 0)
     if not isinstance(days, int) or days < 0:
         problems.append(where + " [privacy] keep_private_days: needs a whole number of days, 0 or more")
+
+
+def judge_needs(table):
+    """The settings a judge must have, for its provider and its sign-in."""
+    needed = ["url", "deployment"]
+    if table.get("provider") == "azure_openai":
+        needed.append("api_version")
+    auth = table.get("auth", "azure_cli")
+    if auth == "api_key":
+        needed.append("api_key")
+    if auth == "azure_pipelines":
+        needed = needed + ["tenant_id", "client_id", "service_connection_id"]
+    return needed
 
 
 def how_many(number, word):

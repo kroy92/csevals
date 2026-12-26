@@ -21,10 +21,13 @@ from deepeval.metrics import (
 from deepeval.metrics.community import CitationFaithfulnessMetric
 from deepeval.test_case import MultiTurnParams, ToolCall
 
-from csevals.labels import LabelsMetric
-from csevals.meaning import LanguageMetric, MeaningMatchMetric
-from csevals.metric_tools import ExpectedToolsMetric
-from csevals.quality import AnswerQualityMetric
+from csevals.metric_classes import (
+    AnswerQualityMetric,
+    ExpectedToolsMetric,
+    LabelsMetric,
+    LanguageMetric,
+    MeaningMatchMetric,
+)
 from csevals.safety import ContentSafetyMetric
 from csevals.validate_cases import split_list, text_in
 

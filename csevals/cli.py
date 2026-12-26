@@ -7,7 +7,7 @@ import pytest
 
 import csevals
 from csevals import (
-    cli_builtin_eval,
+    builtin_eval,
     cli_new,
     cli_record,
     cli_report,
@@ -111,7 +111,7 @@ def main(words=None):
         "check": run_check,
         "run": cli_run.run_command,
         "report": cli_report.report_command,
-        "builtin-eval": cli_builtin_eval.builtin_eval_command,
+        "builtin-eval": builtin_eval.builtin_eval_command,
         "record": cli_record.record_command,
         "signin": cli_signin.run_signin,
         "doctor": doctor.doctor_command,

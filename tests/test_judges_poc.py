@@ -6,9 +6,8 @@ from types import SimpleNamespace
 import pytest
 from judge_fakes import EvaluationResult, claude_answer, fake_clients, gpt_answer, judge_named
 
-from csevals import judge_ledger
-from csevals.judge_claude import FoundryClaude
-from csevals.judge_gpt import FoundryGPT
+from csevals import judges
+from csevals.judges import FoundryClaude, FoundryGPT
 
 
 def test_the_judge_setting_picks_the_right_judge(monkeypatch):
@@ -32,7 +31,7 @@ def test_the_judge_setting_picks_the_right_judge(monkeypatch):
 
 
 def test_astra_uses_max_reasoning_and_returns_the_schema(monkeypatch):
-    judge_ledger.start(None, None)
+    judges.start_ledger(None, None)
     judge = judge_named("astra", monkeypatch)
     answer = gpt_answer("", EvaluationResult(reason="Matches.", score=9))
     judge.client, judge.async_client = fake_clients(answer)
@@ -47,7 +46,7 @@ def test_astra_uses_max_reasoning_and_returns_the_schema(monkeypatch):
 
 
 def test_a_missing_structured_answer_is_an_error(monkeypatch):
-    judge_ledger.start(None, None)
+    judges.start_ledger(None, None)
     astra = judge_named("astra", monkeypatch)
     astra.client, astra.async_client = fake_clients(gpt_answer("", None))
     with pytest.raises(ValueError, match="structured evaluation result"):
@@ -60,7 +59,7 @@ def test_a_missing_structured_answer_is_an_error(monkeypatch):
 
 
 def test_claude_joins_its_text_parts(monkeypatch):
-    judge_ledger.start(None, None)
+    judges.start_ledger(None, None)
     judge = judge_named("claude", monkeypatch)
     answer = claude_answer("First.", None)
     answer.content.append(SimpleNamespace(type="text", text="Second."))
@@ -70,7 +69,7 @@ def test_claude_joins_its_text_parts(monkeypatch):
 
 
 def test_the_async_judge_forwards_the_schema(monkeypatch):
-    judge_ledger.start(None, None)
+    judges.start_ledger(None, None)
     judge = judge_named("claude", monkeypatch)
     answer = claude_answer("", EvaluationResult(reason="Matches.", score=10))
     judge.client, judge.async_client = fake_clients(answer)

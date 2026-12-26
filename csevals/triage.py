@@ -5,7 +5,7 @@ A score below 1.0 needs review. If the judge's reason also has one of the agent'
 fails a case whose severity is critical.
 """
 
-from csevals.judge_ledger import BUDGET_USED_UP
+from csevals.exit_codes import BUDGET_USED_UP
 
 
 def triage_metric(metric, critical_phrases):
