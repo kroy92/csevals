@@ -12,7 +12,7 @@ import csv
 import io
 import time
 
-from csevals import __version__, history, report, results, similarity
+from csevals import __version__, report, results, similarity
 
 # Our checks and metrics that are built-in methods, by our name, and the built-in name of each.
 BUILTIN_NAMES = {
@@ -144,10 +144,10 @@ def make_run(loaded, rows, mode):
     manifest = report.make_manifest(loaded, run, options, started, time.time() - started)
     manifest["mode"] = mode
     results.write_json(run["share"] / "run.json", manifest)
-    history.add_results(loaded["folder"], run_results)
+    report.add_results(loaded["folder"], run_results)
     row = report.trend_row(manifest, run_results)
     row["judge"] = "Copilot Studio built-in evaluation"
-    history.add_trend_row(loaded["folder"], row)
+    report.add_trend_row(loaded["folder"], row)
     return run, report.write_reports(loaded["folder"], run)
 
 

@@ -5,7 +5,7 @@ import os
 import shutil
 from pathlib import Path
 
-from run_helpers import keep_environment
+from run_helpers import find_unmasked, keep_environment
 
 from csevals import cli, masking, project, scoring, settings, transport_replay
 
@@ -51,7 +51,7 @@ def test_a_replay_saves_three_results_and_three_masked_traces(tmp_path, monkeypa
     history = (folder / "history" / "results.jsonl").read_text(encoding="utf-8").splitlines()
     assert len(history) == 3
     for path in run.rglob("*.json"):
-        assert masking.find_unmasked(path.read_text(encoding="utf-8")) == [], path.name
+        assert find_unmasked(path.read_text(encoding="utf-8")) == [], path.name
 
 
 def test_shared_files_leave_out_the_agents_words(tmp_path, monkeypatch, capsys):

@@ -3,16 +3,19 @@
 runs/<id>/share/ is for everyone who reads the report: results and traces, masked, and without the agent's
 words when the project's [privacy] share_chat_text is false. runs/<id>/private/ keeps the whole chat and trace
 (masked too), the judge calls and DeepEval's files. A case's files (like its transcript) are named by path and
-sha256 only.
+sha256 only. A run's private folder is kept only for project.toml [privacy] keep_private_days days; its share
+folder, with the reports and results, and the history stay.
 """
 
 import copy
 import hashlib
 import json
+import shutil
 import time
 from pathlib import Path
 
 from csevals import masking, timeline
+from csevals.validate import how_many
 from csevals.validate_cases import text_in
 
 
@@ -134,3 +137,22 @@ def write_text(path, text):
     """Write text, masked, making its folder first."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(masking.mask_text(text), encoding="utf-8")
+
+
+def remove_old_private_folders(project):
+    """Delete the private folder of every run older than keep_private_days, and say how many went."""
+    days = project["settings"].get("privacy", {}).get("keep_private_days")
+    runs_folder = Path(project["folder"]) / "runs"
+    if days is None or not runs_folder.is_dir():
+        return
+    # A run's id starts with the time it started, like 20261223-101500, so ids compare like times.
+    oldest = time.strftime("%Y%m%d-%H%M%S", time.localtime(time.time() - days * 24 * 60 * 60))
+    count = 0
+    for run_folder in sorted(runs_folder.iterdir()):
+        private = run_folder / "private"
+        if run_folder.name < oldest and private.is_dir():
+            shutil.rmtree(private)
+            count = count + 1
+    if count > 0:
+        message = "Deleted the private folders of " + how_many(count, "run") + " older than " + str(days)
+        masking.say(message + " days (project.toml [privacy] keep_private_days).")

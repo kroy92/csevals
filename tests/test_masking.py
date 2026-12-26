@@ -1,5 +1,7 @@
 """Tests for masking: nothing secret may be printed or saved."""
 
+from run_helpers import find_unmasked
+
 from csevals import masking
 
 GUID_1 = "1f6c2a4e-8b3d-4c1a-9e2f-0a1b2c3d4e5f"
@@ -31,7 +33,7 @@ def test_a_key_after_an_ids_at_sign_is_hidden():
     # The shape seen in a handoff transcript's chat members: an id, "@", then 84 letters and digits.
     member = GUID_1 + "@" + "Ab3" * 28
     assert masking.mask_text(member) == "<id-1>@<key>"
-    assert masking.find_unmasked(member) == ["GUID", "key"]
+    assert find_unmasked(member) == ["GUID", "key"]
     assert masking.mask_text("test.user@contoso.com") == "<email>"  # an e-mail address stays one
 
 
@@ -73,8 +75,8 @@ def test_find_unmasked_names_what_is_still_showing():
     masking.hide("s3cret-value", "<secret>")
     raw = GUID_1 + " " + FAKE_TOKEN + " test.user@contoso.com s3cret-value"
 
-    assert masking.find_unmasked(raw) == ["GUID", "token", "e-mail", "<secret>"]
-    assert masking.find_unmasked(masking.mask_text(raw)) == []
+    assert find_unmasked(raw) == ["GUID", "token", "e-mail", "<secret>"]
+    assert find_unmasked(masking.mask_text(raw)) == []
 
 
 def test_say_prints_masked_text(capsys):

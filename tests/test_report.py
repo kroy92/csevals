@@ -3,9 +3,9 @@
 import html
 import xml.etree.ElementTree as ElementTree
 
-from run_helpers import copy_example, keep_environment, run_results, set_column
+from run_helpers import copy_example, find_unmasked, keep_environment, run_results, set_column
 
-from csevals import cli, history, junit, masking, report_html, report_summary
+from csevals import cli, masking, report, report_html, report_summary
 
 REPORTS = ["summary.md", "report.html", "junit.xml"]
 
@@ -46,7 +46,7 @@ def test_a_run_writes_its_reports(tmp_path, monkeypatch, capsys):
     assert s3.find("failure").get("type") == "check failed"
     assert s3.find("properties/property[@name='score: Tool use']").get("value") == "1.0"
 
-    trend = history.last_trend_rows(folder, 10)
+    trend = report.last_trend_rows(folder, 10)
     assert len(trend) == 1
     assert trend[0]["cases"] == "3" and trend[0]["pass"] == "1" and trend[0]["pass_rate"] == "0.33"
 
@@ -62,7 +62,7 @@ def test_shared_reports_hide_ids_escape_html_and_leave_out_transcripts(tmp_path,
     assert len(long_lines) > 30
     for name in REPORTS:
         text = html.unescape((share / name).read_text(encoding="utf-8"))
-        assert masking.find_unmasked(text) == []
+        assert find_unmasked(text) == []
         for line in long_lines:
             assert line not in text, name + " has a line of a transcript"
 
@@ -84,7 +84,7 @@ def test_report_writes_the_newest_run_again(tmp_path, monkeypatch, capsys):
     suites = ElementTree.parse(share / "junit.xml").getroot()
     assert suites.get("skipped") == "1" and suites.get("failures") == "1"
     assert "- quiz-S3-r1 (" not in (share / "summary.md").read_text(encoding="utf-8")  # it failed as expected
-    trend = history.last_trend_rows(folder, 10)
+    trend = report.last_trend_rows(folder, 10)
     assert len(trend) == 1  # report adds no second row for the same run
     assert trend[0]["pass_rate"] == "0.67"  # S2 passed and S3 failed as expected: 2 of 3
 
@@ -96,7 +96,7 @@ def test_report_needs_a_finished_run(tmp_path, capsys):
 
 
 def made_up_result(case_id, status):
-    """A result record with just the fields junit.py reads."""
+    """A result record with just the fields report.junit_xml reads."""
     result = {"agent": "quiz", "case_id": case_id, "repeat": 1, "status": status}
     result["exit_reason"] = "setup error"
     result["reason"] = "No recording for this case."
@@ -116,7 +116,7 @@ def test_junit_shows_each_status_its_own_way():
     statuses = ["pass", "fail", "error", "xfail", "xpass"]
     for number in range(5):
         records.append(made_up_result("S" + str(number + 1), statuses[number]))
-    suites = ElementTree.fromstring(junit.junit_xml("test", records))
+    suites = ElementTree.fromstring(report.junit_xml("test", records))
 
     counts = [suites.get("tests"), suites.get("failures"), suites.get("errors"), suites.get("skipped")]
     assert counts == ["5", "2", "1", "1"]
@@ -140,6 +140,7 @@ def test_long_text_is_cut_and_the_critical_phrase_is_quoted():
     assert report_summary.one_line("one\n two   three", 7) == "one two..."
     assert report_summary.one_line("short", 400) == "short"
     reason = "x" * 300 + " it moved on even though the learner did not answer " + "y" * 300
-    quoted = report_summary.excerpt({"triage": "likely defect: 'even though'", "reason": reason})
+    metric = {"triage": "likely defect: 'even though'", "critical_phrase": "even though", "reason": reason}
+    quoted = report_summary.excerpt(metric)
     assert "it moved on even though the learner" in quoted
     assert len(quoted) < 250

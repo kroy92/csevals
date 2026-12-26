@@ -9,7 +9,7 @@ from pathlib import Path
 from directline_fakes import fake_service
 from live_fakes import recorded_agent
 from msal_fakes import TEST_USER, fake_msal, signed_in_as
-from run_helpers import QUIZ_VALUES, copy_example, keep_environment, run_results
+from run_helpers import QUIZ_VALUES, copy_example, find_unmasked, keep_environment, run_results
 
 from csevals import cli, masking, transport_replay
 
@@ -54,7 +54,7 @@ def test_a_recorded_case_is_saved_masked_where_replay_finds_it(monkeypatch, tmp_
 
     # The 19 Nov recording of S1 is replaced by the new chat, masked.
     text = (folder / "agents" / "quiz" / "recordings" / "S1.json").read_text(encoding="utf-8")
-    assert masking.find_unmasked(text) == []
+    assert find_unmasked(text) == []
     assert "Hello <test user>. Write to <email> with any problem." in text
     assert json.loads(text)["about"].endswith("over agents_sdk.")
 

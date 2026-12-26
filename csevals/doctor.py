@@ -8,7 +8,7 @@ import platform
 from importlib.metadata import version
 
 import csevals
-from csevals import exit_codes, masking, settings, validate, variables
+from csevals import exit_codes, masking, settings, validate
 
 PACKAGES = ["deepeval", "microsoft-agents-copilotstudio-client", "msal", "azure-identity"]
 # What each sign-in method signs in with: an agent's [auth] method, or a judge's or side effect's auth.
@@ -91,12 +91,12 @@ def agent_report(agent, missing):
         masking.say("  " + APP_HINT + ", and the agent shared with the app")
     if auth.get("sign_in") in CARD_ANSWERS:
         masking.say("  sign-in cards: " + CARD_ANSWERS[auth["sign_in"]])
-    report_variables(variables.agent_variables(agent), missing)
+    report_variables(settings.agent_variables(agent), missing)
 
     if agent["side_effects"] is not None:
         sign_in = agent["side_effects"].get("auth", "azure_cli")
         masking.say("  side effects (Dataverse, read only): sign-in " + sign_in + ": " + SIGN_INS[sign_in])
-        report_variables(variables.sign_in_variables(agent["side_effects"]), missing)
+        report_variables(settings.sign_in_variables(agent["side_effects"]), missing)
 
 
 def judge_report(project_settings, missing):
@@ -108,7 +108,7 @@ def judge_report(project_settings, missing):
     sign_in = judge.get("auth", "azure_cli")
     about = judge["provider"] + ", " + judge.get("deployment", "")
     masking.say("Judge " + name + " (" + about + "): sign-in " + sign_in + ": " + SIGN_INS[sign_in])
-    report_variables(variables.sign_in_variables(judge), missing)
+    report_variables(settings.sign_in_variables(judge), missing)
 
 
 def report_variables(names, missing):

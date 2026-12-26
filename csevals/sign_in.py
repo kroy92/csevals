@@ -17,7 +17,7 @@ import sys
 import requests
 
 from csevals import auth_user, journey_steps, masking, settings
-from csevals.trace_features import SIGN_IN_CARDS
+from csevals.trace import SIGN_IN_CARDS
 
 
 def chat_sign_in(agent, project_folder):

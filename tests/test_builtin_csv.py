@@ -5,9 +5,9 @@ import csv
 from pathlib import Path
 
 import pytest
-from run_helpers import copy_example, keep_environment
+from run_helpers import copy_example, find_unmasked, keep_environment
 
-from csevals import builtin, cli, history, masking, results
+from csevals import builtin, cli, report, results
 
 SAMPLE = Path(__file__).resolve().parent / "fixtures" / "builtin_export.csv"
 FIRST_COLUMNS = ["question", "expectedResponse", "actualResponse"]
@@ -56,7 +56,7 @@ def test_a_run_exports_in_the_builtin_evaluations_columns(tmp_path, monkeypatch,
     assert "tools_all" not in s1
     assert s1["no_card_after"][0] == "Fail"  # checks with no built-in method keep their own names
     assert s1["Dynamic quiz conversation [Conversational GEval]"][:2] == ["Pass", "75"]
-    assert masking.find_unmasked((run / "share" / "builtin.csv").read_text(encoding="utf-8")) == []
+    assert find_unmasked((run / "share" / "builtin.csv").read_text(encoding="utf-8")) == []
 
 
 def test_an_export_reads_back_with_the_same_verdicts(tmp_path, monkeypatch):
@@ -83,8 +83,8 @@ def test_a_builtin_export_imports_into_a_run_its_reports_and_the_trend(tmp_path,
     assert statuses == ["pass", "fail", "pass", "error"]  # an Invalid method does not fail the case
     assert imported[0]["grades"][1]["reason"].endswith("(passing score 70)")
     assert len(imported[1]["grades"]) == 1  # the empty columns of the second method are not a method
-    assert history.last_trend_rows(folder, 10)[-1]["judge"] == "Copilot Studio built-in evaluation"
-    assert history.last_trend_rows(folder, 10)[-1]["cases"] == "4"
+    assert report.last_trend_rows(folder, 10)[-1]["judge"] == "Copilot Studio built-in evaluation"
+    assert report.last_trend_rows(folder, 10)[-1]["cases"] == "4"
     assert (run / "share" / "report.html").is_file() and (run / "share" / "junit.xml").is_file()
 
     shared = (run / "share" / "traces" / "builtin-Q1-r1.txt").read_text(encoding="utf-8")

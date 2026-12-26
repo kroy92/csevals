@@ -26,7 +26,6 @@ from csevals import (
     sign_in,
     transport_directline,
     transport_sdk,
-    variables,
 )
 from csevals.transport_problems import problem_of_status
 
@@ -47,7 +46,7 @@ def run_preflight(loaded, attended):
 def preflight(loaded, attended):
     """Check a project before its first chat. Gives back the problems, each as [exit code, words]."""
     problems = []
-    for name in variables.not_set(loaded):
+    for name in settings.not_set(loaded):
         problems.append([exit_codes.SIGN_IN, "The environment variable " + name + " is not set."])
     # Without its variables no sign-in can work, so the rest waits until they are set.
     if len(problems) > 0:
@@ -107,7 +106,7 @@ def judge_service_problem(table):
 def agent_problems(agent, project_folder, attended):
     """What would stop one chat with one agent (csevals record): its variables, then its sign-in."""
     problems = []
-    for name in variables.agent_variables(agent):
+    for name in settings.agent_variables(agent):
         if not os.environ.get(name):
             problems.append([exit_codes.SIGN_IN, "The environment variable " + name + " is not set."])
     if len(problems) == 0:

@@ -1,11 +1,12 @@
-"""Helpers for the tests that run csevals run: a copy of the quiz example, and putting os.environ back."""
+"""Helpers for the tests that run csevals run: a copy of the quiz example, putting os.environ back, and
+finding anything a run left unmasked."""
 
 import csv
 import os
 import shutil
 from pathlib import Path
 
-from csevals import project, results, settings
+from csevals import masking, project, results, settings
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 EXAMPLE = EXAMPLES / "quiz"
@@ -70,4 +71,21 @@ def run_results(folder):
     run = results.run_from(project.load_project(folder), runs[0].name)
     for result in results.read_results(run):
         found[results.case_name(result["agent"], result["case_id"], result["repeat"])] = result
+    return found
+
+
+def find_unmasked(text):
+    """List what is still showing in text that should be hidden, for example ["GUID", "e-mail"]."""
+    found = []
+    if masking.GUID.search(text):
+        found.append("GUID")
+    if masking.TOKEN.search(text):
+        found.append("token")
+    if masking.EMAIL.search(text):
+        found.append("e-mail")
+    if masking.KEY_AFTER_AT.search(text):
+        found.append("key")
+    for value, label in masking.HIDDEN_VALUES:
+        if value in text:
+            found.append(label)
     return found

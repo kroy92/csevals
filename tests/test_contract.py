@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from microsoft_agents.activity import Activity
 from pydantic import ValidationError
+from run_helpers import find_unmasked
 
 from csevals import masking
 
@@ -37,7 +38,7 @@ def test_recordings_are_masked():
     masking.start_fresh()
     for path in sorted(RECORDINGS.glob("*.json")):
         text = path.read_text(encoding="utf-8")
-        assert masking.find_unmasked(text) == [], path.name
+        assert find_unmasked(text) == [], path.name
         # The JSON key (with its quotes) must be gone; the word itself may appear in the "about" text.
         assert '"aadObjectId"' not in text, path.name
 

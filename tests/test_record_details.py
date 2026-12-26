@@ -11,15 +11,15 @@ from msal_fakes import TEST_USER, fake_msal, signed_in_as
 from run_helpers import QUIZ_VALUES, copy_example, keep_environment
 from test_record import RECORDING
 
-from csevals import cli, cli_record, drafts
+from csevals import cli, cli_record
 
 
 def test_a_draft_notes_an_error_reply_and_a_cited_file():
-    row = drafts.draft_row({"case_id": "E1", "message": "Break something"}, PROBLEMS)
+    row = cli_record.draft_row({"case_id": "E1", "message": "Break something"}, PROBLEMS)
     assert row["expect_no_error"] == "no"
     assert row["expect_sign_in_card"] == "yes"
     # Fallback's default message, then a handoff and the end of the chat.
-    row = drafts.draft_row({"case_id": "H1", "message": "Talk to a person"}, SUPPORT)
+    row = cli_record.draft_row({"case_id": "H1", "message": "Talk to a person"}, SUPPORT)
     assert row["expect_fallback"] == "yes"
     assert row["expect_handoff"] == "yes"
     assert row["expect_end_of_conversation"] == "yes"
@@ -27,14 +27,16 @@ def test_a_draft_notes_an_error_reply_and_a_cited_file():
     answer = message("Return it within 60 days [1].")
     policy = {"position": 1, "appearance": {"name": "returns-policy.txt"}}  # a file has no web address
     answer["entities"] = [{"type": "https://schema.org/Message", "citation": [policy]}]
-    row = drafts.draft_row({"case_id": "R1"}, trace_of([HELLO, [answer]]))
+    row = cli_record.draft_row({"case_id": "R1"}, trace_of([HELLO, [answer]]))
     assert row["expect_citation_source"] == "returns-policy.txt"
     assert "expect_no_error" not in row
 
 
 def test_the_draft_file_is_masked_and_has_its_column_names_once(tmp_path):
-    drafts.add_draft({"folder": tmp_path}, {"case_id": "rec-1", "message": "Mail me at learner@contoso.com"})
-    drafts.add_draft({"folder": tmp_path}, {"case_id": "rec-2", "message": "Hi"})
+    cli_record.add_draft(
+        {"folder": tmp_path}, {"case_id": "rec-1", "message": "Mail me at learner@contoso.com"}
+    )
+    cli_record.add_draft({"folder": tmp_path}, {"case_id": "rec-2", "message": "Hi"})
     with open(tmp_path / "draft_cases.csv", encoding="utf-8", newline="") as file:
         rows = list(csv.DictReader(file))
     assert len(rows) == 2

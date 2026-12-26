@@ -1,6 +1,6 @@
 """csevals new (PLAN.md step E2): a new project for every sign-in method, which csevals check accepts."""
 
-from csevals import cli, cli_new, project, variables
+from csevals import cli, project, settings
 from csevals.validate_sign_in import METHOD_NEEDS
 
 
@@ -35,7 +35,7 @@ def test_env_example_lists_each_variable_once_and_no_values(tmp_path):
             names.append(line[:-1])
     loaded = project.load_project(folder)
     expected = []
-    for name in variables.agent_variables(loaded["agents"]["agent"]) + ["JUDGE_FOUNDRY_URL"]:
+    for name in settings.agent_variables(loaded["agents"]["agent"]) + ["JUDGE_FOUNDRY_URL"]:
         if name not in expected:
             expected.append(name)
     assert sorted(names) == sorted(expected)
@@ -56,9 +56,9 @@ def test_mistakes_are_refused_and_nothing_is_overwritten(tmp_path, capsys):
 def test_the_template_ships_with_the_package():
     # pyproject.toml's package-data must list every template folder, or an installed csevals would lack them.
     folders = []
-    for path in cli_new.TEMPLATE.rglob("*"):
+    for path in cli.TEMPLATE.rglob("*"):
         if path.is_file():
-            folders.append(str(path.parent.relative_to(cli_new.TEMPLATE.parent.parent)).replace("\\", "/"))
-    text = (cli_new.TEMPLATE.parent.parent.parent / "pyproject.toml").read_text(encoding="utf-8")
+            folders.append(str(path.parent.relative_to(cli.TEMPLATE.parent.parent)).replace("\\", "/"))
+    text = (cli.TEMPLATE.parent.parent.parent / "pyproject.toml").read_text(encoding="utf-8")
     for folder in folders:
         assert '"' + folder + '/*"' in text

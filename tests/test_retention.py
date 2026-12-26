@@ -1,4 +1,4 @@
-"""A run's private folder is kept only for project.toml [privacy] keep_private_days days (retention.py)."""
+"""A run's private folder is kept only for project.toml [privacy] keep_private_days days (results.py)."""
 
 import time
 

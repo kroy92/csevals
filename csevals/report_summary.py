@@ -114,11 +114,11 @@ def metric_text(metric):
 
 def excerpt(metric):
     """The part of the judge's reason around the critical phrase that made it a likely defect."""
-    # The triage looks like: likely defect: 'even though'. The phrase is between the first ' and the last '.
-    phrase = metric["triage"][len("likely defect: '") : -1]
+    # Results from before csevals kept the phrase in its own field have none: then the reason's start.
+    phrase = metric.get("critical_phrase", "")
     reason = one_line(metric["reason"], 100000)
     where = reason.lower().find(phrase.lower())
-    if where == -1:
+    if phrase == "" or where == -1:
         return one_line(reason, 200)
     start = max(0, where - 100)
     end = min(len(reason), where + len(phrase) + 100)

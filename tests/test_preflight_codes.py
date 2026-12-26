@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 from run_helpers import copy_example, keep_environment
 
-from csevals import cli, exit_codes, journeys, triage
+from csevals import cli, exit_codes, journeys, runner
 
 NO_EVENTS = {"events": []}
 
@@ -49,23 +49,23 @@ def journey_ending_with(error):
 def test_the_kind_of_a_transport_problem_decides_the_case_error():
     journey = journey_ending_with(RuntimeError("timeout: the agent did not finish its reply in time"))
     assert journey["problem"] == "timeout"
-    assert triage.case_status(journey, NO_EVENTS, [], [], "major")[1] == "transport error"
+    assert runner.case_status(journey, NO_EVENTS, [], [], "major")[1] == "transport error"
 
     journey = journey_ending_with(RuntimeError("sign-in: the agent refused the sign-in (401)"))
-    assert triage.case_status(journey, NO_EVENTS, [], [], "major")[1] == "sign-in error"
+    assert runner.case_status(journey, NO_EVENTS, [], [], "major")[1] == "sign-in error"
 
     # A step that stops on abort_if_text says the test's setup needs fixing.
     setup = {"status": "error", "reason": "step 1 (send): the agent said 'already passed'"}
-    assert triage.case_status(setup, NO_EVENTS, [], [], "major")[1] == "setup error"
+    assert runner.case_status(setup, NO_EVENTS, [], [], "major")[1] == "setup error"
 
 
 def test_a_spent_token_budget_is_its_own_error():
     done = {"status": "done", "reason": ""}
     spent = "RuntimeError: The judge token budget is used up: 360 of 250 tokens for this worker."
     metric = {"name": "Quiz flow", "score": None, "passed": False, "error": spent}
-    assert triage.case_status(done, NO_EVENTS, [], [metric], "major")[1] == "budget"
+    assert runner.case_status(done, NO_EVENTS, [], [metric], "major")[1] == "budget"
     metric["error"] = "RuntimeError: the judge did not answer"
-    assert triage.case_status(done, NO_EVENTS, [], [metric], "major")[1] == "judge error"
+    assert runner.case_status(done, NO_EVENTS, [], [metric], "major")[1] == "judge error"
 
 
 def test_a_case_without_a_recording_gives_exit_code_2(tmp_path, monkeypatch, capsys):

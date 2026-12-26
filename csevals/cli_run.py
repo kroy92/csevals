@@ -15,7 +15,6 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from csevals import (
     checks_custom,
     exit_codes,
-    history,
     journey_steps,
     masking,
     preflight,
@@ -25,7 +24,6 @@ from csevals import (
     settings,
     validate,
 )
-from csevals.retention import remove_old_private_folders
 from csevals.validate_cases import text_in
 
 USAGE = (
@@ -73,7 +71,7 @@ def run_command(words):
             return code
 
     # Step 3: run the cases. After Ctrl+C the cases that finished keep their results, for the reports.
-    remove_old_private_folders(loaded)
+    results.remove_old_private_folders(loaded)
     run = results.new_run(loaded)
     run["live"] = options["live"]
     started = time.time()
@@ -87,10 +85,10 @@ def run_command(words):
     # Step 4: flaky repeats, history, the run's manifest and trend row, then the reports.
     run_results = results.read_results(run)
     results.mark_flaky(run, run_results)
-    history.add_results(loaded["folder"], run_results)
+    report.add_results(loaded["folder"], run_results)
     manifest = report.make_manifest(loaded, run, options, started, time.time() - started)
     results.write_json(run["share"] / "run.json", manifest)
-    history.add_trend_row(loaded["folder"], report.trend_row(manifest, run_results))
+    report.add_trend_row(loaded["folder"], report.trend_row(manifest, run_results))
     print_summary(run, run_results, report.write_reports(loaded["folder"], run))
     return exit_codes.run_code(run_results, stopped)
 

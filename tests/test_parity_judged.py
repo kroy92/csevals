@@ -9,7 +9,7 @@ from deepeval.test_case import ConversationalTestCase, LLMTestCase, Turn
 from judge_fakes import form_judge
 from test_report import made_up_result
 
-from csevals import junit, report_html, scoring
+from csevals import report, report_html, scoring
 from csevals.metric_classes import (
     ANSWER_QUALITY,
     AnswerQualityMetric,
@@ -121,7 +121,7 @@ def test_reports_show_an_invalid_result_as_invalid():
     assert report_html.score_text(result) == "invalid"
     record = made_up_result("S1", "pass")
     record["metrics"] = [result]
-    properties = ElementTree.fromstring(junit.junit_xml("test", [record])).iter("property")
+    properties = ElementTree.fromstring(report.junit_xml("test", [record])).iter("property")
     values = {}
     for found in properties:
         values[found.get("name")] = found.get("value")

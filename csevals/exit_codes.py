@@ -16,7 +16,7 @@ CONFIG = 2
 SIGN_IN = 3
 TRANSPORT = 4
 BUDGET = 5
-# The exit code of each kind of error result (its exit_reason, from triage.py).
+# The exit code of each kind of error result (its exit_reason, from runner.case_status).
 ERROR_CODES = {
     "setup error": CONFIG,
     "sign-in error": SIGN_IN,
@@ -25,7 +25,7 @@ ERROR_CODES = {
     "judge error": TRANSPORT,
     "budget": BUDGET,
 }
-# The words a judge's error starts with when the token budget stops it (judges.py), so triage.py can tell.
+# The words a judge's error starts with when the token budget stops it (judges.py), so runner.py can tell.
 BUDGET_USED_UP = "The judge token budget is used up"
 
 
@@ -36,6 +36,17 @@ def first_to_fix(codes):
         if code in codes:
             return code
     return PASSED
+
+
+def journey_error(journey):
+    """Why a journey ended as an error: a sign-in problem, another transport problem, or the test's setup."""
+    # problem is the kind of a transport's problem (journeys.py); without one, the setup needs fixing.
+    problem = journey.get("problem", "")
+    if problem == "sign-in":
+        return "sign-in error"
+    if problem != "":
+        return "transport error"
+    return "setup error"
 
 
 def problem_code(text):

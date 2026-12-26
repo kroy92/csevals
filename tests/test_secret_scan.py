@@ -13,10 +13,10 @@ from judge_fakes import form_filling_clients
 from live_fakes import recorded_agent
 from msal_fakes import TOKEN
 from quiz_fakes import RECORDING, live_quiz
-from run_helpers import set_column
+from run_helpers import find_unmasked, set_column
 from test_report import made_up_result
 
-from csevals import cli, history, judges, junit, masking, scoring
+from csevals import cli, judges, masking, report, scoring
 
 # The real scoring and judges, kept before live_quiz puts a made-up scoring in their place.
 SCORE_CHAT = scoring.score_chat
@@ -53,7 +53,7 @@ def judged_by_a_talkative_judge(monkeypatch):
 def secrets_in(text):
     """What text shows that it should not: masking's own patterns and hidden values, and our planted ones."""
     text = html.unescape(text)  # the HTML report writes some characters as &...; codes
-    found = masking.find_unmasked(text)
+    found = find_unmasked(text)
     for planted in [NAME, TOKEN, "environment-1", "cr123_quiz"]:
         if planted in text:
             found.append(planted)
@@ -93,9 +93,9 @@ def test_history_and_junit_mask_what_they_are_given(tmp_path):
     # In a run they get results that were masked when saved. They mask again, as the last line of defence.
     result = made_up_result("S1", "fail")
     result["reason"] = "Expected " + EMAIL + " in conversation " + GUID + "."
-    history.add_results(tmp_path, [result])
+    report.add_results(tmp_path, [result])
     assert secrets_in((tmp_path / "history" / "results.jsonl").read_text(encoding="utf-8")) == []
-    assert secrets_in(junit.junit_xml("run-1", [result])) == []
+    assert secrets_in(report.junit_xml("run-1", [result])) == []
 
 
 def test_the_saved_recordings_show_no_secret():
@@ -106,4 +106,4 @@ def test_the_saved_recordings_show_no_secret():
     paths = paths + sorted((folder / "fixtures" / "recordings").glob("*.json"))
     assert len(paths) > 20
     for path in paths:
-        assert masking.find_unmasked(path.read_text(encoding="utf-8")) == [], path.name
+        assert find_unmasked(path.read_text(encoding="utf-8")) == [], path.name

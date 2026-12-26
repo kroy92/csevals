@@ -27,7 +27,6 @@ from csevals import (
     masking,
     settings,
     validate,
-    variables,
 )
 from csevals.transport_problems import problem_of_status
 from csevals.validate_cases import text_in
@@ -119,7 +118,7 @@ def run_builtin(loaded, agent, options):
         masking.say("agents/" + agent["name"] + "/agent.toml has no [builtin_eval] table.")
         return exit_codes.CONFIG
     settings.load_env_file(loaded["folder"])
-    for name in variables.env_names(agent["settings"]["builtin_eval"]):
+    for name in settings.env_names(agent["settings"]["builtin_eval"]):
         if not os.environ.get(name):
             masking.say("The environment variable " + name + " is not set.")
             return exit_codes.SIGN_IN

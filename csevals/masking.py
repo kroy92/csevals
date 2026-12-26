@@ -89,23 +89,6 @@ def mask_data(data):
     return data
 
 
-def find_unmasked(text):
-    """List what is still showing in text that should be hidden, for example ["GUID", "e-mail"]."""
-    found = []
-    if GUID.search(text):
-        found.append("GUID")
-    if TOKEN.search(text):
-        found.append("token")
-    if EMAIL.search(text):
-        found.append("e-mail")
-    if KEY_AFTER_AT.search(text):
-        found.append("key")
-    for value, label in HIDDEN_VALUES:
-        if value in text:
-            found.append(label)
-    return found
-
-
 def say(text):
     """Print text with everything secret hidden. Use this instead of print."""
     print(mask_text(text))
