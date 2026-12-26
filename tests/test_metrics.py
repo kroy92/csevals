@@ -135,3 +135,27 @@ def test_rubrics_build_the_built_in_evaluations_methods():
     made = metrics.make_metrics(["quality", "same"], agent, case, form_judge({}), [])
     assert made["conversation"][0].threshold == 1.0
     assert made["answer"][0].threshold == 0.5
+
+
+def test_the_quiz_metrics_are_the_proof_of_concepts(monkeypatch):
+    # The proof of concept's quiz metric pack, read once from its code: class, name, steps, inputs and pass
+    # mark of each metric. The two written rubrics, their steps and the 0.75 pass mark must never change.
+    fixture = json.loads((HERE / "fixtures" / "poc_quiz_metrics.json").read_text(encoding="utf-8"))
+    names = QUIZ["settings"]["defaults"]["metrics"]
+    made = metrics.make_metrics(names, QUIZ, S1, judge_named("sol", monkeypatch), [])
+
+    found = []
+    for metric in made["conversation"] + made["answer"]:
+        entry = {"class": type(metric).__name__, "threshold": metric.threshold}
+        if entry["class"] == "ConversationalGEval":
+            entry["name"] = metric.name
+            entry["evaluation_steps"] = metric.evaluation_steps
+            params = []
+            for param in metric.evaluation_params:
+                params.append(param.name)
+            entry["evaluation_params"] = params
+        if entry["class"] == "ExpectedToolsMetric":
+            entry["name"] = metric.__name__
+            entry["match"] = metric.match
+        found.append(entry)
+    assert found == fixture["metrics"]
