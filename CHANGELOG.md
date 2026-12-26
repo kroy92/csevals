@@ -2,7 +2,7 @@
 
 All notable changes to csevals. Versions follow semantic versioning.
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-26)
 
 - Step A1: repository skeleton; runtime packages pinned to the proof of concept's versions; development tools
   (coverage, ruff, twine) pinned; offline-by-default `pytest.ini`; `csevals --version` and `csevals selftest`.

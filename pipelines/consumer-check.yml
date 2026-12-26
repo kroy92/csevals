@@ -1,0 +1,26 @@
+# The consumer templates' check (PLAN.md step E5) on this repository's own examples: csevals is installed from
+# the feed on a clean machine, as a team that tests its agent installs it, and then an example project is
+# checked. Run it by hand after a release.
+
+trigger: none
+
+pr: none
+
+parameters:
+  - name: csevalsVersion
+    type: string
+    default: "0.1.0"
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - template: /templates/pipelines/csevals-check.yml
+    parameters:
+      project: examples/policy
+      feed: csevals/csevals
+      csevalsVersion: ${{ parameters.csevalsVersion }}
+
+  # From another folder, so Python can't pick up this checkout's csevals folder instead of the installed one.
+  - script: cd $(Agent.TempDirectory) && csevals --version && python -c "import csevals; print(csevals.__file__)"
+    displayName: The installed csevals

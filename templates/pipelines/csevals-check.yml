@@ -19,13 +19,20 @@ steps:
     inputs:
       versionSpec: "3.13"
 
+  # The feed is pip's only index for the next step, so csevals comes only from your feed: a package with the
+  # same name anywhere else can never be picked.
   - task: PipAuthenticate@1
     displayName: Sign in to the feed
     inputs:
       artifactFeeds: ${{ parameters.feed }}
+      onlyAddExtraIndex: false
 
-  - script: python -m pip install csevals==${{ parameters.csevalsVersion }}
-    displayName: Install csevals ${{ parameters.csevalsVersion }}
+  - script: python -m pip install --no-deps csevals==${{ parameters.csevalsVersion }}
+    displayName: Install csevals ${{ parameters.csevalsVersion }} from the feed
+
+  # csevals is installed now, so this adds only the packages it needs, from the approved feed.
+  - script: python -m pip install --index-url https://packagefeedproxy.microsoft.io/pypi/simple/ csevals==${{ parameters.csevalsVersion }}
+    displayName: Install what csevals needs, from the approved feed
 
   - script: csevals check ${{ parameters.project }}
     displayName: Check the csevals project
