@@ -6,8 +6,8 @@ import json
 from types import SimpleNamespace
 
 import requests
-from msal_fakes import TEST_USER, fake_msal, signed_in_as
 from run_helpers import copy_example, keep_environment
+from sign_in_fakes import TEST_USER, fake_msal, signed_in_as
 
 from csevals import builtin_eval, cli
 

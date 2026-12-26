@@ -2,9 +2,9 @@
 doctor for sign-in cards. A fake MSAL answers, so nothing reaches Microsoft Entra ID."""
 
 import pytest
-from msal_fakes import DEVICE_MESSAGE, TEST_USER, TOKEN, fake_msal, signed_in_as
 from quiz_fakes import set_quiz_values
 from run_helpers import copy_example
+from sign_in_fakes import DEVICE_MESSAGE, TEST_USER, TOKEN, fake_msal, signed_in_as
 
 from csevals import cli, masking, project, sign_in, validate_agent, validate_cases
 

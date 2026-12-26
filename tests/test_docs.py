@@ -9,10 +9,10 @@ import shlex
 from pathlib import Path
 
 from directline_fakes import SECRET, TOKEN_ENDPOINT, fake_service
-from live_fakes import fake_azure_sign_in, fake_judge_service
-from msal_fakes import TEST_USER, fake_msal, signed_in_as
+from judge_fakes import fake_judge_service
 from quiz_fakes import set_quiz_values
 from run_helpers import copy_example, keep_environment
+from sign_in_fakes import TEST_USER, fake_azure_sign_in, fake_msal, signed_in_as
 
 from csevals import cli
 

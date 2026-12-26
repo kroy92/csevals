@@ -7,10 +7,10 @@ from pathlib import Path
 
 from dataverse_fakes import FINISHED, SHUFFLED, STARTED, fake_dataverse, quiz_tables
 from directline_fakes import fake_service
-from live_fakes import SCORE, fake_azure_sign_in, refused_credential
-from msal_fakes import TEST_USER, TOKEN, fake_msal, signed_in_as
+from judge_fakes import SCORE
 from quiz_fakes import SAVED_ATTEMPT, live_quiz, set_quiz_values
 from run_helpers import run_results, set_column
+from sign_in_fakes import TEST_USER, TOKEN, fake_azure_sign_in, fake_msal, refused_credential, signed_in_as
 
 from csevals import cli, credentials, live_chat, project, report, results, side_effects, transport_directline
 from csevals.judges import FoundryGPT

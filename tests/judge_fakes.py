@@ -3,11 +3,22 @@
 from pathlib import Path
 from types import SimpleNamespace
 
+import requests
 from pydantic import BaseModel
+from run_helpers import QUIZ_VALUES
 
-from csevals import judges, project
+from csevals import judges, preflight, project, scoring
 
 EXAMPLE = project.load_project(Path(__file__).resolve().parent.parent / "examples" / "quiz")["settings"]
+# Where the preflight asks the quiz example's judge for its list of models.
+MODELS = QUIZ_VALUES["JUDGE_FOUNDRY_URL"] + "/openai/v1/models"
+
+SCORE = {"name": "Dynamic quiz conversation [Conversational GEval]", "score": 1.0, "threshold": 0.75}
+SCORE["passed"] = True
+SCORE["reason"] = "The quiz went as planned."
+SCORE["judge"] = "made-up judge"
+SCORE["error"] = None
+SCORE["invalid"] = False
 
 
 class EvaluationResult(BaseModel):
@@ -136,3 +147,31 @@ def azure_judge(monkeypatch, client):
 
     judge.load_model = fake_load_model
     return judge
+
+
+def fake_judging(monkeypatch):
+    """Score every chat with SCORE instead of asking the judge. Gives back the judges it was given."""
+    judges_given = []
+
+    def score_chat(agent, case, chat, judge):
+        judges_given.append(judge)
+        return [dict(SCORE)]
+
+    monkeypatch.setattr(scoring, "score_chat", score_chat)
+    return judges_given
+
+
+def fake_judge_service(monkeypatch, status, text):
+    """The judge's service answers the preflight's request for its models with this status and text, or
+    can't be reached when status is None. Gives back the requests it got, as [address, headers]."""
+    asked = []
+
+    def get(url, headers, timeout):
+        asked.append([url, headers])
+        if status is None:
+            raise requests.ConnectionError("made-up: the network is down")
+        return SimpleNamespace(status_code=status, text=text)
+
+    fake_requests = SimpleNamespace(get=get, RequestException=requests.RequestException)
+    monkeypatch.setattr(preflight, "requests", fake_requests)
+    return asked

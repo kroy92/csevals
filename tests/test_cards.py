@@ -1,4 +1,5 @@
-"""Tests for cards.py, on real cards recorded from the quiz agent and a few small made-up ones."""
+"""Tests for cards.py, on real cards and quick replies recorded from the quiz agent and a few small made-up
+cards."""
 
 import random
 from pathlib import Path
@@ -172,3 +173,43 @@ def test_multi_select_box_gets_one_offered_value():
     box = cards.find_choice(NESTED_CARD, "Small")[0]
     title, value = cards.pick_answer(box, "random", "", random.Random(3))
     assert value in ["s", "l"]
+
+
+# Made up: a hero card with a messageBack button and a link button.
+SHOW_MORE = {"type": "messageBack", "title": "Show more", "text": "show more", "value": {"page": 2}}
+OPEN_LINK = {"type": "openUrl", "title": "Open the policy", "value": "https://example.com/policy"}
+HERO_CARD = {"title": "Results", "buttons": [SHOW_MORE, OPEN_LINK]}
+HERO_ATTACHMENT = {"contentType": "application/vnd.microsoft.card.hero", "content": HERO_CARD}
+HERO_REPLY = [{"type": "message", "attachments": [HERO_ATTACHMENT]}]
+
+
+def test_recorded_quick_replies():
+    # After a session is chosen, the quiz agent asks "Are you ready...?" with Yes and No buttons.
+    replies = TURNS[3]["replies"]
+    titles = []
+    for button in cards.quick_replies(replies):
+        titles.append(button["title"])
+
+    assert titles == ["Yes", "No"]
+    assert cards.click_activity(cards.find_click(replies, "Yes")) == {"type": "message", "text": "Yes"}
+
+
+def test_unknown_title_gives_none():
+    assert cards.find_click(TURNS[3]["replies"], "Maybe") is None
+
+
+def test_hero_card_message_back_button():
+    activity = cards.click_activity(cards.find_click(HERO_REPLY, "Show more"))
+    assert activity == {"type": "message", "text": "show more", "value": {"page": 2}}
+    Activity.model_validate(activity)
+
+
+def test_link_button_sends_nothing():
+    with pytest.raises(ValueError) as error:
+        cards.click_activity(cards.find_click(HERO_REPLY, "Open the policy"))
+    assert "sends nothing to the agent" in str(error.value)
+
+
+def test_post_back_without_a_value_sends_the_title():
+    activity = cards.click_activity({"type": "postBack", "title": "Start"})
+    assert activity == {"type": "message", "text": "Start"}

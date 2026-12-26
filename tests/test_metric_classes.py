@@ -1,5 +1,5 @@
-"""Parity with the built-in evaluation: Answer quality, Meaning match, Language and Custom labels.
-A fake judge fills in the forms, so no model is called."""
+"""Our own DeepEval metrics (metric_classes.py), parity with the built-in evaluation: Answer quality,
+Meaning match, Language and Custom labels. A fake judge fills in the forms, so no model is called."""
 
 import xml.etree.ElementTree as ElementTree
 from types import SimpleNamespace

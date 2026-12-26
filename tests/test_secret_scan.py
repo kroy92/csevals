@@ -9,11 +9,11 @@ import copy
 import html
 from pathlib import Path
 
+from agent_fakes import recorded_agent
 from judge_fakes import form_filling_clients
-from live_fakes import recorded_agent
-from msal_fakes import TOKEN
 from quiz_fakes import RECORDING, live_quiz
 from run_helpers import find_unmasked, set_column
+from sign_in_fakes import TOKEN
 from test_report import made_up_result
 
 from csevals import cli, judges, masking, report, scoring

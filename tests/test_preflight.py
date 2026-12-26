@@ -1,12 +1,16 @@
-"""The preflight (preflight.py): before a live run's first chat, each problem stops it with its own exit code.
-Fakes answer for MSAL, azure-identity and Direct Line, so nothing is called and no chat is ever opened."""
+"""The preflight (preflight.py): before a live run's first chat, each problem stops it with its own exit
+code. Fakes answer for MSAL, azure-identity, Direct Line and the judge's service, so nothing is called and no
+chat is ever opened."""
+
+from types import SimpleNamespace
 
 from directline_fakes import fake_service
-from msal_fakes import TEST_USER, fake_msal, signed_in_as
+from judge_fakes import MODELS, fake_judge_service
 from quiz_fakes import ready_project
 from run_helpers import QUIZ_VALUES
+from sign_in_fakes import TEST_USER, fake_msal, refused_credential, signed_in_as
 
-from csevals import cli, preflight
+from csevals import cli, credentials, masking, preflight
 
 NOT_SAVED = "Agent quiz: sign-in: there is no saved sign-in for the agent's test user, or it has expired; "
 NOT_SAVED = NOT_SAVED + "run csevals signin"
@@ -131,3 +135,74 @@ def test_a_mistake_in_the_files_gives_2_before_the_preflight(monkeypatch, tmp_pa
     assert cli.main(["check", str(loaded["folder"]), "--preflight"]) == 2
     assert happened["silent"] == []  # the preflight did not start
     assert "project.toml: needs schema = 1" in capsys.readouterr().out
+
+
+def test_refused_app_dataverse_and_judge_sign_ins_give_3(monkeypatch, tmp_path):
+    loaded, happened = ready_project(monkeypatch, tmp_path)
+    auth = loaded["agents"]["quiz"]["settings"]["auth"]
+    auth["method"] = "app_secret"
+    auth["secret"] = "env:QUIZ_APP_SECRET"
+    monkeypatch.setenv("QUIZ_APP_SECRET", "made-up-app-secret")
+    monkeypatch.setattr(credentials, "credential_for", refused_credential)
+
+    refused = "sign-in: AADSTS7000215: Invalid client secret provided."
+    assert preflight.preflight(loaded, False) == [
+        [3, "Agent quiz: " + refused],
+        [3, "Agent quiz: side effects (Dataverse): " + refused],
+        [3, "Judge sol: " + refused],
+    ]
+
+
+def test_a_judge_service_that_refuses_the_sign_in_gives_3(monkeypatch, tmp_path):
+    loaded, happened = ready_project(monkeypatch, tmp_path)
+    # The judge's service was asked for its models, with the judge's sign-in: a request that uses no tokens.
+    assert preflight.preflight(loaded, False) == []
+    assert happened["judge_asked"] == [[MODELS, {"Authorization": "Bearer token-1"}]]
+
+    # Entra ID gave a token, but in another tenant than the judge's (the Azure CLI's default account).
+    refusal = '{"error": {"code": "BadRequest", "message": "Token tenant does not match resource tenant."}}'
+    fake_judge_service(monkeypatch, 400, refusal)
+    refused = "Judge sol: sign-in: the judge's service refused the sign-in (400): " + refusal
+    assert preflight.preflight(loaded, False) == [[3, refused]]
+
+    # A judge's service that fails, or can't be reached, is a transport problem.
+    fake_judge_service(monkeypatch, 503, "Service Unavailable")
+    failed = "Judge sol: service: the service failed (503): Service Unavailable"
+    assert preflight.preflight(loaded, False) == [[4, failed]]
+    fake_judge_service(monkeypatch, None, "")
+    unreached = "Judge sol: connection: could not reach the judge's address (project.toml [judges] url)"
+    assert preflight.preflight(loaded, False) == [[4, unreached]]
+
+
+def test_each_judge_signs_in_for_its_own_service(monkeypatch, tmp_path):
+    loaded, happened = ready_project(monkeypatch, tmp_path)
+    scopes = []
+
+    def credential_for(table):
+        def get_token(scope):
+            scopes.append(scope)
+            return SimpleNamespace(token="token-1")
+
+        return SimpleNamespace(get_token=get_token)
+
+    monkeypatch.setattr(credentials, "credential_for", credential_for)
+    assert preflight.preflight(loaded, False) == []
+    assert scopes[-1] == "https://ai.azure.com/.default"  # the judge comes last; Dataverse signed in first
+    judge = loaded["settings"]["judges"]["sol"]
+    judge["provider"] = "azure_openai"
+    judge["api_version"] = "2024-10-21"
+    assert preflight.preflight(loaded, False) == []
+    assert scopes[-1] == "https://cognitiveservices.azure.com/.default"
+
+
+def test_a_judge_with_an_api_key_sends_it_and_hides_it(monkeypatch, tmp_path):
+    loaded, happened = ready_project(monkeypatch, tmp_path)
+    monkeypatch.setattr(masking, "HIDDEN_VALUES", [])
+    judge = loaded["settings"]["judges"]["sol"]
+    judge["auth"] = "api_key"
+    judge["api_key"] = "env:JUDGE_KEY"
+    monkeypatch.setenv("JUDGE_KEY", "made-up-judge-key")
+    asked = fake_judge_service(monkeypatch, 200, "{}")
+    assert preflight.preflight(loaded, False) == []
+    assert asked == [[MODELS, {"api-key": "made-up-judge-key"}]]
+    assert masking.mask_text("made-up-judge-key") == "<secret>"

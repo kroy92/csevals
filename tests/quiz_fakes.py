@@ -5,10 +5,11 @@ Dataverse."""
 from pathlib import Path
 
 import replay_transport
+from agent_fakes import no_waiting, recorded_agent
 from dataverse_fakes import ATTEMPT, SHUFFLED, fake_dataverse, quiz_tables
-from live_fakes import fake_azure_sign_in, fake_judge_service, fake_judging, no_waiting, recorded_agent
-from msal_fakes import TEST_USER, fake_msal, signed_in_as
+from judge_fakes import fake_judge_service, fake_judging
 from run_helpers import QUIZ_VALUES, copy_example, keep_environment
+from sign_in_fakes import TEST_USER, fake_azure_sign_in, fake_msal, signed_in_as
 
 from csevals import project, transport_directline, transport_sdk
 
