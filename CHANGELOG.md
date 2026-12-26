@@ -191,3 +191,7 @@ All notable changes to csevals. Versions follow semantic versioning.
 - Step E3: framework CI ran in Azure Pipelines for the first time, all green: 333 tests on Windows and on
   Linux with 97% coverage, the six example projects checked, and the wheel tried in a clean venv. It now
   checks all six examples, and docs/ci.md says how to run it on an Azure Repos copy of the repository.
+- Step E4: csevals 0.1.0 released. The release pipeline checked the tag, version and changelog, ran the
+  tests and published the wheel to a private feed; a clean machine installed it from there. The consumer
+  templates now install csevals only from the team's feed and its dependencies from the approved feed, and
+  their check half ran green (`pipelines/consumer-check.yml`).

@@ -12,7 +12,8 @@ consumer pipelines need a feed first (PLAN.md section 12, questions 1 and 12).
 | `pipelines\release.yml` | A tag like `v0.1.0` | Checks that the tag, `csevals\__init__.py` and a `## 0.1.0` heading in CHANGELOG.md agree, runs the tests, builds the wheel and publishes it to the feed with twine. |
 
 Set up once: create both pipelines from their YAML files, add a branch policy on main that needs framework CI to
-pass, and give the project's Build Service the **Feed Publisher (Contributor)** role on the feed. Packages come
+pass, and give the project's Build Service the **Feed Publisher (Contributor)** role on the feed. The feed has no
+upstream sources (for Python, Azure Artifacts can't use the approved feed as one): it holds only csevals. Packages come
 only from the approved feed (`PIP_INDEX_URL` in both files); it answers without a sign-in, so Microsoft-hosted
 agents can use it.
 
@@ -33,7 +34,9 @@ the date), merge, then tag that commit `v<version>` and push the tag.
 ## A repository that tests its agent
 
 `templates\pipelines\` has two step templates and an example pipeline that uses them
-(`azure-pipelines.example.yml`):
+(`azure-pipelines.example.yml`). Both templates install csevals in two steps: csevals itself from your feed
+only, then the packages it needs from the approved feed. So a package with the same name anywhere else can
+never be picked. `pipelines\consumer-check.yml` runs the check template on this repository's examples.
 
 | Template | When | What it does |
 |---|---|---|
