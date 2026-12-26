@@ -71,7 +71,14 @@ jobs:
       - script: python -m coverage report --fail-under=85
         displayName: At least 85% of csevals is covered by the tests
 
-      - script: python -m csevals check examples/quiz && python -m csevals check examples/policy && python -m csevals check examples/classic
+      # ">-" joins these lines into one, so the step stops at the first project with a problem.
+      - script: >-
+          python -m csevals check examples/quiz &&
+          python -m csevals check examples/policy &&
+          python -m csevals check examples/classic &&
+          python -m csevals check examples/orders &&
+          python -m csevals check examples/secure &&
+          python -m csevals check examples/copilot
         displayName: Check the example projects
 
   - job: wheel
