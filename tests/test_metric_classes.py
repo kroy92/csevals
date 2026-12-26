@@ -156,11 +156,13 @@ def test_a_judge_deepeval_names_twice_is_named_once(monkeypatch):
     assert scoring.run_deepeval(ANSWER, [])[0]["judge"] == sol
 
 
-def test_deepeval_scores_them_with_the_fake_judge():
+def test_deepeval_scores_them_with_the_fake_judge(capsys):
     judge = form_judge(quality_form(["relevance", "groundedness", "completeness", "abstention"]))
     made_up_label = form_judge({"label": "Maybe", "reason": "-"})
     both = [AnswerQualityMetric(judge, 0.75), LabelsMetric("hr", HR, made_up_label)]
     scored = scoring.run_deepeval(CHAT, both)
+
+    assert capsys.readouterr().out == ""  # DeepEval's own summary and advert are not printed
 
     assert scored[0]["name"] == "Answer quality"
     assert scored[0]["score"] == 1.0 and scored[0]["passed"] and not scored[0]["invalid"]

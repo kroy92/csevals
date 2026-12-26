@@ -8,7 +8,9 @@ run), only the metrics that need none (like Tool use) are scored.
 Import this module only after settings.quiet_deepeval(), because it imports DeepEval.
 """
 
+import contextlib
 import copy
+import io
 import json
 from pathlib import Path
 
@@ -61,9 +63,12 @@ def no_judge_names(names, agent):
 
 def run_deepeval(test_case, metric_list):
     """One DeepEval evaluate() call: each metric's name, score, threshold, passed, reason, judge and error."""
-    outcome = evaluate(
-        [test_case], metric_list, display_config=QUIET, error_config=KEEP_GOING, cache_config=NO_CACHE
-    )
+    # After every evaluate() DeepEval also prints its own summary and an advert for its website. Inside this
+    # "with", whatever is printed goes into a text buffer that is thrown away (the report has the results).
+    with contextlib.redirect_stdout(io.StringIO()):
+        outcome = evaluate(
+            [test_case], metric_list, display_config=QUIET, error_config=KEEP_GOING, cache_config=NO_CACHE
+        )
     scored = []
     for data in outcome.test_results[0].metrics_data:
         result = {"name": data.name, "score": data.score, "threshold": data.threshold}
