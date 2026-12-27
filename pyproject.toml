@@ -38,9 +38,15 @@ csevals = "csevals.cli:main"
 [tool.setuptools]
 packages = ["csevals"]
 
-# The project template that "csevals new" copies ships inside the package.
+# The project template that "csevals new" copies, and the skills that "csevals skills" copies, ship inside the
+# package.
 [tool.setuptools.package-data]
-csevals = ["templates/project/*", "templates/project/agents/agent/*", "templates/project/agents/agent/cases/*"]
+csevals = [
+    "templates/project/*",
+    "templates/project/agents/agent/*",
+    "templates/project/agents/agent/cases/*",
+    "templates/skills/*/*",
+]
 
 [tool.setuptools.dynamic]
 version = { attr = "csevals.__version__" }

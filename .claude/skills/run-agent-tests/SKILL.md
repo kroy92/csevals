@@ -10,7 +10,9 @@ automate-agent-tests. This is the fourth one.
 
 ## Rules
 
-- Run csevals as `csevals`. If that is not found, use `.\.venv\Scripts\csevals`.
+- Run csevals as `csevals`. If that is not found, use `.\.venv\Scripts\csevals`. If neither works, csevals
+  is not installed: send the person to
+  [Start on a new computer](https://github.com/kroy92/csevals#start-on-a-new-computer).
 - Never open, print or copy a `.env` file. Tell the person which names to fill in.
 - Ask the person before any live chat (`csevals record`, or `csevals run --live`). It talks to the real agent
   and uses its message limit.
@@ -73,7 +75,8 @@ Tell the person, in a few short lines:
 - What you did, and which files changed.
 - Next: **automate-agent-tests**, once the tests pass, to run them every night. Or **write-agent-tests**, to fix
   or add cases.
-- To improve this step: docs/troubleshooting.md explains every message. If the Copilot Studio skills are
+- To improve this step: the [troubleshooting guide](https://github.com/kroy92/csevals/blob/main/docs/troubleshooting.md) explains every message. If the Copilot Studio skills are
   installed, the Copilot Studio Advisor and Author can help fix the agent itself. `csevals builtin-eval`
-  compares the results with Copilot Studio's own evaluation (docs/builtin-eval.md).
+  compares the results with Copilot Studio's own evaluation (see the
+  [built-in evaluation guide](https://github.com/kroy92/csevals/blob/main/docs/builtin-eval.md)).
 - What only they can do now, if anything.

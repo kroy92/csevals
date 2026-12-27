@@ -96,7 +96,7 @@ judged score: name, score, threshold, passed, reason, judge, error, triage), `ti
 
 | Module | Its job | Start with |
 |---|---|---|
-| `cli.py` | The `csevals` command, `csevals new`, `check` and `signin` | `main` |
+| `cli.py` | The `csevals` command, `csevals new`, `check`, `signin` and `skills` | `main` |
 | `project.py` | Load a project's TOML and CSV files into dictionaries | `load_project`, `text_in` |
 | `validate.py`, `validate_basics.py` | Check a loaded project; small checks shared by the others | `load_and_check` |
 | `validate_agent.py` | `agent.toml`, and the table of every sign-in method | `AUTH_METHODS`, `check_agent_file` |

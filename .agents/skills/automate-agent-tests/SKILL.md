@@ -10,7 +10,9 @@ The five skills, in order: setup-agent-tests → explore-agent → write-agent-t
 
 ## Rules
 
-- Run csevals as `csevals`. If that is not found, use `.\.venv\Scripts\csevals`.
+- Run csevals as `csevals`. If that is not found, use `.\.venv\Scripts\csevals`. If neither works, csevals
+  is not installed: send the person to
+  [Start on a new computer](https://github.com/kroy92/csevals#start-on-a-new-computer).
 - Never open, print or copy a `.env` file. Tell the person which names to fill in.
 - Ask the person before any live chat (`csevals record`, or `csevals run --live`). It talks to the real agent
   and uses its message limit.
@@ -21,7 +23,8 @@ The five skills, in order: setup-agent-tests → explore-agent → write-agent-t
 
 ## Steps
 
-1. **Copy the pipeline templates** from the `templates\pipelines\` folder of the csevals repository:
+1. **Copy the pipeline templates** from csevals'
+   [templates/pipelines](https://github.com/kroy92/csevals/tree/main/templates/pipelines) folder:
    - `csevals-check.yml` runs `csevals check` on every pull request. It needs no secrets.
    - `csevals-live.yml` runs the preflight and a live run, every night or when started by hand. Each case
      becomes a test in the pipeline's Tests tab.
@@ -63,6 +66,6 @@ Tell the person, in a few short lines:
 
 - What you did, and which files changed.
 - Next: **run-agent-tests**, when a nightly run fails. **write-agent-tests**, for new cases.
-- To improve this step: docs/ci.md has every setting. If a pipeline sign-in fails (exit code 3), use
+- To improve this step: the [CI guide](https://github.com/kroy92/csevals/blob/main/docs/ci.md) has every setting. If a pipeline sign-in fails (exit code 3), use
   **setup-agent-tests**.
 - What only they can do now, if anything.

@@ -19,7 +19,7 @@ The tests never call anything: fakes stand in for every service (below), and `CS
 
 | Area | Files in `csevals\` |
 |---|---|
-| Commands | `cli.py` (the list of commands, `new`, `check`, `signin`, `selftest`), `cli_run.py`, `cli_record.py`, `cli_report.py`, `doctor.py`, `builtin_eval.py`; the template of `csevals new` is in `templates\project\` |
+| Commands | `cli.py` (the list of commands, `new`, `check`, `signin`, `skills`, `selftest`), `cli_run.py`, `cli_record.py`, `cli_report.py`, `doctor.py`, `builtin_eval.py`; the template of `csevals new` is in `templates\project\`, and the skills that `csevals skills` copies are in `templates\skills\` |
 | A project's files | `project.py` (load), `validate.py` and `validate_*.py` (check; `validate_agent.py` has the table of sign-in methods), `settings.py` (`env:` values, the variables a project uses, DeepEval kept quiet) |
 | Talking to agents | `transport_sdk.py` (Agents SDK), `transport_directline.py` (Direct Line), `live_chat.py` |
 | Signing in | `auth_user.py` (test users, MSAL), `credentials.py` (apps, judges, Dataverse: azure-identity), `sign_in.py` (sign-in cards) |
@@ -61,6 +61,9 @@ fail. When you add a test, break the code on purpose once and see the test fail.
 - **A new judged metric**: a kind in `validate_rubrics.py`, its class in `metric_classes.py` (the only kind of class
   allowed besides the judges), its instructions in the project's `rubrics.toml`, and a test with
   `judge_fakes.form_judge`.
+- **A skill**: change it in `csevals\templates\skills\`, then run `csevals skills .` to update this repository's
+  copies in `.claude\skills\` and `.agents\skills\`. `tests\test_skills.py` checks each skill's name, the skills
+  it hands over to, and that the copies match.
 
 ## Packages and upgrades
 

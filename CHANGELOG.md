@@ -6,9 +6,13 @@ All notable changes to csevals. Versions follow semantic versioning.
 
 - Five skills for AI coding assistants (Claude Code, Codex and GitHub Copilot) walk through testing an agent:
   `setup-agent-tests`, `explore-agent`, `write-agent-tests`, `run-agent-tests` and `automate-agent-tests`. Each
-  one ends by naming the next skill, or a skill that improves its step. The same files are in `.claude/skills`
-  (Claude Code) and `.agents/skills` (Codex); GitHub Copilot reads both. `tests/test_skills.py` keeps the two
-  copies the same.
+  one ends by naming the next skill, or a skill that improves its step. They ship inside csevals, and the new
+  command `csevals skills <folder>` writes them into `.claude/skills` (Claude Code) and `.agents/skills` (Codex;
+  GitHub Copilot reads both). They link to the guides on GitHub, so they work on a computer without a copy of
+  this repository.
+- README: "Start on a new computer", from an empty folder to `/setup-agent-tests` in five commands, with csevals
+  installed from GitHub. The old set-up section is now "Work on csevals itself".
+- Framework CI's wheel check also runs `csevals skills`, so a missing skill in the wheel is caught.
 
 ## 0.2.0 (2026-12-27)
 

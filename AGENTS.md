@@ -16,8 +16,9 @@ student wrote it by hand, and that student must be able to explain every line.
 - New packages only with the owner's OK, from the approved feed (`https://packagefeedproxy.microsoft.io/pypi/simple/`),
   pinned in `requirements.lock.txt` or `requirements-dev.lock.txt`.
 - Commit or push only when the owner asks.
-- The skills in `.claude/skills` and `.agents/skills` are the same files: change both together
-  (`tests/test_skills.py` checks it). Write them in short, plain sentences, like the rest of the project.
+- The skills live in `csevals/templates/skills`. After changing one, run `.\.venv\Scripts\csevals skills .` to
+  update this repository's copies in `.claude/skills` and `.agents/skills` (`tests/test_skills.py` checks them).
+  Write them in short, plain sentences, like the rest of the project.
 
 ## Write it like a person, not like an AI
 

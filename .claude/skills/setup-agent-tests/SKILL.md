@@ -10,7 +10,9 @@ automate-agent-tests. This is the first one. It ends when csevals can sign in to
 
 ## Rules
 
-- Run csevals as `csevals`. If that is not found, use `.\.venv\Scripts\csevals`.
+- Run csevals as `csevals`. If that is not found, use `.\.venv\Scripts\csevals`. If neither works, csevals
+  is not installed: send the person to
+  [Start on a new computer](https://github.com/kroy92/csevals#start-on-a-new-computer).
 - Never open, print or copy a `.env` file. Tell the person which names to fill in.
 - Ask the person before any live chat (`csevals record`, or `csevals run --live`). It talks to the real agent
   and uses its message limit.
@@ -38,10 +40,10 @@ automate-agent-tests. This is the first one. It ends when csevals can sign in to
    | No authentication, "Require secured access" off | `directline_token_endpoint` |
    | No authentication, "Require secured access" on | `directline_secret` |
    | Authenticate with Microsoft | `user_device_code` (on a laptop) or `user_cached` (in a pipeline) |
-   | Authenticate manually, with a sign-in card in the chat | `directline_secret`, then `[auth] sign_in` (see docs/sign-in.md) |
+   | Authenticate manually, with a sign-in card in the chat | `directline_secret`, then `[auth] sign_in` (see the [sign-in guide](https://github.com/kroy92/csevals/blob/main/docs/sign-in.md)) |
    | Built on the Microsoft Copilot harness and shared with an app | `app_certificate`, or another `app_` method |
 
-4. **Make the project.** The folder must be new or empty:
+4. **Make the project** in a new folder, named after the agent:
 
    ```powershell
    csevals new <folder> --auth <method>
@@ -55,7 +57,7 @@ automate-agent-tests. This is the first one. It ends when csevals can sign in to
 6. **List what only the person can do,** then wait until they say it is done:
    - Publish the agent. csevals talks to the published agent.
    - Share the agent with the test user or app, if the method uses one.
-   - For a test user or an app: make the app registration and give consent (docs/sign-in.md has the steps).
+   - For a test user or an app: make the app registration and give consent (the [sign-in guide](https://github.com/kroy92/csevals/blob/main/docs/sign-in.md) has the steps).
    - Copy `.env.example` to `.env` in the project folder and fill in every value.
 
 7. **Set up the judge.** The judge is an AI model that scores answers a rule can't check. In `project.toml`,
@@ -74,7 +76,8 @@ automate-agent-tests. This is the first one. It ends when csevals can sign in to
    ```
 
    `csevals signin` is only for the `user_` methods. `doctor` shows which values are set, never the values.
-   If the preflight ends with exit code 3, a sign-in failed: docs/troubleshooting.md says what to fix.
+   If the preflight ends with exit code 3, a sign-in failed: the
+   [troubleshooting guide](https://github.com/kroy92/csevals/blob/main/docs/troubleshooting.md) says what to fix.
 
 Done when `csevals check <folder> --preflight` ends with exit code 0.
 
@@ -85,5 +88,5 @@ Tell the person, in a few short lines:
 - What you did, and which files changed.
 - Next: **explore-agent**, to record real chats and see what the agent really does.
 - To improve this step: if the Copilot Studio skills are installed, `detect-mode` can read the agent's sign-in
-  setting for you; docs/sign-in.md explains every method in detail.
+  setting for you; the [sign-in guide](https://github.com/kroy92/csevals/blob/main/docs/sign-in.md) explains every method in detail.
 - What only they can do now, if anything.

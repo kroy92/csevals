@@ -94,7 +94,7 @@ jobs:
       - script: python -m pip wheel . --no-deps --wheel-dir $(Build.ArtifactStagingDirectory)/dist
         displayName: Build the wheel
 
-      # A tester's first steps with the wheel: install it, make a new project, check it.
+      # A tester's first steps with the wheel: install it, add the skills, make a new project, check it.
       - script: |
           set -e
           python -m venv $(Agent.TempDirectory)/clean
@@ -102,9 +102,12 @@ jobs:
           $(Agent.TempDirectory)/clean/bin/python -m pip install --no-deps $(Build.ArtifactStagingDirectory)/dist/csevals-*.whl
           cd $(Agent.TempDirectory)
           clean/bin/csevals --version
+          clean/bin/csevals skills agent-tests
+          test -f agent-tests/.claude/skills/setup-agent-tests/SKILL.md
+          test -f agent-tests/.agents/skills/automate-agent-tests/SKILL.md
           clean/bin/csevals new new-project
           clean/bin/csevals check new-project
-        displayName: Install the wheel in a clean venv, then make and check a new project
+        displayName: Install the wheel in a clean venv, add the skills, then make and check a new project
 
       - task: PublishPipelineArtifact@1
         displayName: Keep the wheel

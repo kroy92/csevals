@@ -11,7 +11,9 @@ the right things.
 
 ## Rules
 
-- Run csevals as `csevals`. If that is not found, use `.\.venv\Scripts\csevals`.
+- Run csevals as `csevals`. If that is not found, use `.\.venv\Scripts\csevals`. If neither works, csevals
+  is not installed: send the person to
+  [Start on a new computer](https://github.com/kroy92/csevals#start-on-a-new-computer).
 - Never open, print or copy a `.env` file. Tell the person which names to fill in.
 - Ask the person before any live chat (`csevals record`, or `csevals run --live`). It talks to the real agent
   and uses its message limit.

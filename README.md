@@ -11,9 +11,29 @@ Copilot Studio's own evaluation runs from csevals too, and agreed with it on eve
 ([docs/builtin-eval.md](docs/builtin-eval.md)). Start with [docs/testers-guide.md](docs/testers-guide.md); to see
 how csevals works inside, read [docs/how-csevals-works.md](docs/how-csevals-works.md).
 
-## Set up (Windows, PowerShell)
+## Start on a new computer
 
-Packages come only from the approved feed (`https://packagefeedproxy.microsoft.io/pypi/simple/`).
+To test your own agent you need no copy of this repository. Install Python 3.13 and Git (and the Azure CLI, if
+the judge signs in with `az login`). Then, in PowerShell, make a folder for your agent's tests, give it its own
+Python environment, install csevals into it, and add the skills:
+
+```powershell
+mkdir agent-tests
+cd agent-tests
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --index-url https://packagefeedproxy.microsoft.io/pypi/simple/ "git+https://github.com/kroy92/csevals@v0.3.0"
+.\.venv\Scripts\csevals skills .
+```
+
+Open the folder in Claude Code, Codex or GitHub Copilot and type `/setup-agent-tests` (in Codex,
+`$setup-agent-tests`). The skills take you from there, one step at a time (see "Skills" below). If your team
+publishes csevals to its own Azure Artifacts feed, install it from there instead ([docs/ci.md](docs/ci.md)).
+Without an AI assistant, follow [docs/testers-guide.md](docs/testers-guide.md).
+
+## Work on csevals itself (Windows, PowerShell)
+
+Clone this repository, then set it up in its folder. Packages come only from the approved feed
+(`https://packagefeedproxy.microsoft.io/pypi/simple/`).
 
 ```powershell
 C:\Python313\python.exe -m venv .venv
@@ -35,6 +55,7 @@ C:\Python313\python.exe -m venv .venv
 | `csevals record <folder> --live --message "Hello"` | Chats once with the real agent (needs `CSEVALS_LIVE=1`), prints the chat, saves it masked as the recording `csevals run --replay` plays back, and adds a draft row to the agent's `draft_cases.csv` with what a plain check can test (quick replies, cards, citations, tools, built-in events). `--case S1` plays one of the agent's cases instead; `--agent A` picks the agent when a project has several. Nothing is judged. |
 | `csevals signin <folder>` | Signs in once as each agent's test user (agents set to "Authenticate with Microsoft", and agents that answer sign-in cards by SSO; an Agents SDK entry with SSO signs in twice), with a device code or a browser window, and saves the sign-in encrypted on this computer for later runs. `--agent quiz` signs in one agent only. |
 | `csevals doctor <folder>` | Shows what csevals would use, without calling anything or printing any value: the versions, each agent's transport and sign-in (and the credential it means), the judge's sign-in, and whether each environment variable the project names is set. Exit code 0: all set; 3: some are not. |
+| `csevals skills <folder>` | Writes the skills for AI coding assistants into a folder: `.claude\skills` (Claude Code) and `.agents\skills` (Codex and GitHub Copilot). Run it again after an upgrade to get the new version's skills. |
 | `csevals selftest` | Runs the framework's own offline tests. Extra words go to pytest, for example `csevals selftest -k cli`. |
 
 Plain `pytest` is safe too: tests marked `live` are always left out unless you ask for them.
@@ -76,7 +97,7 @@ codes 2 to 5 come first (in that order), then 1: with a broken setup or service 
 | `docs/archive/PLAN.md` | The original plan, step by step, with the research behind each decision. |
 | `pipelines/framework-ci.yml`, `pipelines/release.yml` | Azure Pipelines for csevals itself: lint, tests, coverage and the wheel on every pull request; publishing on a `v*` tag. |
 | `templates/pipelines/` | Pipeline steps for projects that use csevals: `csevals-check.yml` (every pull request), `csevals-live.yml` (nightly or by hand), and an example pipeline that uses both. |
-| `.claude/skills/`, `.agents/skills/` | The skills for AI coding assistants (below): the same files in both folders. |
+| `csevals/templates/skills/` | The skills for AI coding assistants (below), which `csevals skills` copies. `.claude/skills/` and `.agents/skills/` are this repository's own copies, made with `csevals skills .`. |
 
 ## Skills for Claude Code, Codex and GitHub Copilot
 
@@ -91,8 +112,10 @@ the next skill to use, or a skill that can improve its step.
 | 4 | `run-agent-tests` | Runs the tests, then fixes or logs each failure, and writes the go or no-go |
 | 5 | `automate-agent-tests` | Runs the tests in Azure Pipelines and keeps them up to date |
 
-Claude Code reads them from `.claude/skills/`, Codex from `.agents/skills/`, and GitHub Copilot from either. To
-use them in another repository, copy both folders into it.
+They ship inside csevals, and `csevals skills <folder>` writes them into a folder. Claude Code reads them from
+`.claude/skills/`, Codex from `.agents/skills/`, and GitHub Copilot from either. In VS Code, Copilot's own agent
+looks in `.github/skills/` instead: use VS Code's Claude or Codex agent, or copy the skills there. The skills link
+to this repository's guides on GitHub, so they work on a computer without a copy of it.
 
 ## Licence
 

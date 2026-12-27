@@ -11,7 +11,9 @@ check; an empty cell checks nothing.
 
 ## Rules
 
-- Run csevals as `csevals`. If that is not found, use `.\.venv\Scripts\csevals`.
+- Run csevals as `csevals`. If that is not found, use `.\.venv\Scripts\csevals`. If neither works, csevals
+  is not installed: send the person to
+  [Start on a new computer](https://github.com/kroy92/csevals#start-on-a-new-computer).
 - Never open, print or copy a `.env` file. Tell the person which names to fill in.
 - Ask the person before any live chat (`csevals record`, or `csevals run --live`). It talks to the real agent
   and uses its message limit.
@@ -87,7 +89,8 @@ check; an empty cell checks nothing.
    fixed), and `enabled` (`no` skips the case).
 
 7. **Only if needed:** `side_effects.toml` reads back what a chat saved in Dataverse (set `writes` to `yes` on
-   that case), and `checks.py` holds a check that no column covers. docs/testers-guide.md has the details.
+   that case), and `checks.py` holds a check that no column covers. The
+   [testers guide](https://github.com/kroy92/csevals/blob/main/docs/testers-guide.md) has the details.
 
 8. **Check the files** after every change: `csevals check <folder>`.
 

@@ -5,7 +5,8 @@ csevals new <folder> [--auth METHOD] makes a new project from the template (temp
 project.toml, one agent with a rubric and two cases. The agent's [connection] and [auth] tables are written
 for the chosen sign-in method, using the settings that method needs (validate_agent.AUTH_METHODS), each as
 env:NAME. .env.example lists every variable to fill in. csevals signin signs in once as each agent's test user
-and saves the sign-in for later runs (auth_user.py).
+and saves the sign-in for later runs (auth_user.py). csevals skills <folder> writes the skills for AI coding
+assistants (templates/skills) into a folder.
 """
 
 import re
@@ -33,6 +34,7 @@ from csevals.validate_agent import AUTH_METHODS
 # The folder with pyproject.toml, pytest.ini and the tests.
 FRAMEWORK_FOLDER = Path(__file__).resolve().parent.parent
 TEMPLATE = Path(__file__).resolve().parent / "templates" / "project"
+SKILLS_TEMPLATE = Path(__file__).resolve().parent / "templates" / "skills"
 DIRECT_LINE = ["directline_token_endpoint", "directline_secret"]
 
 HELP_TEXT = """csevals: test Copilot Studio agents from data files.
@@ -61,6 +63,7 @@ Commands:
                                recording and add a draft case row (--case S1 plays a case; --agent A)
   csevals signin <folder>      sign in once as each agent's test user (--agent quiz for one agent)
   csevals doctor <folder>      show the versions, each sign-in and its credential, and which variables are set
+  csevals skills <folder>      write the skills for Claude Code, Codex and GitHub Copilot into a folder
   csevals selftest             run the framework's own offline tests
 """
 
@@ -129,6 +132,7 @@ def main(words=None):
         "record": cli_record.record_command,
         "signin": run_signin,
         "doctor": doctor.doctor_command,
+        "skills": skills_command,
         "selftest": run_selftest,
     }
     if command in commands:
@@ -161,6 +165,22 @@ def new_command(words):
     masking.say("Made a csevals project in " + str(folder) + " (the agent signs in with " + method + ").")
     masking.say("Next: copy .env.example to .env and fill it in, and write your cases in")
     masking.say("agents/agent/cases/cases.csv. Then run: csevals check " + str(folder))
+    return exit_codes.PASSED
+
+
+def skills_command(words):
+    """csevals skills <folder>: write the skills for AI coding assistants into a folder. Run it again after
+    an upgrade: the skills are written over with the installed version's."""
+    if len(words) != 1:
+        print("Usage: csevals skills <folder>")
+        return exit_codes.CONFIG
+    folder = Path(words[0])
+    # Claude Code reads .claude/skills; Codex and GitHub Copilot read .agents/skills.
+    for tool_folder in [".claude", ".agents"]:
+        shutil.copytree(SKILLS_TEMPLATE, folder / tool_folder / "skills", dirs_exist_ok=True)
+    masking.say("Wrote the skills to " + str(folder / ".claude" / "skills") + " (Claude Code) and")
+    masking.say(str(folder / ".agents" / "skills") + " (Codex and GitHub Copilot).")
+    masking.say("Next: open " + str(folder.resolve()) + " in one of them and type /setup-agent-tests.")
     return exit_codes.PASSED
 
 
