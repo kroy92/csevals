@@ -2,7 +2,7 @@
 
 All notable changes to csevals. Versions follow semantic versioning.
 
-## Unreleased
+## 0.3.0 (2026-12-28)
 
 - Five skills for AI coding assistants (Claude Code, Codex and GitHub Copilot) walk through testing an agent:
   `setup-agent-tests`, `explore-agent`, `write-agent-tests`, `run-agent-tests` and `automate-agent-tests`. Each

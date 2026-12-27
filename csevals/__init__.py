@@ -1,4 +1,4 @@
 """csevals: test Copilot Studio agents from data files."""
 
 # pyproject.toml reads the version from here.
-__version__ = "0.2.0"
+__version__ = "0.3.0"

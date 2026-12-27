@@ -16,7 +16,7 @@ parameters:
     type: string
   - name: csevalsVersion
     type: string
-    default: "0.2.0"
+    default: "0.3.0"
   # What csevals run gets after --live, like "-n 3" or "--rubric R1".
   - name: options
     type: string
