@@ -2,7 +2,7 @@
 
 Two kinds of pipeline use csevals: the ones that build csevals itself, and the ones in a repository that tests its
 own agent with csevals. All of them have run in Azure DevOps: framework CI (green on Windows and Linux), the
-release (csevals 0.2.0 is in the team's feed) and the consumer check, which installed it from there.
+release (csevals 0.3.0 is in the team's feed) and the consumer check, which installed it from there.
 
 ## csevals itself
 
