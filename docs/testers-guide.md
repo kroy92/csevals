@@ -2,7 +2,9 @@
 
 How to test a Copilot Studio agent with csevals, from an empty folder to a report. You write TOML and CSV
 files; you never write Python. The three example projects (`examples\quiz`, `examples\policy`,
-`examples\classic`) show every part, and each one runs offline from its recordings.
+`examples\classic`) show every part, and each one runs offline from its recordings. With Claude Code, Codex or
+GitHub Copilot, five skills walk you through these steps (README.md, "Skills for Claude Code, Codex and GitHub
+Copilot").
 
 ## 1. Make a project
 

@@ -76,6 +76,23 @@ codes 2 to 5 come first (in that order), then 1: with a broken setup or service 
 | `docs/archive/PLAN.md` | The original plan, step by step, with the research behind each decision. |
 | `pipelines/framework-ci.yml`, `pipelines/release.yml` | Azure Pipelines for csevals itself: lint, tests, coverage and the wheel on every pull request; publishing on a `v*` tag. |
 | `templates/pipelines/` | Pipeline steps for projects that use csevals: `csevals-check.yml` (every pull request), `csevals-live.yml` (nightly or by hand), and an example pipeline that uses both. |
+| `.claude/skills/`, `.agents/skills/` | The skills for AI coding assistants (below): the same files in both folders. |
+
+## Skills for Claude Code, Codex and GitHub Copilot
+
+Five skills walk an AI coding assistant through testing an agent, in short plain steps. Each one ends by naming
+the next skill to use, or a skill that can improve its step.
+
+| Order | Skill | What it does |
+|---|---|---|
+| 1 | `setup-agent-tests` | Plans what to test, makes the project, and gets every sign-in working |
+| 2 | `explore-agent` | Records real chats to see what the agent really does |
+| 3 | `write-agent-tests` | Writes the test cases, journeys and judge rubrics |
+| 4 | `run-agent-tests` | Runs the tests, then fixes or logs each failure, and writes the go or no-go |
+| 5 | `automate-agent-tests` | Runs the tests in Azure Pipelines and keeps them up to date |
+
+Claude Code reads them from `.claude/skills/`, Codex from `.agents/skills/`, and GitHub Copilot from either. To
+use them in another repository, copy both folders into it.
 
 ## Licence
 

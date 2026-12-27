@@ -39,5 +39,7 @@ recordings/
 !examples/copilot/agents/copilot_app/recordings/
 !examples/copilot/agents/copilot_user/recordings/
 
-# Claude Code's own settings for this folder (local permissions and paths): never shared.
-.claude/
+# Claude Code's own settings for this folder (local permissions and paths): never shared. Its skills are shared,
+# the same files as .agents/skills (tests/test_skills.py checks that).
+.claude/*
+!.claude/skills/

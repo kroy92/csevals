@@ -2,6 +2,14 @@
 
 All notable changes to csevals. Versions follow semantic versioning.
 
+## Unreleased
+
+- Five skills for AI coding assistants (Claude Code, Codex and GitHub Copilot) walk through testing an agent:
+  `setup-agent-tests`, `explore-agent`, `write-agent-tests`, `run-agent-tests` and `automate-agent-tests`. Each
+  one ends by naming the next skill, or a skill that improves its step. The same files are in `.claude/skills`
+  (Claude Code) and `.agents/skills` (Codex); GitHub Copilot reads both. `tests/test_skills.py` keeps the two
+  copies the same.
+
 ## 0.2.0 (2026-12-27)
 
 csevals is now small enough for a class 12 student to explain: 86 modules (8,036 lines) became 49 (about 7,600
