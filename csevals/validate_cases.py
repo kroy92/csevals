@@ -3,6 +3,7 @@ options; a cases file has known columns, unique case IDs, and everything a case 
 """
 
 import re
+from pathlib import Path
 
 from csevals.project import split_list, text_in
 from csevals.validate_basics import (
@@ -124,6 +125,30 @@ def check_row(where, values, agent, variables, metric_names, seen_ids, problems)
     for column in agent["settings"].get("case_files", {}).values():
         if text_in(values, column) != "":
             check_file_path(where + " " + column, text_in(values, column), agent["folder"], problems)
+    check_custom_names(where, text_in(values, "custom"), agent["folder"], problems)
+
+
+def check_custom_names(where, value, agent_folder, problems):
+    """Each check named in the custom column is a function in the agent's checks.py (checks_custom.py)."""
+    names = []
+    for item in split_list(value):
+        names.append(item.replace("custom:", "", 1).strip())
+    if len(names) == 0:
+        return
+    path = Path(agent_folder) / "checks.py"
+    if not path.is_file():
+        problems.append(
+            where + ": the custom column names " + ", ".join(names) + ", but the agent has no checks.py"
+        )
+        return
+    # The names are read from the file's text, so csevals check runs none of the project's own code.
+    defined = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("def "):
+            defined.append(line[4:].split("(")[0].strip())
+    for name in names:
+        if name not in defined:
+            problems.append(unknown(where + " custom", "check", name, defined))
 
 
 def check_journey_of_case(where, values, agent, variables, problems):

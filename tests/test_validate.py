@@ -3,6 +3,8 @@
 import shutil
 from pathlib import Path
 
+from run_helpers import set_column
+
 from csevals import cli
 
 EXAMPLE = Path(__file__).resolve().parent.parent / "examples" / "quiz"
@@ -97,6 +99,25 @@ def test_tool_outcome_without_equals(tmp_path, capsys):
     code, printed = check(folder, capsys)
     assert code == 2
     assert "tool_outcome items look like Tool=state, not 'StartSessionAssessment'" in printed
+
+
+def test_custom_checks_must_be_functions_in_checks_py(tmp_path, capsys):
+    folder = copy_example(tmp_path)
+    set_column(folder, "custom", {"S1": "custom:check_score_shown", "S2": "check_scroe_shown"})
+    code, printed = check(folder, capsys)
+    assert code == 2
+    assert "the custom column names check_score_shown, but the agent has no checks.py" in printed
+
+    checks = folder / "agents" / "quiz" / "checks.py"
+    checks.write_text("def check_score_shown(case, trace):\n    return True, 'Shown.'\n", encoding="utf-8")
+    code, printed = check(folder, capsys)
+    assert code == 2
+    assert "custom: unknown check 'check_scroe_shown' (did you mean 'check_score_shown'?)" in printed
+    assert printed.count("unknown check") == 1  # S1 names a check that is there
+
+    change_file(folder / "agents/quiz/cases/sessions.csv", "check_scroe_shown", "check_score_shown")
+    code, printed = check(folder, capsys)
+    assert code == 0, printed
 
 
 def test_number_column_with_words(tmp_path, capsys):

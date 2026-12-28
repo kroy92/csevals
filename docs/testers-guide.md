@@ -53,10 +53,33 @@ Lists are written with `;`, like `Book a demo; Opening hours`.
 | `tools_all`, `tools_any`, `tools_in_order`, `tools_forbidden`, `tool_args`, `tool_outcome` | Tools the agent's planner used (generative orchestration) |
 | `max_first_reply_ms`, `max_turn_ms` | Speed |
 | `metrics`, `scenario`, `expected_outcome` | What the judge scores (`none` for no judge) |
+| `custom` | Your own checks, written in Python (below) |
 | `repeats`, `severity`, `known_defect`, `writes`, `enabled`, `locale`, `expect_language` | How the case runs |
 
 Plain checks decide what can be decided by a rule; the judge (rubrics.toml) scores only what a rule can't. A case
 with a `known_defect` is expected to fail; when it passes, the report says so, so the case can be updated.
+
+### Your own checks (custom)
+
+When no column fits, write the check in Python. Put a function in `agents/<agent>/checks.py`. It gets the case
+(its columns, as text) and the chat's trace, and gives back `(passed, reason)`:
+
+```python
+def check_score_shown(case, trace):
+    """The agent showed the learner's score."""
+    for turn in trace["turns"]:
+        for message in turn["messages"]:
+            if "Score:" in message["text"]:
+                return True, "The score was shown in turn " + str(turn["index"]) + "."
+    return False, "No message showed the score."
+```
+
+Then name it in the case's `custom` column, like `custom:check_score_shown` (several with `;`).
+
+- The trace has `turns` (each with its `index`, `messages` with their `text` and `cards`, `suggested_actions` and
+  timings), `tool_calls`, `citations` and `events`, as the report's timeline shows them.
+- `csevals check` makes sure each name is a function in `checks.py`, without running the file.
+- A check that stops with an error is reported as invalid, with the error, and the case's other checks still run.
 
 ### What the judge scores (rubrics.toml)
 
