@@ -1,6 +1,7 @@
-"""Helpers for the tests that run csevals run: a copy of the quiz example, putting os.environ back, and
-finding anything a run left unmasked."""
+"""Helpers for the tests that run csevals run: a copy of the quiz example, putting os.environ back, finding
+anything a run left unmasked, and made-up sign-in tokens."""
 
+import base64
 import csv
 import os
 import shutil
@@ -39,6 +40,16 @@ def forget_after_test(monkeypatch, name):
     monkeypatch.setenv(name, os.environ.get(name, ""))
     if os.environ[name] == "":
         monkeypatch.delenv(name)
+
+
+def made_up_token(header, payload):
+    """A made-up sign-in token in the shape of a real one: header.payload.signature, each part in base64url.
+    It is made from plain text when the tests run: a token-shaped text in a file is flagged by secret
+    scanners."""
+    parts = []
+    for text in [header, payload, "signature"]:
+        parts.append(base64.urlsafe_b64encode(text.encode("utf-8")).decode("ascii").rstrip("="))
+    return ".".join(parts)
 
 
 def copy_example(tmp_path, name="quiz"):

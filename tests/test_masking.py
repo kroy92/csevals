@@ -1,13 +1,13 @@
 """Tests for masking: nothing secret may be printed or saved."""
 
-from run_helpers import find_unmasked
+from run_helpers import find_unmasked, made_up_token
 
 from csevals import masking
 
 GUID_1 = "1f6c2a4e-8b3d-4c1a-9e2f-0a1b2c3d4e5f"
 GUID_2 = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
 # A made-up token with the same shape as a real one: header.payload.signature
-FAKE_TOKEN = "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ0ZXN0In0.c2lnbmF0dXJl"
+FAKE_TOKEN = made_up_token('{"alg":"RS256"}', '{"sub":"test"}')
 
 
 def setup_function():

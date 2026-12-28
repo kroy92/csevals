@@ -12,7 +12,7 @@ from pathlib import Path
 from agent_fakes import recorded_agent
 from judge_fakes import form_filling_clients
 from quiz_fakes import RECORDING, live_quiz
-from run_helpers import find_unmasked, set_column
+from run_helpers import find_unmasked, made_up_token, set_column
 from sign_in_fakes import TOKEN
 from test_report import made_up_result
 
@@ -24,7 +24,7 @@ MAKE_JUDGE = judges.make_judge
 NAME = "Test Learner"
 EMAIL = "helpdesk@contoso.com"
 GUID = "1f6c2a4e-8b3d-4c1a-9e2f-0a1b2c3d4e5f"
-SIGN_IN_TOKEN = "eyJhbGciOiJub25lIn0.eyJzdWIiOiJ0ZXN0In0.c2lnbmF0dXJl"  # the shape of a real one
+SIGN_IN_TOKEN = made_up_token('{"alg":"none"}', '{"sub":"test"}')  # the shape of a real one
 
 
 def planted_recording():
