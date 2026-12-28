@@ -77,6 +77,7 @@ A blank agent with classic orchestration, so each message goes to the topic whos
 | End of Conversation (customised) | "Thanks for chatting. Goodbye." then ends the conversation |
 | On Error (customised) | "Something went wrong. Error code: {error code}" |
 | Start Over, Reset Conversation | as built in |
+| Check my file (added on 2026-12-29 for csfoundry's file tests) | With files attached: "I got {CountRows(System.Activity.Attachments)} file(s): {Concat(System.Activity.Attachments, Name, ", ")}." With none: a Question node (File entity, with file metadata) asks "Please attach the file to check.", then says "I got your file: {name}." csevals sends no files, so only csfoundry tests it |
 | Conversational boosting | removed (a topic file has no off switch): a new agent answers messages no topic matches with generative answers, so with it there, Fallback would never run |
 
 | Case | Checked by |
