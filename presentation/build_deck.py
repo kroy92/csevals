@@ -128,7 +128,7 @@ def cover_slide(prs):
     """The cover: what the deck is about, and one case as csevals reports it."""
     slide = prs.slides.add_slide(prs.slide_layouts[0])
     STATE["slide"] = STATE["slide"] + 1
-    add_kicker(slide, 0.8, 1.5, "csevals 0.2.0", TEAL_LIGHT, w=6.0)
+    add_kicker(slide, 0.8, 1.5, "csevals 0.3.0", TEAL_LIGHT, w=6.0)
     fill_placeholder(slide.placeholders[0], 0.8, 1.9, 6.8, 1.75, "Testing Copilot Studio agents with csevals",
                      40, WHITE, SEMI)
     fill_placeholder(slide.placeholders[1], 0.8, 3.75, 6.3, 1.2, "How the pieces work, how they talk to each "
