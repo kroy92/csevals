@@ -10,6 +10,7 @@ CONNECTION = {"transport": "directline", "token_endpoint": "env:FAQ_TOKEN_ENDPOI
 BY_ENDPOINT = {"method": "directline_token_endpoint"}
 BY_SECRET = {"method": "directline_secret", "secret": "env:FAQ_DIRECTLINE_SECRET"}
 GREETING = [[1, "Hello, I'm the FAQ helper."]]
+REGION_LOOKUP = ENVIRONMENT + "/powervirtualagents/regionalchannelsettings?api-version=2022-03-01-preview"
 
 
 def texts(replies):
@@ -33,8 +34,7 @@ def test_a_chat_through_the_token_endpoint_in_the_agents_region(monkeypatch):
     assert [replies[0]["received_ms"], replies[1]["received_ms"]] == [1000, 2000]
     assert happened["now"] == 9  # the turn began at 4 and ended 3 quiet seconds after the last reply
     # The region is looked up in the token endpoint's environment, and the token endpoint gets no token.
-    region = ENVIRONMENT + "/powervirtualagents/regionalchannelsettings?api-version=2022-03-01-preview"
-    assert happened["requests"][0][1:3] == [region, {}]
+    assert happened["requests"][0][1:3] == [REGION_LOOKUP, {}]
     assert happened["requests"][1][1:3] == [TOKEN_ENDPOINT, {}]
     assert happened["requests"][2][1] == REGION_HOST + "/v3/directline/conversations"
     # A region named in agent.toml is used as it is.
@@ -60,6 +60,20 @@ def test_a_secret_is_swapped_for_a_token_and_hidden(monkeypatch):
     # The secret, the token and the conversation id never show in anything printed or saved.
     shown = masking.mask_text(SECRET + " made-up-token-1 conversation-1")
     assert shown == "<secret> <token> <conversation>"
+
+
+def test_a_secret_finds_the_agents_region_through_its_token_endpoint(monkeypatch):
+    happened = fake_service(monkeypatch, {"startConversation": GREETING}, {})
+    connection = dict(CONNECTION)
+    connection["region"] = "auto"
+    transport_directline.start(connection, BY_SECRET, "")
+
+    # The token endpoint is only used to find the region: the token is made from the secret, in that region.
+    assert happened["requests"][0][0:3] == ["get", REGION_LOOKUP, {}]
+    generate = REGION_HOST + "/v3/directline/tokens/generate"
+    assert happened["requests"][1][0:3] == ["post", generate, {"Authorization": "Bearer " + SECRET}]
+    assert happened["requests"][2][1] == REGION_HOST + "/v3/directline/conversations"
+    assert "get token" not in happened["calls"]
 
 
 def test_a_poll_is_tried_again_after_429_or_a_lost_connection(monkeypatch):

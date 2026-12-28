@@ -58,7 +58,11 @@ def new_token(connection, auth):
         endpoint = settings.get_value(connection["token_endpoint"])
         host = host_of(connection, endpoint)
         return host, get_json(endpoint, None)
-    host = host_of(connection, "")
+    # With a secret, a token endpoint is only used to find the agent's region (region = "auto").
+    endpoint = ""
+    if "token_endpoint" in connection:
+        endpoint = settings.get_value(connection["token_endpoint"])
+    host = host_of(connection, endpoint)
     return host, post_json(host + "/v3/directline/tokens/generate", settings.get_secret(auth["secret"]), {})
 
 
